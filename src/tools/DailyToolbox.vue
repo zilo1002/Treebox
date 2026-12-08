@@ -541,7 +541,7 @@ function onKey(e) {
   else if (k === 'Backspace') calcBack()
   else if (k === 'Escape') calcClear()
 }
-onMounted(() => window.addEventListener('keydown', onKey))
+onMounted(() => { window.addEventListener('keydown', onKey); fetchLiveRates() })
 onUnmounted(() => window.removeEventListener('keydown', onKey))
 
 /* ===== 2. 汇率 ===== */
@@ -560,13 +560,34 @@ const rateTo = ref('CNY')
 const rateInputVal = ref('935')
 const rateExpression = ref('935')
 const rateUpdated = ref('Aug 20, 2026 00:15:58')
-const rates = { CNY: 1, USD: 7.20, EUR: 7.85, JPY: 0.048, GBP: 9.15, KRW: 0.0052, HKD: 0.92, TWD: 0.22 }
+/* 内置静态汇率（2026-08-20）：实时接口拉不到时（离线/接口不通）就用这组 */
+const rates = ref({ CNY: 1, USD: 7.20, EUR: 7.85, JPY: 0.048, GBP: 9.15, KRW: 0.0052, HKD: 0.92, TWD: 0.22 })
+
+/* 实时汇率：打开工具时从 jsDelivr 拉一次当日汇率（Currency API，每日更新） */
+const RATE_API = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json'
+async function fetchLiveRates() {
+  try {
+    const res = await fetch(RATE_API)
+    if (!res.ok) return
+    const data = await res.json()
+    const cny = data && data.cny
+    if (!cny) return
+    const next = {}
+    for (const c of ['CNY', 'USD', 'EUR', 'JPY', 'GBP', 'KRW', 'HKD', 'TWD']) {
+      const v = cny[c.toLowerCase()]
+      if (typeof v !== 'number' || !(v > 0)) return
+      next[c] = 1 / v
+    }
+    rates.value = next
+    if (data.date) rateUpdated.value = data.date
+  } catch { /* 拉不到就保持内置静态汇率 */ }
+}
 
 const rateResult = computed(() => {
   const val = parseFloat(rateInputVal.value)
   if (isNaN(val)) return '-'
-  const cny = val * rates[rateFrom.value]
-  const result = cny / rates[rateTo.value]
+  const cny = val * rates.value[rateFrom.value]
+  const result = cny / rates.value[rateTo.value]
   return Number(result.toFixed(4))
 })
 

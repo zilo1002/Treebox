@@ -105,7 +105,7 @@ export default {
 
   rate: {
     tab: 'Exchange',
-    dataSource: 'Data source: xCurrency. Last updated: {time}',
+    dataSource: 'Data source: Currency API (jsDelivr). Last updated: {time}',
   },
 
   astro: {

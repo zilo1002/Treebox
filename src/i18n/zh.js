@@ -116,7 +116,7 @@ export default {
   // 汇率
   rate: {
     tab: 'Exchange',
-    dataSource: 'Data source: xCurrency. Last updated: {time}',
+    dataSource: 'Data source: Currency API (jsDelivr). Last updated: {time}',
   },
 
   // 生日
