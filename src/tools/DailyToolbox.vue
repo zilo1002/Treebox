@@ -559,9 +559,25 @@ const rateFrom = ref('HKD')
 const rateTo = ref('CNY')
 const rateInputVal = ref('935')
 const rateExpression = ref('935')
-const rateUpdated = ref('Aug 20, 2026 00:15:58')
-/* 内置静态汇率（2026-08-20）：实时接口拉不到时（离线/接口不通）就用这组 */
-const rates = ref({ CNY: 1, USD: 7.20, EUR: 7.85, JPY: 0.048, GBP: 9.15, KRW: 0.0052, HKD: 0.92, TWD: 0.22 })
+/* 上次拉到的汇率存在本地：每天打开先读缓存，离线就用这组；只有一次都没拉到过才用内置静态汇率 */
+const RATE_CACHE_KEY = 'treebox-live-rates'
+function loadCachedRates() {
+  try {
+    const raw = localStorage.getItem(RATE_CACHE_KEY)
+    if (!raw) return null
+    const data = JSON.parse(raw)
+    if (!data || !data.rates || typeof data.date !== 'string') return null
+    for (const c of ['CNY', 'USD', 'EUR', 'JPY', 'GBP', 'KRW', 'HKD', 'TWD']) {
+      const v = data.rates[c]
+      if (typeof v !== 'number' || !(v > 0)) return null
+    }
+    return data
+  } catch { return null }
+}
+const cachedRates = loadCachedRates()
+const rateUpdated = ref(cachedRates ? cachedRates.date : 'Aug 20, 2026 00:15:58')
+/* 内置静态汇率（2026-08-20）：一次都没拉到过时才用 */
+const rates = ref(cachedRates ? cachedRates.rates : { CNY: 1, USD: 7.20, EUR: 7.85, JPY: 0.048, GBP: 9.15, KRW: 0.0052, HKD: 0.92, TWD: 0.22 })
 
 /* 实时汇率：打开工具时从 jsDelivr 拉一次当日汇率（Currency API，每日更新） */
 const RATE_API = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json'
@@ -580,7 +596,8 @@ async function fetchLiveRates() {
     }
     rates.value = next
     if (data.date) rateUpdated.value = data.date
-  } catch { /* 拉不到就保持内置静态汇率 */ }
+    try { localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ rates: next, date: data.date })) } catch { /* 存不下就下次再拉 */ }
+  } catch { /* 拉不到就保持当前汇率（上次拉到的，或内置静态） */ }
 }
 
 const rateResult = computed(() => {
