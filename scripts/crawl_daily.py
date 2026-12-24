@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Treebox 每日资讯爬虫（无付费 API，Python 标准库）。
+
+规则见 docs/daily-news-rules.md，要点：
+- 三大区 时尚/AI/健康，大类/子分类全部呈现不轮换，配色八类全在；
+- 每子分类每天目标 3 条；抓取失败/原文为空/重复就丢掉换源，最多换源 3 轮，
+  仍不足标注「来源不足（换源试了 3 轮）」，不编造、不拿旧内容充数；
+- 来源路线：公开资讯检索 RSS（Bing News RSS）发现中文来源，再抓出版社原文页
+  提取正文段落；提取不到正文时用 RSS 摘要作原文节选并标注；
+- 外文条目无法可靠翻译时不入库，换中文源（中文占比过滤）；
+- 当天已完成直接跳过不重复抓；当天未完成时只补不足的子分类。
+
+用法：
+  python3 scripts/crawl_daily.py            # 今天没跑完才跑
+  python3 scripts/crawl_daily.py --force    # 强制重跑今天全部子分类
+  python3 scripts/crawl_daily.py --only 绘画,秀场   # 只跑指定大类（调试）
+输出：public/data/daily.json
+"""
+import argparse
+import concurrent.futures as cf
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATH = os.path.join(ROOT, "public", "data", "daily.json")
+TZ = dt.timezone(dt.timedelta(hours=8))  # Asia/Shanghai
+TARGET = 3
+MAX_ROUNDS = 3
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
+
+# ---------------------------------------------------------------- 分类与检索词
+# 结构：区 -> 大类 -> 子分类 -> (检索词列表[每轮一个], 相关性关键词)
+# 检索词第 1 轮用第一个，补不满时第 2/3 轮换后面的词（换源）。
+TAXONOMY = [
+    ("fashion", "时尚", [
+        ("服装", [
+            ("日常穿搭", ["日常穿搭 技巧", "通勤穿搭 搭配", "穿搭 指南 趋势"], ["穿搭", "搭配", "通勤"]),
+            ("街头风格", ["街头风格 穿搭", "街头潮流 服饰", "街头风 时尚"], ["街头", "潮流", "穿搭"]),
+            ("复古穿搭", ["复古穿搭 搭配", "复古风 服装 趋势", "vintage 穿搭"], ["复古", "穿搭", "vintage"]),
+            ("极简穿搭", ["极简穿搭 搭配", "极简风 服装", "简约穿搭 技巧"], ["极简", "简约", "穿搭"]),
+            ("礼服晚装", ["礼服 晚装 设计", "晚礼服 趋势", "红毯 礼服"], ["礼服", "晚装", "红毯"]),
+            ("面料工艺", ["服装面料 工艺", "面料 创新 纺织", "新型面料 服装"], ["面料", "纺织", "工艺"]),
+        ]),
+        ("美妆", [
+            ("底妆", ["底妆 技巧 粉底", "底妆 教程 美妆", "粉底液 测评"], ["底妆", "粉底", "遮瑕"]),
+            ("眼妆", ["眼妆 教程 技巧", "眼影 妆容 趋势", "眼线 眼妆"], ["眼妆", "眼影", "眼线"]),
+            ("唇妆", ["唇妆 口红 趋势", "口红 色号 推荐", "唇釉 测评"], ["唇", "口红", "唇釉"]),
+            ("护肤", ["护肤 技巧 研究", "护肤品 成分", "皮肤护理 指南"], ["护肤", "皮肤", "成分"]),
+            ("发型", ["发型 趋势 造型", "流行发型 设计", "烫发 染发 趋势"], ["发型", "烫发", "染发"]),
+            ("香氛", ["香水 香氛 趋势", "香氛 新品 发布", "调香 香水"], ["香水", "香氛", "调香"]),
+        ]),
+        ("配色", [
+            ("装修配色", ["装修配色 搭配", "家居配色 设计", "室内色彩搭配"], ["装修", "家居", "配色", "室内"]),
+            ("摄影配色", ["摄影 色彩搭配", "摄影 色调 后期", "照片 色彩 构图"], ["摄影", "色调", "色彩"]),
+            ("主题配色", ["主题色彩 设计配色", "色彩搭配 方案 设计", "配色灵感 色卡"], ["配色", "色彩", "色卡"]),
+            ("绘画配色", ["绘画 色彩搭配", "画画 配色 技巧", "色彩理论 绘画"], ["绘画", "配色", "色彩"]),
+            ("UI/App配色", ["UI设计 配色", "App界面 色彩设计", "界面配色 趋势"], ["UI", "界面", "配色", "App"]),
+            ("场景配色", ["场景设计 色彩", "舞台美术 色彩", "空间色彩 设计"], ["场景", "色彩", "空间"]),
+            ("动画配色", ["动画 色彩设计", "动画美术 色彩", "动漫 配色"], ["动画", "色彩", "配色"]),
+            ("节日配色", ["节日 色彩搭配", "节日装饰 配色", "节庆 色彩 设计"], ["节日", "节庆", "配色", "色彩"]),
+        ]),
+        ("绘画", [
+            ("油画", ["油画 展览 作品", "油画家 创作", "油画 技法"], ["油画"]),
+            ("水彩", ["水彩画 作品 展览", "水彩 技法 教程", "水彩画家"], ["水彩"]),
+            ("插画", ["插画 设计 作品", "插画师 创作", "插画 展览"], ["插画"]),
+            ("国画", ["国画 展览 作品", "中国画 创作", "水墨画 展览"], ["国画", "中国画", "水墨"]),
+            ("版画", ["版画 展览 作品", "版画艺术 创作", "木刻版画"], ["版画", "木刻"]),
+            ("速写", ["速写 绘画 技巧", "速写 作品 展览", "素描 速写 教程"], ["速写", "素描"]),
+        ]),
+        ("设计", [
+            ("平面设计", ["平面设计 趋势", "平面设计 作品", "视觉设计 案例"], ["平面设计", "视觉设计"]),
+            ("字体设计", ["字体设计 新字体", "字库 字体 发布", "汉字字体 设计"], ["字体", "字库"]),
+            ("包装设计", ["包装设计 案例", "产品包装 设计趋势", "品牌包装 设计"], ["包装"]),
+            ("海报设计", ["海报设计 作品", "海报 视觉设计", "电影海报 设计"], ["海报"]),
+            ("品牌设计", ["品牌设计 案例", "品牌视觉 升级", "LOGO设计 品牌"], ["品牌", "LOGO", "标志"]),
+            ("空间设计", ["空间设计 案例", "室内空间 设计", "展厅空间 设计"], ["空间设计", "室内设计", "展厅"]),
+        ]),
+        ("秀场", [
+            ("时装周", ["时装周 秀场 发布", "时装周 新款", "中国国际时装周"], ["时装周", "秀场"]),
+            ("高级定制", ["高级定制 时装 发布", "高定秀 礼服", "高级定制 品牌"], ["高级定制", "高定"]),
+            ("成衣发布", ["时装 成衣 发布会", "新款成衣 发布 品牌", "服装新品发布秀"], ["成衣", "发布", "时装"]),
+            ("后台花絮", ["时装周 后台 花絮", "秀场后台 模特", "时装秀 后台"], ["后台", "秀场", "时装周"]),
+            ("街拍造型", ["时装周 街拍 造型", "时尚街拍 穿搭", "街拍 造型 趋势"], ["街拍", "造型"]),
+        ]),
+    ]),
+    ("ai", "AI", [
+        ("资讯", [
+            ("模型发布", ["AI大模型 发布", "大模型 新版本 发布", "大语言模型 发布 更新"], ["大模型", "模型", "发布"]),
+            ("产品动态", ["AI产品 发布 更新", "人工智能 应用 上线", "AI工具 新功能"], ["AI", "人工智能", "产品"]),
+            ("行业动态", ["人工智能 行业 动态", "AI产业 政策 市场", "人工智能 公司 投资"], ["人工智能", "AI", "行业"]),
+        ]),
+        ("Skill", [
+            ("编程技能", ["AI编程 工具 技巧", "Claude Code 使用技巧", "AI写代码 效率"], ["编程", "代码", "Claude", "Cursor"]),
+            ("办公技能", ["AI办公 效率 技巧", "AI 文档 PPT 工具", "智能办公 应用"], ["办公", "效率", "文档"]),
+            ("创作技能", ["AI创作 工具 技巧", "AI写作 辅助", "AI生成 内容创作"], ["创作", "写作", "生成"]),
+        ]),
+        ("Prompt", [
+            ("写作Prompt", ["提示词 写作 AI 技巧", "ChatGPT 写作提示词", "AI提示词 模板"], ["提示词", "Prompt", "写作"]),
+            ("编程Prompt", ["编程 提示词 AI", "代码生成 提示词", "AI编程 提示词技巧"], ["提示词", "编程", "代码"]),
+            ("图像视频Prompt", ["AI绘画 提示词 技巧", "AI视频 生成 提示词", "文生图 提示词"], ["提示词", "AI绘画", "文生图", "AI视频"]),
+        ]),
+        ("模型", [
+            ("闭源模型", ["GPT Claude Gemini 大模型 发布", "闭源大模型 更新", "OpenAI Anthropic 模型"], ["GPT", "Claude", "Gemini", "大模型"]),
+            ("开源模型", ["开源大模型 发布", "开源模型 权重 发布", "国产开源大模型"], ["开源", "模型"]),
+            ("多模态模型", ["多模态大模型 发布", "多模态 AI 模型", "视觉语言模型"], ["多模态", "模型"]),
+        ]),
+        ("AI互通", [
+            ("MCP", ["MCP协议 AI工具", "Model Context Protocol MCP", "MCP 服务器 工具"], ["MCP"]),
+            ("API与工具调用", ["AI API 工具调用", "大模型 API 接口 更新", "Function Calling 工具调用"], ["API", "工具调用", "接口"]),
+            ("Agent互通", ["AI Agent 协议 互通", "智能体 协作 框架", "Agent 框架 开源"], ["Agent", "智能体"]),
+        ]),
+        ("AI小技巧", [
+            ("效率技巧", ["AI效率 技巧 方法", "用AI提升效率", "AI工具 省时间 技巧"], ["AI", "效率", "技巧"]),
+            ("学习技巧", ["AI学习 技巧 方法", "用AI学习 辅导", "AI辅助 学习"], ["AI", "学习"]),
+            ("创作技巧", ["AI创作 技巧 灵感", "AI辅助 创作 方法", "AI生成 创意"], ["AI", "创作", "创意"]),
+        ]),
+        ("数据链路", [
+            ("RAG检索", ["RAG 检索增强 生成", "RAG 知识库 优化", "检索增强 大模型"], ["RAG", "检索"]),
+            ("向量与数据处理", ["向量数据库 AI 应用", "数据处理 大模型 训练", "向量检索 技术"], ["向量", "数据"]),
+            ("评估与观测", ["大模型 评估 基准", "LLM 评测 排行榜", "AI模型 观测 监控"], ["评估", "评测", "基准", "观测"]),
+        ]),
+    ]),
+    ("health", "健康", [
+        ("美食", [
+            ("营养饮食", ["营养饮食 健康 研究", "膳食指南 营养", "均衡饮食 健康"], ["营养", "膳食", "饮食"]),
+            ("健康食谱", ["健康食谱 做法", "低脂食谱 健康餐", "家常健康菜 谱"], ["食谱", "健康餐", "菜谱"]),
+            ("时令食材", ["时令食材 健康", "应季蔬菜 营养", "时令水果 营养"], ["时令", "应季", "食材"]),
+        ]),
+        ("身体", [
+            ("运动健身", ["运动健身 健康 研究", "健身 训练 方法", "有氧运动 健康益处"], ["运动", "健身", "训练"]),
+            ("睡眠恢复", ["睡眠 健康 研究", "改善睡眠 方法", "睡眠质量 恢复"], ["睡眠"]),
+            ("体态拉伸", ["拉伸 体态 改善", "体态矫正 训练", "久坐 拉伸 放松"], ["拉伸", "体态", "久坐"]),
+        ]),
+        ("心理", [
+            ("压力管理", ["心理压力 缓解 研究", "压力管理 方法", "减压 心理 健康"], ["压力", "减压", "心理"]),
+            ("情绪调节", ["情绪调节 心理 方法", "情绪管理 心理学", "焦虑 情绪 缓解"], ["情绪", "焦虑", "心理"]),
+            ("正念放松", ["正念 放松 研究", "正念冥想 健康", "冥想 放松 方法"], ["正念", "冥想", "放松"]),
+        ]),
+    ]),
+]
+
+# 内容农场/低质域名黑名单（命中直接丢弃换源）
+DOMAIN_DENY = ("baijiahao.baidu.com", "mbd.baidu.com", "haokan.baidu.com",
+               "www.iesdouyin.com", "v.douyin.com", "www.xiaohongshu.com")
+SOURCE_NAMES = {
+    "sohu.com": "搜狐", "news.qq.com": "腾讯新闻", "sina.com.cn": "新浪",
+    "36kr.com": "36氪", "csdn.net": "CSDN", "ifeng.com": "凤凰网",
+    "chinanews.com": "中新网", "ithome.com": "IT之家", "163.com": "网易",
+    "people.com.cn": "人民网", "xinhuanet.com": "新华网", "cctv.com": "央视网",
+    "thepaper.cn": "澎湃新闻", "jiemian.com": "界面新闻", "yicai.com": "第一财经",
+    "ebiotrade.com": "生物探索", "epochtimes.com": "大纪元", "zol.com.cn": "中关村在线",
+    "pconline.com.cn": "太平洋电脑网", "vogue.com.cn": "VOGUE时尚网",
+}
+BOILERPLATE = ("责任编辑", "版权所有", "扫码关注", "关注公众号", "点击查看",
+               "原标题", "本文来源", "转载请", "免责声明", "广告", "下载APP",
+               "打开APP", "查看更多", "相关阅读", "推荐阅读")
+
+
+def http_get(url, timeout=12):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read(1_500_000)
+        charset = r.headers.get_content_charset()
+    if not charset:
+        m = re.search(rb'charset=["\']?([\w-]+)', raw[:4000], re.I)
+        charset = m.group(1).decode("ascii", "ignore") if m else "utf-8"
+    try:
+        return raw.decode(charset, "ignore")
+    except (LookupError, UnicodeDecodeError):
+        return raw.decode("utf-8", "ignore")
+
+
+def clean_text(s):
+    s = html.unescape(s or "")
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def chinese_ratio(s):
+    if not s:
+        return 0.0
+    han = len(re.findall(r"[一-鿿]", s))
+    letters = len(re.findall(r"[A-Za-z一-鿿]", s))
+    return han / letters if letters else 0.0
+
+
+def parse_rss(query):
+    """公开资讯检索 RSS：发现中文来源，返回候选条目列表。"""
+    url = ("https://www.bing.com/news/search?q=" + urllib.parse.quote(query)
+           + "&format=rss&setlang=zh-CN")
+    xml = http_get(url)
+    root = ET.fromstring(xml.encode("utf-8"))
+    ns = {"News": "https://www.bing.com/news/search"}
+    items = []
+    for it in root.findall(".//item"):
+        link = it.findtext("link") or ""
+        m = re.search(r"[?&]url=([^&]+)", link)
+        real_url = urllib.parse.unquote(m.group(1)) if m else link
+        source = it.findtext("News:Source", default="", namespaces=ns) or ""
+        image = it.findtext("News:Image", default="", namespaces=ns) or ""
+        if image.startswith("http://"):
+            image = "https://" + image[7:]
+        pub = None
+        raw_date = it.findtext("pubDate") or ""
+        try:
+            pub = parsedate_to_datetime(raw_date).astimezone(TZ)
+        except Exception:
+            pub = None
+        items.append({
+            "title": clean_text(it.findtext("title")),
+            "desc": clean_text(it.findtext("description")),
+            "url": real_url,
+            "source": clean_text(source),
+            "image": image,
+            "published": pub,
+        })
+    return items
+
+
+def extract_article(url):
+    """抓出版社原文页，提取正文段落与 og:image。失败返回 ('', '')。"""
+    try:
+        page = http_get(url, timeout=10)
+    except Exception:
+        return "", ""
+    page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page,
+                  flags=re.S | re.I)
+    og = ""
+    m = re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', page, re.I)
+    if not m:
+        m = re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', page, re.I)
+    if m:
+        og = html.unescape(m.group(1))
+        if og.startswith("//"):
+            og = "https:" + og
+    paras, seen = [], set()
+    for p in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S | re.I):
+        t = clean_text(p)
+        if len(t) < 28 or t in seen:
+            continue
+        if any(b in t for b in BOILERPLATE):
+            continue
+        if chinese_ratio(t) < 0.35:
+            continue
+        seen.add(t)
+        paras.append(t)
+    text = "\n\n".join(paras)
+    return text, og
+
+
+def score_candidate(c, keywords, today):
+    title, desc = c["title"], c["desc"]
+    score = 0
+    for kw in keywords:
+        if kw.lower() in title.lower():
+            score += 12
+        if kw.lower() in desc.lower():
+            score += 4
+    if c["published"]:
+        age = (today - c["published"].date()).days
+        if age <= 3:
+            score += 50
+        elif age <= 14:
+            score += 35
+        elif age <= 90:
+            score += 20
+        elif age <= 365:
+            score += 6
+        else:
+            score -= 25
+    score += min(len(desc) // 60, 8)
+    host = urllib.parse.urlparse(c["url"]).netloc
+    if "msn." in host:
+        score -= 6  # 转载聚合，正文提取成功率低，降权但不禁用
+    return score
+
+
+def make_summary(text, limit=150):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for sep in ("。", "！", "？", "；"):
+        idx = cut.rfind(sep)
+        if idx > 60:
+            return cut[:idx + 1]
+    return cut.rstrip("，、；：") + "…"
+
+
+def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, target=TARGET):
+    """单子分类：最多换源 3 轮，凑满 TARGET 条真实条目。"""
+    accepted = []
+    rounds_used = 0
+    for rnd in range(MAX_ROUNDS):
+        if len(accepted) >= target:
+            break
+        rounds_used = rnd + 1
+        query = queries[min(rnd, len(queries) - 1)]
+        try:
+            candidates = parse_rss(query)
+        except Exception as e:
+            log["failed_sources"].append({"query": query, "error": repr(e)[:160]})
+            continue
+        # 过滤：中文、相关性、黑名单、去重
+        pool = []
+        for c in candidates:
+            host = urllib.parse.urlparse(c["url"]).netloc
+            if not c["title"] or not c["url"].startswith("http"):
+                continue
+            if len(c["title"]) < 8 or len(re.findall(r"[一-鿿]", c["title"])) < 4:
+                continue  # 纯日期/无意义标题丢弃换源
+            if any(d in host for d in DOMAIN_DENY):
+                continue
+            if chinese_ratio(c["title"] + c["desc"]) < 0.35:
+                continue  # 外文无法可靠翻译，不入库，换中文源
+            if c["url"] in used_urls:
+                continue
+            norm_title = re.sub(r"\W+", "", c["title"])[:40]
+            if norm_title in used_titles:
+                continue
+            title_hits = sum(1 for kw in keywords
+                             if kw.lower() in c["title"].lower())
+            desc_hits = sum(1 for kw in keywords
+                            if kw.lower() in c["desc"].lower())
+            if title_hits == 0 and desc_hits < 2:
+                continue  # 相关性不够，丢掉换源，不硬塞
+            c["_score"] = score_candidate(c, keywords, today)
+            c["_norm_title"] = norm_title
+            pool.append(c)
+        pool.sort(key=lambda c: -c["_score"])
+        # 逐条抓原文页，凑满为止；抓不到正文用 RSS 摘要作节选
+        for c in pool:
+            if len(accepted) >= target:
+                break
+            if c["url"] in used_urls or c["_norm_title"] in used_titles:
+                continue
+            original, og_image = extract_article(c["url"])
+            excerpt_only = False
+            if len(original) < 180:
+                if len(c["desc"]) >= 180:
+                    original = c["desc"]
+                    excerpt_only = True
+                else:
+                    continue  # 原文为空，丢掉换源
+            truncated = len(original) > 3000
+            if truncated:
+                original = original[:3000].rstrip() + "…"
+            pub = c["published"]
+            item = {
+                "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
+                "title": c["title"],
+                "summary": make_summary(c["desc"] or original),
+                "original": original,
+                "excerptOnly": excerpt_only or truncated,
+                "sourceName": c["source"] or next(
+                    (v for k, v in SOURCE_NAMES.items()
+                     if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
+                    urllib.parse.urlparse(c["url"]).netloc),
+                "sourceUrl": c["url"],
+                "imageUrl": og_image or c["image"] or "",
+                "publishedAt": pub.strftime("%Y-%m-%d") if pub else today.isoformat(),
+                "dateKnown": bool(pub),
+            }
+            accepted.append(item)
+            used_urls.add(c["url"])
+            used_titles.add(c["_norm_title"])
+        time.sleep(0.3)
+    return accepted, rounds_used
+
+
+def load_existing():
+    try:
+        with open(OUT_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="强制重跑今天全部子分类")
+    ap.add_argument("--only", default="", help="只跑指定大类，逗号分隔（调试）")
+    args = ap.parse_args()
+
+    now = dt.datetime.now(TZ)
+    today = now.date()
+    existing = load_existing()
+    only = {s.strip() for s in args.only.split(",") if s.strip()}
+
+    # 当天已完成不重复抓；未完成只补不足子分类
+    keep = {}  # (区,大类,子分类) -> 已满条目
+    partial = {}  # (区,大类,子分类) -> 不足但已有的条目，只补缺口
+    if existing and existing.get("date") == today.isoformat() and not args.force and not only:
+        short = existing.get("log", {}).get("shortList", [])
+        if not short:
+            print(f"{today} 已完成（{existing.get('totals', {}).get('items', '?')} 条），跳过不重复抓。")
+            return 0
+        for sec in existing.get("sections", []):
+            for cat in sec.get("categories", []):
+                for sub in cat.get("subcategories", []):
+                    if sub.get("count", 0) >= TARGET:
+                        keep[(sec["name"], cat["name"], sub["name"])] = sub["items"]
+                    elif sub.get("items"):
+                        partial[(sec["name"], cat["name"], sub["name"])] = sub["items"]
+        print(f"{today} 未完成，只补 {len(short)} 个不足子分类。")
+
+    used_urls, used_titles = set(), set()
+    for items in list(keep.values()) + list(partial.values()):
+        for it in items:
+            used_urls.add(it["sourceUrl"])
+            used_titles.add(re.sub(r"\W+", "", it["title"])[:40])
+
+    log = {"failed_sources": [], "shortList": [], "rounds": {}}
+    sections_out = []
+    total_items = 0
+    total_subs = 0
+    full_subs = 0
+
+    # 先把所有待跑子分类列出来，并发抓（每子分类内部仍按轮换源）
+    jobs = []
+    for sec_id, sec_name, cats in TAXONOMY:
+        for cat_name, subs in cats:
+            if only and cat_name not in only:
+                continue
+            for sub_name, queries, keywords in subs:
+                if (sec_name, cat_name, sub_name) in keep:
+                    continue
+                need = TARGET - len(partial.get((sec_name, cat_name, sub_name), []))
+                jobs.append((sec_name, cat_name, sub_name, queries, keywords, need))
+
+    results = {}
+
+    def run_job(job):
+        sec_name, cat_name, sub_name, queries, keywords, need = job
+        # 并发下 used 集合只做尽力去重，落库前再全局去重一遍
+        items, rounds = crawl_subcategory(
+            queries, keywords, today, set(used_urls), set(used_titles), log,
+            target=need)
+        return (sec_name, cat_name, sub_name), items, rounds
+
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        for key, items, rounds in ex.map(run_job, jobs):
+            results[key] = (items, rounds)
+            print(f"  {key[0]}/{key[1]}/{key[2]}: {len(items)} 条（换源 {rounds} 轮）")
+
+    # 全局去重：同 URL/同标题只留第一处，后面子分类因此变少则如实标注不足
+    seen_urls, seen_titles = set(), set()
+    for sec_id, sec_name, cats in TAXONOMY:
+        cats_out = []
+        for cat_name, subs in cats:
+            subs_out = []
+            for sub_name, queries, keywords in subs:
+                total_subs += 1
+                key = (sec_name, cat_name, sub_name)
+                if key in keep:
+                    items, rounds = keep[key], 0
+                elif only and cat_name not in only:
+                    items, rounds = [], 0
+                else:
+                    got, rounds = results.get(key, ([], 0))
+                    items = partial.get(key, []) + got
+                deduped = []
+                for it in items:
+                    nt = re.sub(r"\W+", "", it["title"])[:40]
+                    if it["sourceUrl"] in seen_urls or nt in seen_titles:
+                        continue
+                    seen_urls.add(it["sourceUrl"])
+                    seen_titles.add(nt)
+                    deduped.append(it)
+                items = deduped[:TARGET]
+                short = len(items) < TARGET
+                if short:
+                    log["shortList"].append({
+                        "section": sec_name, "category": cat_name,
+                        "subcategory": sub_name, "count": len(items),
+                        "note": f"来源不足（换源试了 {rounds} 轮）",
+                    })
+                else:
+                    full_subs += 1
+                log["rounds"][f"{sec_name}/{cat_name}/{sub_name}"] = rounds
+                total_items += len(items)
+                subs_out.append({
+                    "name": sub_name,
+                    "target": TARGET,
+                    "count": len(items),
+                    "short": short,
+                    "note": f"来源不足（换源试了 {rounds} 轮）" if short else "",
+                    "items": items,
+                })
+            cats_out.append({"name": cat_name, "subcategories": subs_out})
+        sections_out.append({"id": sec_id, "name": sec_name, "categories": cats_out})
+
+    section_totals = {}
+    for sec in sections_out:
+        section_totals[sec["name"]] = sum(
+            sub["count"] for cat in sec["categories"] for sub in cat["subcategories"])
+
+    payload = {
+        "date": today.isoformat(),
+        "generatedAt": now.strftime("%Y-%m-%d %H:%M:%S"),
+        "timezone": "Asia/Shanghai",
+        "totals": {
+            "items": total_items,
+            "subcategories": total_subs,
+            "fullSubcategories": full_subs,
+            "shortSubcategories": total_subs - full_subs,
+            "bySection": section_totals,
+        },
+        "sections": sections_out,
+        "log": log,
+    }
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    print(f"\n完成：{today} 共 {total_items} 条，子分类 {full_subs}/{total_subs} 满 {TARGET} 条，"
+          f"不足 {total_subs - full_subs} 个。各区：{section_totals}")
+    if log["shortList"]:
+        print("不足清单：")
+        for s in log["shortList"]:
+            print(f"  {s['section']}/{s['category']}/{s['subcategory']}: {s['count']} 条")
+    print(f"已写入 {OUT_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

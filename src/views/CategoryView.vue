@@ -1,6 +1,7 @@
 <template>
   <div class="category-view">
-    <ShelfGrid v-if="category"
+    <DailyNews v-if="category && category.id === 'dailynews'" />
+    <ShelfGrid v-else-if="category"
       :title="`${category.icon} ${category.name}`"
       :tools="category.tools" />
     <div v-else class="empty-state">
@@ -14,6 +15,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAppStore } from '../stores/app'
 import ShelfGrid from '../components/ShelfGrid.vue'
+import DailyNews from '../tools/DailyNews.vue'
 
 const route = useRoute()
 const store = useAppStore()

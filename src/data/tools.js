@@ -58,6 +58,17 @@
       { id: 'fh-github', name: 'GitHub 下载', icon: '🐙', type: 'formathub', view: 'github', desc: 'GitHub/Gitee 文件下载' },
     ]
   },
+  {
+    id: 'dailynews',
+    name: '每日资讯',
+    icon: '🗞️',
+    color: '#356B57',
+    tools: [
+      { id: 'news-fashion', name: '时尚资讯', icon: '👗', type: 'dailynews', view: 'fashion', desc: '服装/美妆/配色/绘画/设计/秀场' },
+      { id: 'news-ai', name: 'AI资讯', icon: '🤖', type: 'dailynews', view: 'ai', desc: '资讯/Skill/Prompt/模型/互通/技巧/数据链路' },
+      { id: 'news-health', name: '健康资讯', icon: '🌿', type: 'dailynews', view: 'health', desc: '美食/身体/心理' },
+    ]
+  },
 ]
 
 export const toolTypeMap = {
@@ -77,14 +88,15 @@ export const toolTypeMap = {
   codereplace: () => import('../tools/CodeReplaceTool.vue'),
   image: () => import('../tools/ImageTool.vue'),
   formathub: () => import('../tools/FormatHubTool.vue'),
+  dailynews: () => import('../tools/DailyNews.vue'),
 }
 
 export const toolIcons = {
   rename: '📁', proofread: '📋', citation: '📑', base64: '🔐', qrcode: '📱', timer: '⏱️', random: '🎲',
-  barrage: '📢', color: '🎨', text: '📝', calc: '🧮', image: '🗜️',
+  barrage: '📢', color: '🎨', text: '📝', calc: '🧮', image: '🗜️', dailynews: '🗞️',
 }
 
 export const toolDescs = {
   rename: '批量重命名', proofread: '排版检查修复', citation: '参考文献管理', base64: '编解码', qrcode: '生成识别', timer: '计时器', random: '生成随机',
-  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理',
+  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理', dailynews: '每日时尚/AI/健康资讯',
 }
