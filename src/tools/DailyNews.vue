@@ -196,7 +196,8 @@ function toggleFav(it) {
       original: it.original || '', excerptOnly: !!it.excerptOnly,
       archiveOnly: !!it.archiveOnly,
       sourceName: it.sourceName, sourceUrl: it.sourceUrl,
-      imageUrl: it.imageUrl || '', publishedAt: it.publishedAt,
+      imageUrl: it.imageUrl || '', palette: paletteOf(it),
+      publishedAt: it.publishedAt,
       dateKnown: it.dateKnown, secName: it.secName, cat: it.cat,
       sub: it.sub, favCategory: '', savedAt: new Date().toISOString(),
     }, ...favorites.value]
@@ -359,13 +360,118 @@ function freshness(it) {
   return `${Math.floor(days / 365)} 年前`
 }
 
+/* ---------- 图片质量与配色色卡 ---------- */
+// 旧收藏快照/旧数据里的装饰图不显示；新数据已由爬虫按尺寸过滤
+const BAD_IMG_RE = /(logo|banner|qrcode|qr_code|二维码|sprite|placeholder|favicon|avatar|(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))/i
+function badImageUrl(url) { return !url || BAD_IMG_RE.test(decodeURIComponent(url)) }
+
+const COLOR_NAMES = {
+  米白: '#F3EDE2', 奶白: '#FAF6EE', 象牙白: '#FFFFF0', 暖白: '#FAF3E7', 冷白: '#F4F7FA',
+  奶油: '#FFF3D6', 白色: '#FFFFFF', 炭黑: '#2B2B2B', 黑色: '#1A1A1A', 深灰: '#5A5A5A',
+  浅灰: '#C9CDD2', 灰色: '#8A8F98', 银色: '#C0C6CE', 金色: '#C9A227', 酒红: '#7B2230',
+  砖红: '#B5503C', 玫红: '#D6336C', 红色: '#C0392B', 粉色: '#F2B8C6', 珊瑚: '#FF7F6B',
+  橙色: '#E67E22', 焦糖: '#B4713B', 杏色: '#F5CBA7', 鹅黄: '#F7DC6F', 黄色: '#F1C40F',
+  驼色: '#C19A6B', 卡其: '#B8A888', 棕色: '#7B4B2A', 咖色: '#6F4E37', 原木: '#C8A87C',
+  木色: '#B08968', 墨绿: '#1E5631', 军绿: '#556B2F', 橄榄绿: '#808000', 豆绿: '#9CAF88',
+  浅绿: '#A9DFBF', 绿色: '#2E7D52', 湖蓝: '#3E7CB1', 天蓝: '#7FB3D5', 雾蓝: '#8FA8C3',
+  浅蓝: '#AED6F1', 深蓝: '#1B3A5C', 藏青: '#232946', 蓝色: '#2E6FB7', 青色: '#2AA198',
+  紫色: '#7D5BA6',
+}
+const COLOR_RE = new RegExp(
+  Object.keys(COLOR_NAMES).sort((a, b) => b.length - a.length).join('|'), 'g')
+function paletteOf(it) {
+  if (Array.isArray(it.palette) && it.palette.length) {
+    return it.palette.map(c => typeof c === 'string' ? { name: c, hex: c } : c)
+  }
+  // 旧数据/收藏没有 palette 时，从文中颜色名现提取
+  const text = `${it.title || ''}${it.summary || ''}${it.original || ''}`
+  const out = [], seen = new Set()
+  for (const m of text.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
+    let hx = m[0].toUpperCase()
+    if (hx.length === 4) hx = '#' + [...hx.slice(1)].map(c => c + c).join('')
+    if (hx === '#FFFFFF' || hx === '#000000' || seen.has(hx)) continue
+    seen.add(hx); out.push({ name: hx, hex: hx })
+    if (out.length >= 6) return out
+  }
+  for (const m of text.matchAll(COLOR_RE)) {
+    const hex = COLOR_NAMES[m[0]]
+    if (seen.has(hex)) continue
+    seen.add(hex); out.push({ name: m[0], hex })
+    if (out.length >= 6) break
+  }
+  return out
+}
+const copiedHex = ref('')
+async function copyHex(hex) {
+  try {
+    await navigator.clipboard.writeText(hex)
+    copiedHex.value = hex
+    setTimeout(() => { if (copiedHex.value === hex) copiedHex.value = '' }, 1200)
+  } catch { /* 剪贴板不可用时静默，色值本身可见 */ }
+}
+
 /* ---------- 卡片组件（三处共用） ---------- */
 const NewsCard = defineComponent({
   props: { it: { type: Object, required: true } },
   setup(p) {
     return () => {
       const it = p.it
-      const hasImg = it.imageUrl && !imgErr.value.has(it.id)
+      const hasImg = it.imageUrl && !badImageUrl(it.imageUrl)
+        && !imgErr.value.has(it.id)
+      const isColor = it.cat === '配色'
+      const palette = isColor ? paletteOf(it) : []
+      const showPalette = isColor && palette.length >= 3
+      const visual = showPalette
+        ? h('div', { class: 'dn-imgwrap dn-palette-wrap' }, [
+            h('div', { class: 'dn-palette' }, palette.map(c =>
+              h('button', {
+                class: 'dn-swatch', key: c.hex, title: `复制 ${c.hex}`,
+                style: { background: c.hex },
+                onClick: e => { e.stopPropagation(); copyHex(c.hex) },
+              }, [
+                h('span', { class: 'dn-swatch-name' }, c.name),
+                h('span', { class: 'dn-swatch-hex' },
+                  copiedHex.value === c.hex ? '已复制' : c.hex),
+              ]))),
+            hasImg
+              ? h('button', {
+                  class: 'dn-view-orig', title: '查看原文图',
+                  onClick: e => { e.stopPropagation(); lightbox.value = it },
+                }, '原图')
+              : null,
+          ])
+        : isColor
+          ? h('div', { class: 'dn-imgwrap' }, [
+              h('div', { class: 'dn-imgfallback dn-color-fallback' }, [
+                h('span', it.sub),
+                hasImg
+                  ? h('button', {
+                      class: 'dn-view-orig dn-view-orig-inline', title: '查看原文图',
+                      onClick: e => { e.stopPropagation(); lightbox.value = it },
+                    }, '看原图')
+                  : null,
+              ]),
+            ])
+          : hasImg
+            ? h('div', { class: 'dn-imgwrap' }, [
+                h('img', {
+                  src: it.imageUrl, alt: it.title, loading: 'lazy',
+                  referrerpolicy: 'no-referrer', title: '点击放大',
+                  onError: () => imgErr.value.add(it.id),
+                  onLoad: e => {
+                    const { naturalWidth: w, naturalHeight: hgt } = e.target
+                    if (w && (w < 600 || hgt < 338 || w / hgt > 2.5 || w / hgt < 0.5)) {
+                      imgErr.value.add(it.id)
+                    }
+                  },
+                  onClick: e => { e.stopPropagation(); lightbox.value = it },
+                }),
+              ])
+            : (it.secName === '时尚'
+                ? h('div', { class: 'dn-imgwrap' }, [
+                    h('div', { class: 'dn-imgfallback' }, it.sub),
+                  ])
+                : null)
       const backText = it.original || it.summary || ''
       const backLabel = it.archiveOnly
         ? '归档条目 · 总结（全文见出处）'
@@ -378,20 +484,7 @@ const NewsCard = defineComponent({
       }, [
         h('div', { class: 'dn-card-inner' }, [
           h('div', { class: 'dn-face dn-front' }, [
-            hasImg
-              ? h('div', { class: 'dn-imgwrap' }, [
-                  h('img', {
-                    src: it.imageUrl, alt: it.title, loading: 'lazy',
-                    referrerpolicy: 'no-referrer', title: '点击放大',
-                    onError: () => imgErr.value.add(it.id),
-                    onClick: e => { e.stopPropagation(); lightbox.value = it },
-                  }),
-                ])
-              : (it.secName === '时尚'
-                  ? h('div', { class: 'dn-imgwrap' }, [
-                      h('div', { class: 'dn-imgfallback' }, it.sub),
-                    ])
-                  : null),
+            visual,
             h('button', {
               class: ['dn-fav-btn', { on: favIds.value.has(it.id) }],
               title: favIds.value.has(it.id) ? '取消收藏' : '收藏，刷新不删',
@@ -543,6 +636,28 @@ const NewsCard = defineComponent({
   color: var(--accent, #356B57); font-size: 1.05rem; letter-spacing: 0.35em;
   background: linear-gradient(150deg, var(--bg-muted, #EEF3EC), var(--bg-raised, #FAFBF7));
 }
+.dn-imgwrap { position: relative; aspect-ratio: 16 / 10; height: auto; max-height: 150px; }
+.dn-palette-wrap { background: var(--bg-muted, #EEF3EC); }
+.dn-palette { display: flex; height: 100%; }
+.dn-swatch {
+  flex: 1; min-width: 0; border: none; cursor: copy; padding: 0 2px;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  gap: 1px; padding-bottom: 8px;
+}
+.dn-swatch-name, .dn-swatch-hex {
+  font-size: 0.68rem; line-height: 1.25; white-space: nowrap;
+  color: #25352A; background: rgba(250, 251, 247, 0.78);
+  padding: 0 4px; border-radius: 4px;
+}
+.dn-swatch-hex { font-family: ui-monospace, monospace; font-size: 0.6rem; }
+.dn-view-orig {
+  position: absolute; right: 8px; bottom: 8px; z-index: 2;
+  padding: 3px 10px; border-radius: 999px; cursor: zoom-in;
+  border: 1px solid var(--border); background: rgba(250, 251, 247, 0.92);
+  color: var(--accent, #356B57); font-size: 0.72rem;
+}
+.dn-color-fallback { flex-direction: column; gap: 8px; }
+.dn-view-orig-inline { position: static; letter-spacing: normal; }
 .dn-fav-btn {
   position: absolute; top: 8px; right: 8px; z-index: 2;
   width: 34px; height: 34px; border-radius: 50%; cursor: pointer;

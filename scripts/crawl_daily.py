@@ -28,6 +28,7 @@ import html
 import json
 import os
 import re
+import struct
 import sys
 import time
 import urllib.parse
@@ -192,6 +193,179 @@ def http_get(url, timeout=12):
         return raw.decode("utf-8", "ignore")
 
 
+# ---------------------------------------------------------------- 图片质量
+# 宁缺毋滥：横幅/低清/小图/logo 不显示，丑图淘汰换下一候选，没有合格图就无图。
+_BAD_IMG_RE = re.compile(
+    r"(logo|banner|qrcode|qr_code|二维码|sprite|placeholder|favicon|avatar|"
+    r"(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))", re.I)
+_IMG_Q_CACHE = {}
+MIN_IMG_W, MIN_IMG_H = 600, 338
+MIN_IMG_BYTES = 15000
+
+
+def image_url_bad(url):
+    return bool(url) and bool(_BAD_IMG_RE.search(urllib.parse.unquote(url)))
+
+
+def _fetch_image_bytes(url, limit=262144):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        total = r.headers.get("Content-Length")
+        data = r.read(limit + 1)
+    return data, (int(total) if total and total.isdigit() else None)
+
+
+def parse_image_size(data):
+    """标准库解析 jpeg/png/webp/gif 尺寸，返回 (宽, 高) 或 None。"""
+    try:
+        if data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR":
+            return struct.unpack(">II", data[16:24])
+        if data[:6] in (b"GIF87a", b"GIF89a"):
+            return struct.unpack("<HH", data[6:10])
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            kind = data[12:16]
+            if kind == b"VP8X":
+                w = int.from_bytes(data[24:27], "little") + 1
+                h = int.from_bytes(data[27:30], "little") + 1
+                return w, h
+            if kind == b"VP8L":
+                bits = int.from_bytes(data[21:25], "little")
+                return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+            if kind == b"VP8 ":
+                w = struct.unpack("<H", data[26:28])[0] & 0x3FFF
+                h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
+                return w, h
+            return None
+        if data[:2] == b"\xff\xd8":  # JPEG：找 SOF 段
+            i = 2
+            while i + 9 < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                    i += 2
+                    continue
+                seg_len = struct.unpack(">H", data[i + 2:i + 4])[0]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                              0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                    return w, h
+                i += 2 + seg_len
+    except Exception:
+        return None
+    return None
+
+
+def image_quality(url):
+    """校验一张图是否够格显示。返回 dict(ok, score, width, height, reason)。"""
+    if url in _IMG_Q_CACHE:
+        return _IMG_Q_CACHE[url]
+    result = {"ok": False, "score": 0, "width": 0, "height": 0, "reason": ""}
+    try:
+        if not url or image_url_bad(url):
+            result["reason"] = "疑似logo/横幅/二维码等装饰图"
+        else:
+            data, total = _fetch_image_bytes(url)
+            size = parse_image_size(data)
+            file_bytes = total if total is not None else (
+                len(data) if len(data) <= 262144 else None)
+            if not size:
+                result["reason"] = "尺寸解析不到（非常规图片）"
+            else:
+                w, h = size
+                ratio = w / h if h else 0
+                result.update(width=w, height=h)
+                if w < MIN_IMG_W or h < MIN_IMG_H:
+                    result["reason"] = f"尺寸太小 {w}x{h}"
+                elif ratio > 2.5 or ratio < 0.5:
+                    result["reason"] = f"比例太极端 {w}x{h}"
+                elif file_bytes is not None and file_bytes < MIN_IMG_BYTES:
+                    result["reason"] = f"文件太小 {file_bytes}B"
+                else:
+                    result["ok"] = True
+                    # 分数：面积（封顶）+ 比例接近 16:10 加分
+                    result["score"] = (min(w * h, 1600 * 1000) / 10000
+                                       - abs(ratio - 1.6) * 40)
+    except Exception as e:
+        result["reason"] = f"抓取失败 {type(e).__name__}"
+    _IMG_Q_CACHE[url] = result
+    return result
+
+
+def pick_best_image(candidates):
+    """多候选里挑合格且最好的；没有合格的返回空（无图不显示丑图）。"""
+    seen, best, best_score = set(), "", None
+    checked = 0
+    for url in candidates:
+        if not url or url in seen or image_url_bad(url):
+            continue
+        seen.add(url)
+        checked += 1
+        if checked > 8:
+            break
+        q = image_quality(url)
+        if q["ok"] and (best_score is None or q["score"] > best_score):
+            best, best_score = url, q["score"]
+    return best
+
+
+# 配色色卡：原文十六进制色值优先，其次文中提到的颜色名（近似色值）
+COLOR_NAMES = {
+    "米白": "#F3EDE2", "奶白": "#FAF6EE", "象牙白": "#FFFFF0", "暖白": "#FAF3E7",
+    "冷白": "#F4F7FA", "奶油": "#FFF3D6", "白色": "#FFFFFF", "炭黑": "#2B2B2B",
+    "黑色": "#1A1A1A", "深灰": "#5A5A5A", "浅灰": "#C9CDD2", "灰色": "#8A8F98",
+    "银色": "#C0C6CE", "金色": "#C9A227", "酒红": "#7B2230", "砖红": "#B5503C",
+    "玫红": "#D6336C", "红色": "#C0392B", "粉色": "#F2B8C6", "珊瑚": "#FF7F6B",
+    "橙色": "#E67E22", "焦糖": "#B4713B", "杏色": "#F5CBA7", "鹅黄": "#F7DC6F",
+    "黄色": "#F1C40F", "驼色": "#C19A6B", "卡其": "#B8A888", "棕色": "#7B4B2A",
+    "咖色": "#6F4E37", "原木": "#C8A87C", "木色": "#B08968", "墨绿": "#1E5631",
+    "军绿": "#556B2F", "橄榄绿": "#808000", "豆绿": "#9CAF88", "浅绿": "#A9DFBF",
+    "绿色": "#2E7D52", "湖蓝": "#3E7CB1", "天蓝": "#7FB3D5", "雾蓝": "#8FA8C3",
+    "浅蓝": "#AED6F1", "深蓝": "#1B3A5C", "藏青": "#232946", "蓝色": "#2E6FB7",
+    "青色": "#2AA198", "紫色": "#7D5BA6",
+}
+_COLOR_RE = re.compile("|".join(sorted(COLOR_NAMES, key=len, reverse=True)))
+
+
+def extract_palette(text):
+    """提取配色色卡：先找十六进制色值，不足再补文中颜色名。最多 6 色。"""
+    text = text or ""
+    palette, seen = [], set()
+    for m in re.finditer(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", text):
+        hx = m.group(0).upper()
+        if len(hx) == 4:
+            hx = "#" + "".join(c * 2 for c in hx[1:])
+        if hx in ("#FFFFFF", "#000000") or hx in seen:
+            continue
+        seen.add(hx)
+        palette.append({"name": hx, "hex": hx})
+        if len(palette) >= 6:
+            return palette
+    for m in _COLOR_RE.finditer(text):
+        name = m.group(0)
+        hx = COLOR_NAMES[name]
+        if hx in seen:
+            continue
+        seen.add(hx)
+        palette.append({"name": name, "hex": hx})
+        if len(palette) >= 6:
+            break
+    return palette
+
+
+
+_SECRET_RE = re.compile(
+    r"(AKID[0-9A-Za-z]{16,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_\-]{20,}|"
+    r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
+
+
+def redact_secrets(text):
+    """原文里疑似密钥的字符串脱敏，避免把别人的 key 转载出去/被推送拦截。"""
+    return _SECRET_RE.sub("[疑似密钥已脱敏]", text or "")
+
+
 def clean_text(s):
     s = html.unescape(s or "")
     s = re.sub(r"<[^>]+>", " ", s)
@@ -257,16 +431,14 @@ def _abs_image(src, base_url):
     src = urllib.parse.urljoin(base_url, src)
     if not src.startswith("http"):
         return ""
-    low = src.lower()
-    if any(x in low for x in ("logo", "icon", "avatar", "sprite",
-                              "qrcode", "qr_code", "placeholder",
-                              "blank.", "loading", "favicon")):
+    if image_url_bad(src) or "blank." in src.lower() or "loading" in src.lower():
         return ""
     return src
 
 
-def extract_page_image(page, base_url):
-    """依次找 og:image / twitter:image / image_src / 正文首图。"""
+def extract_page_images(page, base_url):
+    """收集图片候选：og/twitter/image_src 在前，正文图在后。"""
+    candidates = []
     patterns = [
         r'property=["\']og:image(?::url)?["\'][^>]*content=["\']([^"\']+)',
         r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image(?::url)?["\']',
@@ -276,12 +448,10 @@ def extract_page_image(page, base_url):
         r'itemprop=["\']image["\'][^>]*content=["\']([^"\']+)',
     ]
     for pat in patterns:
-        m = re.search(pat, page, re.I)
-        if m:
+        for m in re.finditer(pat, page, re.I):
             img = _abs_image(m.group(1), base_url)
-            if img:
-                return img
-    # 正文首图：跳过小图（宽高属性都小于 200 的）和装饰图
+            if img and img not in candidates:
+                candidates.append(img)
     for tag in re.findall(r"<img\b[^>]*>", page, re.I):
         src_m = (re.search(r'\bdata-(?:src|original|lazy-src)=["\']([^"\']+)', tag, re.I)
                  or re.search(r'\bsrc=["\']([^"\']+)', tag, re.I))
@@ -289,12 +459,19 @@ def extract_page_image(page, base_url):
             continue
         w = re.search(r'\bwidth=["\']?(\d+)', tag, re.I)
         h = re.search(r'\bheight=["\']?(\d+)', tag, re.I)
-        if w and h and int(w.group(1)) < 200 and int(h.group(1)) < 200:
+        if w and h and int(w.group(1)) < 300 and int(h.group(1)) < 300:
             continue
         img = _abs_image(src_m.group(1), base_url)
-        if img and re.search(r"\.(jpe?g|png|webp|gif)(\?|$)", img, re.I):
-            return img
-    return ""
+        if img and img not in candidates:
+            candidates.append(img)
+        if len(candidates) >= 12:
+            break
+    return candidates
+
+
+def extract_page_image(page, base_url):
+    """候选图过质量过滤后挑最好的；没有合格图返回空。"""
+    return pick_best_image(extract_page_images(page, base_url))
 
 
 def extract_article(url):
@@ -421,16 +598,16 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
             pub = c["published"]
             item = {
                 "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
-                "title": c["title"],
-                "summary": make_summary(c["desc"] or original),
-                "original": original,
+                "title": redact_secrets(c["title"]),
+                "summary": redact_secrets(make_summary(c["desc"] or original)),
+                "original": redact_secrets(original),
                 "excerptOnly": excerpt_only or truncated,
                 "sourceName": c["source"] or next(
                     (v for k, v in SOURCE_NAMES.items()
                      if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
                     urllib.parse.urlparse(c["url"]).netloc),
                 "sourceUrl": c["url"],
-                "imageUrl": og_image or c["image"] or "",
+                "imageUrl": og_image or pick_best_image([c["image"]]),
                 "publishedAt": pub.strftime("%Y-%m-%d") if pub else today.isoformat(),
                 "dateKnown": bool(pub),
             }
@@ -447,7 +624,8 @@ def light_item(sec_id, sec_name, cat_name, sub_name, it):
     return {
         "id": it["id"], "title": it["title"], "summary": it["summary"],
         "sourceName": it["sourceName"], "sourceUrl": it["sourceUrl"],
-        "imageUrl": it.get("imageUrl", ""), "publishedAt": it["publishedAt"],
+        "imageUrl": it.get("imageUrl", ""), "palette": it.get("palette", []),
+        "publishedAt": it["publishedAt"],
         "dateKnown": it.get("dateKnown", False),
         "excerptOnly": it.get("excerptOnly", False),
         "sectionId": sec_id, "section": sec_name,
@@ -593,37 +771,50 @@ def attach_archive_weekly(existing, payload, now):
 
 
 def backfill_images(existing, now):
-    """只给今日无图条目补图（抓原文页提取图片），不重抓内容。"""
-    targets = []
+    """存量图片复检：已有图按新质量规则验，不合格的换原文页合格图，
+    换不到就撤图；无图条目尝试补合格图。只处理图片，不重抓正文。"""
+    entries = []  # (大类, 条目)
     for sec in existing.get("sections", []):
         for cat in sec.get("categories", []):
             for sub in cat.get("subcategories", []):
                 for it in sub.get("items", []):
-                    if not it.get("imageUrl"):
-                        targets.append(it)
-    print(f"无图条目 {len(targets)} 条，开始补图…")
+                    entries.append((cat["name"], it))
+    before = sum(1 for _c, it in entries if it.get("imageUrl"))
+    print(f"存量复检：共 {len(entries)} 条，其中有图 {before} 条…")
 
-    def fetch(it):
+    def process(entry):
+        cat_name, it = entry
+        if cat_name == "配色":
+            it["palette"] = extract_palette(
+                it["title"] + it["summary"] + it.get("original", ""))
+        old = it.get("imageUrl", "")
+        if old and image_quality(old)["ok"]:
+            return "kept"
         _text, img = extract_article(it["sourceUrl"])
-        return it, img
+        if img and img != old:
+            it["imageUrl"] = img
+            return "replaced" if old else "filled"
+        if old:
+            it["imageUrl"] = ""
+            return "removed"
+        return "still_none"
 
-    filled = 0
+    counts = {"kept": 0, "replaced": 0, "removed": 0,
+              "filled": 0, "still_none": 0}
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for it, img in ex.map(fetch, targets):
-            if img:
-                it["imageUrl"] = img
-                filled += 1
-    total = sum(len(sub["items"]) for sec in existing["sections"]
-                for cat in sec["categories"] for sub in cat["subcategories"])
-    with_img = sum(1 for sec in existing["sections"] for cat in sec["categories"]
-                   for sub in cat["subcategories"] for it in sub["items"]
-                   if it.get("imageUrl"))
+        for r in ex.map(process, entries):
+            counts[r] += 1
+    after = sum(1 for _c, it in entries if it.get("imageUrl"))
+    palette_cards = sum(1 for c, it in entries
+                        if c == "配色" and len(it.get("palette", [])) >= 3)
     weekly = attach_archive_weekly(existing, existing, now)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(existing, f, ensure_ascii=False, indent=1)
-    print(f"补图完成：新增 {filled} 条，有图 {with_img}/{total}；"
-          f"本周整理 {weekly['totals']['items']} 条"
-          f"（{weekly['range']['from']} ~ {weekly['range']['to']}）。")
+    print(f"复检完成：保留 {counts['kept']}，换图 {counts['replaced']}，"
+          f"撤图 {counts['removed']}，新补 {counts['filled']}，"
+          f"仍无图 {counts['still_none']}；有图 {before} -> {after}/{len(entries)}；"
+          f"配色色卡 {palette_cards} 条；"
+          f"本周整理 {weekly['totals']['items']} 条。")
     return 0
 
 
@@ -640,7 +831,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="强制重跑今天全部子分类")
     ap.add_argument("--only", default="", help="只跑指定大类，逗号分隔（调试）")
     ap.add_argument("--backfill-images", action="store_true",
-                    help="只给今日无图条目补图并生成归档/本周整理")
+                    help="存量图片质量复检+补图，并生成归档/本周整理")
     args = ap.parse_args()
 
     now = dt.datetime.now(TZ)
@@ -738,6 +929,10 @@ def main():
                     seen_titles.add(nt)
                     deduped.append(it)
                 items = deduped[:TARGET]
+                if cat_name == "配色":
+                    for it in items:
+                        it["palette"] = extract_palette(
+                            it["title"] + it["summary"] + it.get("original", ""))
                 short = len(items) < TARGET
                 if short:
                     log["shortList"].append({

@@ -36,7 +36,7 @@
          "excerptOnly": true,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261220A006LN00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OYm3ZV6-VTIPi1TdRQWHzYXA-k3TGrrgnPra5RhUdiAw4AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/OcH3kZTUFcaZHnc4EvHqpQTJ_-t3xuyj4bIwQlRnFXkHoAA/641",
          "publishedAt": "2026-12-20",
          "dateKnown": true
         },
@@ -195,7 +195,7 @@
          "excerptOnly": true,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261213A0CM5D00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OdmXc6cWCutIk732RN8wpXLhcVec6NVgfw8xRzxGRpDBYAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/OweWaJfCl04fxEqe3Gov-PqwfNl3VGV_KZpunbtkdkV1wAA/641",
          "publishedAt": "2026-12-13",
          "dateKnown": true
         }
@@ -228,7 +228,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20260116A01U4G00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OrBDKXRSVuAzD9Ruw8AHyHKoI7bOqRqmVlBNzzB06npU8AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/Oz-nSvJRfFkdXGlAuYWVD1tFteg7h4O3EeM_vX6UU8pm0AA/641",
          "publishedAt": "2026-01-16",
          "dateKnown": true
         },
@@ -240,7 +240,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://finance.sina.com.cn/roll/20071207/03501842162.shtml",
-         "imageUrl": "http://i0.sinaimg.cn/cj/pc/2004-11-24/32/U804P31T32D14887F651DT20041124131051.jpg",
+         "imageUrl": "",
          "publishedAt": "2007-12-07",
          "dateKnown": true
         }
@@ -261,7 +261,7 @@
          "excerptOnly": false,
          "sourceName": "搜狐",
          "sourceUrl": "https://www.sohu.com/a/1114886096_123014498",
-         "imageUrl": "https://q1.itc.cn/q_70/images03/20261215/77a3e580fece4bb790bd0f8019be61df.png",
+         "imageUrl": "https://q4.itc.cn/q_70/images03/20261215/7355327ab1d042429d50b2066db5fa52.png",
          "publishedAt": "2026-12-15",
          "dateKnown": true
         },
@@ -285,7 +285,7 @@
          "excerptOnly": false,
          "sourceName": "凤凰网",
          "sourceUrl": "https://fashion.ifeng.com/c/7mXOZ77UfBd",
-         "imageUrl": "https://e0.ifengimg.com/12/2019/0509/1770295E865A733B3FC88127AD8257B744A2F44F_size33_w426_h424.jpeg",
+         "imageUrl": "https://x0.ifengimg.com/ucms/2022_05/20B903E4FDFBB2BFE6240FC545BD87FBA9243DC1_size26_w1000_h1000.png",
          "publishedAt": "2019-05-09",
          "dateKnown": true
         }
@@ -311,7 +311,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20260331A06KQ700",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OT8U5oHyS11G0cbCUTsKuTETdGcYetgznN40BIyWivF_QAA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2026-03-31",
          "dateKnown": true
         },
@@ -356,7 +356,7 @@
          "excerptOnly": false,
          "sourceName": "中关村在线",
          "sourceUrl": "https://soft.zol.com.cn/1175/11750431.html",
-         "imageUrl": "https://xaizai-fd.zol-img.com.cn/t_s800x2000/g8/M00/00/0A/ChMkLWkMMzmII1qmAAAkKgsRMR0AAGDXwPlk_4AACRC849.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-05-10",
          "dateKnown": true
         },
@@ -401,7 +401,7 @@
          "excerptOnly": true,
          "sourceName": "www.bjnews.com.cn",
          "sourceUrl": "https://www.bjnews.com.cn/detail/1788921305129015.html",
-         "imageUrl": "",
+         "imageUrl": "https://static.bjnews.com.cn/www/v6/images/footer032.png",
          "publishedAt": "2026-09-09",
          "dateKnown": true
         },
@@ -425,7 +425,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://finance.sina.com.cn/stock/enterprise/2024-11-14/doc-incvzsef0315550.shtml",
-         "imageUrl": "https://n.sinaimg.cn/finance/transform/464/w199h265/20241114/6c72-c4c586909c28bda676524b708c47c29b.png",
+         "imageUrl": "",
          "publishedAt": "2024-11-14",
          "dateKnown": true
         }
@@ -446,7 +446,7 @@
          "excerptOnly": false,
          "sourceName": "大纪元",
          "sourceUrl": "https://www.epochtimes.com/gb/26/12/19/n14910156.htm",
-         "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+         "imageUrl": "https://i.epochtimes.com/assets/uploads/2026/12/id14910161-shutterstock_2602968307.jpg",
          "publishedAt": "2026-12-19",
          "dateKnown": true
         },
@@ -503,7 +503,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923686/1d5ae17e606801sq7y",
-         "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+         "imageUrl": "https://k.sinaimg.cn/n/default/f8781c75/20260807/local_016.jpeg/w700d1q75cms.jpg",
          "publishedAt": "2026-12-19",
          "dateKnown": true
         },
@@ -515,7 +515,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923687/1d5ae17e706801gszs",
-         "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+         "imageUrl": "https://k.sinaimg.cn/n/default/f8781c75/20260807/local_018.jpeg/w700d1q75cms.jpg",
          "publishedAt": "2026-12-19",
          "dateKnown": true
         }
@@ -560,7 +560,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20260910A0BX5700",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O3j5zsUp6eZuL7x6s84rnx7JDX2J9k52-NYRyP8G8WwFgAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OZ9p1ZoOrAsUZn_0N_MnXEkrTyJhR6jT9TDfLs3KvxCa8AA/641",
          "publishedAt": "2026-09-10",
          "dateKnown": true
         }
@@ -588,7 +588,33 @@
          "sourceUrl": "https://house.focus.cn/zixun/b49b3bd0ff112926.html",
          "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
          "publishedAt": "2019-09-02",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "灰色",
+           "hex": "#8A8F98"
+          },
+          {
+           "name": "蓝色",
+           "hex": "#2E6FB7"
+          },
+          {
+           "name": "墨绿",
+           "hex": "#1E5631"
+          },
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          },
+          {
+           "name": "白色",
+           "hex": "#FFFFFF"
+          },
+          {
+           "name": "黑色",
+           "hex": "#1A1A1A"
+          }
+         ]
         },
         {
          "id": "20a308306050",
@@ -600,7 +626,33 @@
          "sourceUrl": "https://www.epochtimes.com/gb/21/6/5/n13001064.htm",
          "imageUrl": "https://i.epochtimes.com/assets/uploads/2021/06/id13002491-shutterstock_1719900919-700x359.jpg",
          "publishedAt": "2021-06-06",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "蓝色",
+           "hex": "#2E6FB7"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "紫色",
+           "hex": "#7D5BA6"
+          },
+          {
+           "name": "白色",
+           "hex": "#FFFFFF"
+          },
+          {
+           "name": "灰色",
+           "hex": "#8A8F98"
+          },
+          {
+           "name": "深蓝",
+           "hex": "#1B3A5C"
+          }
+         ]
         },
         {
          "id": "1a8f4885d658",
@@ -610,9 +662,31 @@
          "excerptOnly": false,
          "sourceName": "www.qianjia.com",
          "sourceUrl": "https://www.qianjia.com/html/2018-09/10_304775.html",
-         "imageUrl": "https://www.qianjia.com/HotImages/2018/08/img20180820164534678.jpg",
+         "imageUrl": "https://www.qianjia.com/Upload/News/20180910/images/201809101157529849.jpg",
          "publishedAt": "2018-09-10",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "白色",
+           "hex": "#FFFFFF"
+          },
+          {
+           "name": "银色",
+           "hex": "#C0C6CE"
+          },
+          {
+           "name": "棕色",
+           "hex": "#7B4B2A"
+          },
+          {
+           "name": "金色",
+           "hex": "#C9A227"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          }
+         ]
         }
        ]
       },
@@ -631,9 +705,10 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://tech.sina.com.cn/digi/dc/2013-10-22/09502816850.shtml",
-         "imageUrl": "http://i1.sinaimg.cn/IT/cr/2013/1022/2753583609.jpg",
+         "imageUrl": "",
          "publishedAt": "2013-10-22",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "03eea5e0d144",
@@ -645,7 +720,25 @@
          "sourceUrl": "https://www.sohu.com/a/1115084340_122004016",
          "imageUrl": "",
          "publishedAt": "2026-12-15",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "蓝色",
+           "hex": "#2E6FB7"
+          },
+          {
+           "name": "紫色",
+           "hex": "#7D5BA6"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "橙色",
+           "hex": "#E67E22"
+          }
+         ]
         },
         {
          "id": "3981cef41d2a",
@@ -655,9 +748,10 @@
          "excerptOnly": false,
          "sourceName": "太平洋电脑网",
          "sourceUrl": "https://pcedu.pconline.com.cn/874/8741441.html",
-         "imageUrl": "https://img0.pconline.com.cn/pconline/1701/06/1483691905897_8741441_79_thumb_00.jpg",
+         "imageUrl": "",
          "publishedAt": "2017-01-06",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         }
        ]
       },
@@ -676,9 +770,10 @@
          "excerptOnly": true,
          "sourceName": "www.meihua.info",
          "sourceUrl": "https://www.meihua.info/article/4888145174823936",
-         "imageUrl": "https://www.meihua.info/static/images/common/full-empty.png",
+         "imageUrl": "",
          "publishedAt": "2022-08-15",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "93fefaa3e5b1",
@@ -690,7 +785,33 @@
          "sourceUrl": "https://www.ifanr.com/app/1155484",
          "imageUrl": "https://s3.ifanr.com/wp-content/uploads/2019/01/pxfa.png",
          "publishedAt": "2019-02-28",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "橙色",
+           "hex": "#E67E22"
+          },
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          },
+          {
+           "name": "白色",
+           "hex": "#FFFFFF"
+          },
+          {
+           "name": "黑色",
+           "hex": "#1A1A1A"
+          },
+          {
+           "name": "黄色",
+           "hex": "#F1C40F"
+          }
+         ]
         },
         {
          "id": "d7d387a8febf",
@@ -702,7 +823,33 @@
          "sourceUrl": "https://tech.sina.com.cn/roll/2017-11-09/doc-ifynsait6631992.shtml",
          "imageUrl": "http://n.sinaimg.cn/translate/20171109/GE5Z-fynnnse0497320.jpg",
          "publishedAt": "2017-11-09",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "黄色",
+           "hex": "#F1C40F"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "橙色",
+           "hex": "#E67E22"
+          },
+          {
+           "name": "蓝色",
+           "hex": "#2E6FB7"
+          },
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          },
+          {
+           "name": "珊瑚",
+           "hex": "#FF7F6B"
+          }
+         ]
         }
        ]
       },
@@ -721,9 +868,10 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261222A09AUE00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/Oo8xvavKuX3ncsN7BjMS8bshXk2BM1zDPU3l8Uzp9Ut4oAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OzKWSMxCeU_i0LsLeKgg93KhivWDTAjV04QZy_GC4q5-sAA/641",
          "publishedAt": "2026-12-22",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "815c7d4ac656",
@@ -735,7 +883,21 @@
          "sourceUrl": "https://www.sohu.com/a/1115582691_120843220",
          "imageUrl": "https://q8.itc.cn/images01/20261216/16812bb8733a4f769dc70ec7191bafe7.jpeg",
          "publishedAt": "2026-12-16",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "蓝色",
+           "hex": "#2E6FB7"
+          },
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          }
+         ]
         },
         {
          "id": "c77d654edab7",
@@ -747,7 +909,8 @@
          "sourceUrl": "https://www.sohu.com/a/1114260214_121106842",
          "imageUrl": "https://q2.itc.cn/q_70/images03/20261213/d1498024da8e40e1b53c166bf1075001.jpeg",
          "publishedAt": "2026-12-13",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         }
        ]
       },
@@ -768,7 +931,33 @@
          "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-10/doc-inkcrwsk6465941.shtml",
          "imageUrl": "https://n.sinaimg.cn/spider20261210/239/w666h373/20261210/bc68-1874fa86ced4c7b13724c8662b50e38b.jpg",
          "publishedAt": "2026-12-10",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "深蓝",
+           "hex": "#1B3A5C"
+          },
+          {
+           "name": "米白",
+           "hex": "#F3EDE2"
+          },
+          {
+           "name": "橄榄绿",
+           "hex": "#808000"
+          },
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          },
+          {
+           "name": "豆绿",
+           "hex": "#9CAF88"
+          },
+          {
+           "name": "紫色",
+           "hex": "#7D5BA6"
+          }
+         ]
         },
         {
          "id": "eb817140aae4",
@@ -780,7 +969,8 @@
          "sourceUrl": "https://www.sohu.com/a/1116767620_122066678",
          "imageUrl": "",
          "publishedAt": "2026-12-18",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "893386db5f63",
@@ -792,7 +982,8 @@
          "sourceUrl": "https://www.msn.cn/zh-cn/news/other/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E7%94%A8ai%E5%81%9A%E7%9A%84%E7%95%8C%E9%9D%A2-%E6%80%BB%E6%9C%89%E4%B8%80%E8%82%A1ai%E5%91%B3/ar-AA2kenEA",
          "imageUrl": "",
          "publishedAt": "2026-12-24",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         }
        ]
       },
@@ -813,7 +1004,17 @@
          "sourceUrl": "https://sh.focus.cn/zixun/fbdf46378af27bc7.html",
          "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
          "publishedAt": "2020-07-24",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "绿色",
+           "hex": "#2E7D52"
+          },
+          {
+           "name": "灰色",
+           "hex": "#8A8F98"
+          }
+         ]
         },
         {
          "id": "b50a0dbe4b14",
@@ -825,7 +1026,8 @@
          "sourceUrl": "https://sh.focus.cn/zixun/eb8d158667ccf617.html",
          "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
          "publishedAt": "2018-04-27",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "04e5a946edfa",
@@ -837,7 +1039,8 @@
          "sourceUrl": "https://www.cnr.cn/shanghai/tt/20171016/t20171016_523989178.shtml",
          "imageUrl": "https://www.cnr.cn/shanghai/tt/20171016/W020171016821344757602.jpg",
          "publishedAt": "2017-10-16",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         }
        ]
       },
@@ -856,9 +1059,10 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20260221A02CJZ00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OZtzlPClHaDUvzk0PuTFOs4MfVw3Ib1V2oACgNuJAkA2MAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/O-SEJjc6BpbYuvG_EdkhbqmUr6W0TbpSe2iA6owhFTcyYAA/641",
          "publishedAt": "2026-02-21",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "b60f32e8f449",
@@ -870,7 +1074,21 @@
          "sourceUrl": "https://news.qq.com/rain/a/20250516A03JNM00",
          "imageUrl": "",
          "publishedAt": "2025-05-16",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "金色",
+           "hex": "#C9A227"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "黑色",
+           "hex": "#1A1A1A"
+          }
+         ]
         },
         {
          "id": "b2a6e04bd305",
@@ -880,9 +1098,10 @@
          "excerptOnly": false,
          "sourceName": "人民网",
          "sourceUrl": "https://paper.people.com.cn/rmrb/pc/content/202507/20/content_30088914.html",
-         "imageUrl": "https://paper.people.com.cn/testx/template/amucsite/projectPaper/rmPaper/files/images/down.png",
+         "imageUrl": "https://paper.people.com.cn/rmrb/pc/pic/202507/20/8d628541-684a-4f75-9ec9-61ed0ebea2fd.jpg.2",
          "publishedAt": "2025-07-20",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         }
        ]
       },
@@ -901,9 +1120,19 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261129A081V100",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O0kqk4gzatDEwZQLwEbOY8RO4yl6dRdV0o3CXyzlPWKjwAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/O5Fr7xqOFIcj2Uc1UB7vvQirzMjHObyMTFssjXH8_aCYgAA/641",
          "publishedAt": "2026-11-29",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "金色",
+           "hex": "#C9A227"
+          },
+          {
+           "name": "粉色",
+           "hex": "#F2B8C6"
+          }
+         ]
         },
         {
          "id": "d059d61735ec",
@@ -913,9 +1142,10 @@
          "excerptOnly": false,
          "sourceName": "人民网",
          "sourceUrl": "https://world.people.com.cn/n1/2018/1129/c107182-30432889.html",
-         "imageUrl": "https://world.people.com.cn/img/2020peopleindex/img/arrow2.png",
+         "imageUrl": "",
          "publishedAt": "2018-11-29",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": []
         },
         {
          "id": "515ac941eac4",
@@ -925,9 +1155,27 @@
          "excerptOnly": false,
          "sourceName": "www.voachinese.com",
          "sourceUrl": "https://www.voachinese.com/a/a-21-w2006-12-25-voa31-57882232/1061137.html",
-         "imageUrl": "https://www.voachinese.com/Content/responsive/VOA/img/top_logo_news.png",
+         "imageUrl": "",
          "publishedAt": "2006-12-25",
-         "dateKnown": true
+         "dateKnown": true,
+         "palette": [
+          {
+           "name": "金色",
+           "hex": "#C9A227"
+          },
+          {
+           "name": "银色",
+           "hex": "#C0C6CE"
+          },
+          {
+           "name": "红色",
+           "hex": "#C0392B"
+          },
+          {
+           "name": "白色",
+           "hex": "#FFFFFF"
+          }
+         ]
         }
        ]
       }
@@ -975,7 +1223,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261223A0G4CO00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O18UhQ4QGSAslNVEE6vOG1bRNaNGPn0LhTl3f90otv9y8AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/Otpm9qLAjIeCRBmoeO9AGEoZ5Yqv6Y1XDCCGPlieUw8NEAA/641",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         }
@@ -1020,7 +1268,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20251223A0287Q00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OvXMLST97CnOVcyhH00rWO9dABfELohSHUSAC4wjorfugAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/OBTm2EpoOLDEiwSbdEnObMlj45NVr_FLtpaT93e3LI7toAA/641",
          "publishedAt": "2025-12-23",
          "dateKnown": true
         }
@@ -1053,7 +1301,7 @@
          "excerptOnly": false,
          "sourceName": "www.eol.cn",
          "sourceUrl": "https://www.eol.cn/liuxue/yslx/202601138853.html",
-         "imageUrl": "https://www.eol.cn",
+         "imageUrl": "",
          "publishedAt": "2026-01-13",
          "dateKnown": true
         },
@@ -1086,7 +1334,7 @@
          "excerptOnly": true,
          "sourceName": "中新网",
          "sourceUrl": "https://www.chinanews.com/tp/2026/12-16/10749956.shtml",
-         "imageUrl": "https://image.cns.com.cn/2022homepage/images/toparr.png",
+         "imageUrl": "",
          "publishedAt": "2026-12-16",
          "dateKnown": true
         },
@@ -1155,7 +1403,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20241208A024I000",
-         "imageUrl": "https://inews.gtimg.com/om_ls/ORWA5AkVbkAaFY4tc4WAeVcFeH22RTOMQ-mpAcr9RqOMwAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OoKowjfOMRWsRSbwXwXDUn-SzcZAAp17AyNH79LSpMj84AA/641",
          "publishedAt": "2024-12-08",
          "dateKnown": true
         }
@@ -1176,7 +1424,7 @@
          "excerptOnly": false,
          "sourceName": "中关村在线",
          "sourceUrl": "https://soft.zol.com.cn/1152/11520280.html",
-         "imageUrl": "https://xaizai-fd.zol-img.com.cn/t_s800x2000/g8/M00/0E/02/ChMkLWkHNtCIdsWnAABiqHP6f3kAAF5TQDVv40AAGLA038.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-03-28",
          "dateKnown": true
         },
@@ -1188,7 +1436,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://edu.sina.com.cn/gaokao/2016-12-02/doc-ifxyiayq2043653.shtml",
-         "imageUrl": "http://n.sinaimg.cn/edu/transform/20161202/d7Ko-fxyiayr8808749.jpg",
+         "imageUrl": "",
          "publishedAt": "2016-12-02",
          "dateKnown": true
         },
@@ -1200,7 +1448,7 @@
          "excerptOnly": false,
          "sourceName": "epaper.gmw.cn",
          "sourceUrl": "https://epaper.gmw.cn/zhdsb/html/2022-10/26/nw.D110000zhdsb_20221026_1-05.htm",
-         "imageUrl": "https://epaper.gmw.cn/zhdsb/tplimg/left_ico.gif",
+         "imageUrl": "",
          "publishedAt": "2022-10-26",
          "dateKnown": true
         }
@@ -1226,7 +1474,7 @@
          "excerptOnly": false,
          "sourceName": "www.eol.cn",
          "sourceUrl": "https://www.eol.cn/liuxue/qita/ys20230904228237.html",
-         "imageUrl": "https://www.eol.cn/liuxue/upload/images/2023/13/63.jpg",
+         "imageUrl": "",
          "publishedAt": "2023-09-04",
          "dateKnown": true
         },
@@ -1271,7 +1519,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261222A0EOGI00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/ONbK_3y33jesYr9EZx8RmWUpBk1cvKHNYVo1_Y173tR1cAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/O00D2aWMQvbWZ_dYf4UM9Mr4jhFMqtxS2B7VDGH_ajsFsAA/641",
          "publishedAt": "2026-12-22",
          "dateKnown": true
         },
@@ -1295,7 +1543,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20250214A070PD00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O0WlN9Ju-nBh8lc1j68pXkpVaci13Db4-Dxw4sb1vjKaQAA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2025-02-14",
          "dateKnown": true
         }
@@ -1361,7 +1609,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261217A07T1E00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OjF2Ib-d2Otuk6oF9vx4ZgAAVlgEyFSGJhrSgCV6qTiEgAA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2026-12-17",
          "dateKnown": true
         },
@@ -1373,7 +1621,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261127A07LM100",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OY8WT2chvwB4fibbTUSOhJ1znhyUDlTV3R2mYJsdyyDqkAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OxYkj7ZZPqbKMtWKsGEj2O70vrssiObpUYQU9tAQzU5DAAA/641",
          "publishedAt": "2026-11-27",
          "dateKnown": true
         },
@@ -1385,7 +1633,7 @@
          "excerptOnly": false,
          "sourceName": "凤凰网",
          "sourceUrl": "https://fashion.ifeng.com/art/design/200908/0804_7119_1284707.shtml",
-         "imageUrl": "http://img.ifeng.com/res/200908/0804-050845_9848_25.jpg",
+         "imageUrl": "",
          "publishedAt": "2009-08-04",
          "dateKnown": true
         }
@@ -1451,7 +1699,7 @@
          "excerptOnly": true,
          "sourceName": "www.wabei.cn",
          "sourceUrl": "http://www.wabei.cn/Home/News/356597",
-         "imageUrl": "https://files.wabei.cn/web/img/content/qr.png",
+         "imageUrl": "",
          "publishedAt": "2026-06-26",
          "dateKnown": true
         },
@@ -1463,7 +1711,7 @@
          "excerptOnly": true,
          "sourceName": "news.iresearch.cn",
          "sourceUrl": "https://news.iresearch.cn/yx/2026/09/566674.shtml",
-         "imageUrl": "https://pic.iresearch.cn/news/202106/637602456238490025.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-09-18",
          "dateKnown": true
         },
@@ -1475,7 +1723,7 @@
          "excerptOnly": false,
          "sourceName": "gaokao.eol.cn",
          "sourceUrl": "https://gaokao.eol.cn/jiazhang/zhukao/202305/t20230530_2421715.shtml",
-         "imageUrl": "https://gaokao.eol.cn/e_include/gk/ceshi/header_log.jpg",
+         "imageUrl": "",
          "publishedAt": "2023-05-30",
          "dateKnown": true
         }
@@ -1501,7 +1749,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261223A05QY500",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OGhRBeLIrqczJ7EY0BoemXCsTJcg2t0VhBN04mJCeTeswAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OAE02AkWAFWuz7KG6K3NSVHY8F__cShAdPDZgPHKbUHRMAA/641",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -1603,7 +1851,7 @@
          "excerptOnly": false,
          "sourceName": "新华网",
          "sourceUrl": "http://www.gd.xinhuanet.com/20260921/1347650e6753457a9a0054a0c9474c30/c.html",
-         "imageUrl": "http://www.news.cn/detail2020/images/ewm.png",
+         "imageUrl": "",
          "publishedAt": "2026-09-21",
          "dateKnown": true
         },
@@ -1636,7 +1884,7 @@
          "excerptOnly": false,
          "sourceName": "凤凰网",
          "sourceUrl": "https://fashion.ifeng.com/c/85ccfzP67r4",
-         "imageUrl": "https://x0.ifengimg.com/ucms/2021_17/2CAD9FF9F3FA1A60B2B72D4AEB45BA7D19FC3340_size47_w504_h335.jpg",
+         "imageUrl": "https://x0.ifengimg.com/ucms/2022_05/20B903E4FDFBB2BFE6240FC545BD87FBA9243DC1_size26_w1000_h1000.png",
          "publishedAt": "2021-04-21",
          "dateKnown": true
         },
@@ -1648,7 +1896,7 @@
          "excerptOnly": false,
          "sourceName": "大纪元",
          "sourceUrl": "https://www.epochtimes.com/gb/10/3/22/n2853394.htm",
-         "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+         "imageUrl": "",
          "publishedAt": "2010-03-26",
          "dateKnown": true
         },
@@ -1660,7 +1908,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://fashion.sina.com.cn/b/sk/2014-09-21/0906/doc-ianfzhne6188195.shtml",
-         "imageUrl": "http://n.sinaimg.cn/transform/20140916/cfkptvx3545369.jpg",
+         "imageUrl": "",
          "publishedAt": "2014-09-21",
          "dateKnown": true
         }
@@ -1705,7 +1953,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://view.inews.qq.com/a/20260311A029Y300",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O0AsJ2R5X3v2pw3GZ90dA6uwxJFIxrdMreyas0lVDGtX8AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/OorarxTPS8xbkc2nrXVViln7Lj_7KA4hcH4dfH0aFc0eQAA/641",
          "publishedAt": "2026-03-11",
          "dateKnown": true
         }
@@ -1737,7 +1985,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkkt7649766.shtml",
-         "imageUrl": "https://n.sinaimg.cn/spider20261221/117/w600h317/20261221/c521-285d2914be8ab29b5f5574cbd08f6c80.png",
+         "imageUrl": "https://n.sinaimg.cn/spider20261221/479/w600h679/20261221/1286-90e6dba62284f252e91891fc2471276f.png",
          "publishedAt": "2026-12-21",
          "dateKnown": true
         },
@@ -1749,7 +1997,7 @@
          "excerptOnly": false,
          "sourceName": "新华网",
          "sourceUrl": "http://jjckb.xinhuanet.com/20261223/fab3559620db42e484ec1203636d25ad/c.html",
-         "imageUrl": "https://www.jjckb.cn/top/150106/img/xl_ewm.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -1794,7 +2042,7 @@
          "excerptOnly": false,
          "sourceName": "网易",
          "sourceUrl": "https://www.163.com/tech/article/LEP2ILMU00099BK0.html",
-         "imageUrl": "https://static.ws.126.net/163/f2e/product/post_nodejs/static/logo.png",
+         "imageUrl": "",
          "publishedAt": "2026-12-22",
          "dateKnown": true
         },
@@ -1851,7 +2099,7 @@
          "excerptOnly": false,
          "sourceName": "新华网",
          "sourceUrl": "https://www.xinhuanet.com/tech/20261224/8d5e38f3da8247b9bf9c97a54cc40433/c.html",
-         "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+         "imageUrl": "https://www.xinhuanet.com/tech/20261217/84ffa34e00d54893b24b76788bcb32a7/c7c0271aa02d4541a057c31074a68d17.jpg",
          "publishedAt": "2026-12-24",
          "dateKnown": true
         }
@@ -1877,7 +2125,7 @@
          "excerptOnly": true,
          "sourceName": "新浪",
          "sourceUrl": "https://finance.sina.com.cn/wm/2026-08-14/doc-ininhnxq2640643.shtml",
-         "imageUrl": "https://n.sinaimg.cn/spider20260814/775/w494h281/20260814/4822-1d2d22988aee603887f4a42bbe41f49f.png",
+         "imageUrl": "https://n.sinaimg.cn/spider20260814/44/w1080h564/20260814/e11e-caa415fd29e58323ce47b65be561c4d0.jpg",
          "publishedAt": "2026-08-14",
          "dateKnown": true
         },
@@ -1889,7 +2137,7 @@
          "excerptOnly": true,
          "sourceName": "中关村在线",
          "sourceUrl": "https://news.zol.com.cn/1230/12302786.html",
-         "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/02/ChMkLWp5TteIIhdjAADdrPtFsyoAAJX2gF6NnIAAN3E079.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-08-10",
          "dateKnown": true
         },
@@ -1934,7 +2182,7 @@
          "excerptOnly": false,
          "sourceName": "www.hkcna.hk",
          "sourceUrl": "https://www.hkcna.hk/cn/content/s6b20eac1e4b0a7a0379f5da9.html",
-         "imageUrl": "https://www.hkcna.hk/static/6a06cd19e4b05731cf1d1b70/ztsweb/img/footer/facebook-selected.png",
+         "imageUrl": "",
          "publishedAt": "2026-12-15",
          "dateKnown": true
         },
@@ -1967,7 +2215,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://cj.sina.com.cn/articles/view/7879995964/1d5af323c06801ax2r",
-         "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+         "imageUrl": "",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -2017,7 +2265,7 @@
          "excerptOnly": false,
          "sourceName": "生物探索",
          "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251230084557402.htm",
-         "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+         "imageUrl": "",
          "publishedAt": "2025-12-30",
          "dateKnown": true
         },
@@ -2041,7 +2289,7 @@
          "excerptOnly": false,
          "sourceName": "凤凰网",
          "sourceUrl": "https://news.ifeng.com/c/8XzfP1Edt4r",
-         "imageUrl": "https://x0.ifengimg.com/ucms/2024_12/BC9FBB08340B8013A4830E91FEF8416281C88DDA_size368_w560_h315.png",
+         "imageUrl": "https://x0.ifengimg.com/res/2024/D3BDAD0A30286C88C712EBDBCA4878C579BA2F2E_size102_w1080_h849.jpg",
          "publishedAt": "2024-03-16",
          "dateKnown": true
         }
@@ -2074,7 +2322,7 @@
          "excerptOnly": true,
          "sourceName": "中关村在线",
          "sourceUrl": "https://news.zol.com.cn/1231/12319702.html",
-         "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/0C/ChMkLWp-wp6IJldHAADHLJKOlgIAAJajQNScCAAAMdE408.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-08-14",
          "dateKnown": true
         },
@@ -2119,7 +2367,7 @@
          "excerptOnly": false,
          "sourceName": "人民网",
          "sourceUrl": "http://art.people.com.cn/n1/2023/1205/c41426-40132307.html",
-         "imageUrl": "http://art.people.com.cn/img/2020peopleindex/img/arrow2.png",
+         "imageUrl": "",
          "publishedAt": "2023-12-05",
          "dateKnown": true
         },
@@ -2131,7 +2379,7 @@
          "excerptOnly": false,
          "sourceName": "CSDN",
          "sourceUrl": "https://www.csdn.net/article/2026-07-22/163107623",
-         "imageUrl": "https://i-blog.csdnimg.cn/img_convert/6bd80fbd59159b651328722e47984a18.png",
+         "imageUrl": "https://i-blog.csdnimg.cn/img_convert/f16886f980cd77abb735b7140fdabcb6.png",
          "publishedAt": "2026-07-22",
          "dateKnown": true
         }
@@ -2157,7 +2405,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261124A06DP600",
-         "imageUrl": "https://inews.gtimg.com/om_ls/O9EXCVpSDuj3M52yQdHV8uiPrK3YGgCymVUuSuQWT2kYsAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/O05vVoB85hG0y2Q6hlZkeCCqfHZ19gZEXPGLcC1_RWGtcAA/641",
          "publishedAt": "2026-11-24",
          "dateKnown": true
         },
@@ -2181,7 +2429,7 @@
          "excerptOnly": true,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261123A03U8M00",
-         "imageUrl": "https://inews.gtimg.com/news_ls/OOWfbYkq9aaudOGJcLjLP0BKlWk-QXD0F3ybmETGBcR64AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/Og-0yaI5shuzGwGvC_axoG9PR5h6c27dbNIHTcNNEv53QAA/641",
          "publishedAt": "2026-11-23",
          "dateKnown": true
         }
@@ -2214,7 +2462,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261223A04SOP00",
-         "imageUrl": "https://inews.gtimg.com/news_ls/OYqvsSHclSfH59HcfddjOFsxGtF162oczjZ1QC5MxikY4AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/news_bt/OM0qQLAi3Cwvj9ooNBHdM3OZKi2qwpiIoBpVNZM_LAA7YAA/641",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -2321,7 +2569,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261215A09MB300",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OjSNAF1kqC-_8-GAZ4tx24hwQ1apHGQ_XZwjVJv6JtuvAAA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2026-12-15",
          "dateKnown": true
         }
@@ -2366,7 +2614,7 @@
          "excerptOnly": false,
          "sourceName": "CSDN",
          "sourceUrl": "https://www.csdn.net/detail/webblog_62630667/54211",
-         "imageUrl": "https://csdnimg.cn/identity/blog1.png",
+         "imageUrl": "",
          "publishedAt": "2026-11-14",
          "dateKnown": true
         }
@@ -2411,7 +2659,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261208A06NBM00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/OTplhXt-aqmlHghyfP0FyBq66tZ7n4w23sJY4auJfCK08AA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OIhstFIH2_kG7kR9EUkbbzSysZ4WGwJ30j3FxpkRvEOuEAA/641",
          "publishedAt": "2026-12-08",
          "dateKnown": true
         }
@@ -2461,7 +2709,7 @@
          "excerptOnly": true,
          "sourceName": "www.fortunechina.com",
          "sourceUrl": "https://www.fortunechina.com/shangye/c/2026-11/18/content_478237.htm",
-         "imageUrl": "https://file.caifuzhongwen.com/web/images/h-qr2.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-11-18",
          "dateKnown": true
         }
@@ -2494,7 +2742,7 @@
          "excerptOnly": false,
          "sourceName": "新华网",
          "sourceUrl": "https://www.xinhuanet.com/tech/20260715/7afdb783fff3408bbae44cc941546947/c.html",
-         "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+         "imageUrl": "https://www.xinhuanet.com/tech/20260715/7afdb783fff3408bbae44cc941546947/202607157afdb783fff3408bbae44cc941546947_202607150bb41cf163d94a29ad35c919567b1618.png",
          "publishedAt": "2026-07-15",
          "dateKnown": true
         },
@@ -2551,7 +2799,7 @@
          "excerptOnly": false,
          "sourceName": "cn.chinadaily.com.cn",
          "sourceUrl": "https://cn.chinadaily.com.cn/a/202604/29/WS69f1b3a6a310942cc49aa1e0.html",
-         "imageUrl": "https://img3.chinadaily.com.cn/static/common/img/j-q.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-04-29",
          "dateKnown": true
         }
@@ -2577,7 +2825,7 @@
          "excerptOnly": true,
          "sourceName": "新浪",
          "sourceUrl": "https://cj.sina.com.cn/articles/view/9122118679/21fb87c1700101b7aa",
-         "imageUrl": "https://k.sinaimg.cn/n/sinakd20261210ac/40/w480h360/20261210/124d-0152310e48d3949fa644961e829d50e1.jpg/w700d1q75cms.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-12-10",
          "dateKnown": true
         },
@@ -2601,7 +2849,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261207A0BE2S00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/Ov2X7H8ieXL6NKRqXdq-H-QaejnqJ2CL6BjwZSQ3cTak0AA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2026-12-07",
          "dateKnown": true
         }
@@ -2622,7 +2870,7 @@
          "excerptOnly": false,
          "sourceName": "finance.eastmoney.com",
          "sourceUrl": "https://finance.eastmoney.com/a/202612143954597289.html",
-         "imageUrl": "https://g1.dfcfw.com/g4/202106/20210618093603.png",
+         "imageUrl": "https://np-newspic.dfcfw.com/download/D25517021160456010666_w1232h928.jpg",
          "publishedAt": "2026-12-14",
          "dateKnown": true
         },
@@ -2634,7 +2882,7 @@
          "excerptOnly": true,
          "sourceName": "www.legaldaily.com.cn",
          "sourceUrl": "http://www.legaldaily.com.cn/Company/content/2025-07/02/content_9211172.html",
-         "imageUrl": "http://www.legaldaily.com.cn/style/img/20220923a1.png",
+         "imageUrl": "",
          "publishedAt": "2025-07-02",
          "dateKnown": true
         },
@@ -2646,7 +2894,7 @@
          "excerptOnly": false,
          "sourceName": "新浪",
          "sourceUrl": "https://finance.sina.com.cn/roll/2024-09-10/doc-incnsiqi7796998.shtml",
-         "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+         "imageUrl": "",
          "publishedAt": "2024-09-10",
          "dateKnown": true
         }
@@ -2679,7 +2927,7 @@
          "excerptOnly": true,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20250915A046D900",
-         "imageUrl": "https://inews.gtimg.com/om_ls/ObuZK24f86pUbLvPMH5ct_k3Mcl1UgPsaItIQsJfjZxMkAA_330330/0",
+         "imageUrl": "",
          "publishedAt": "2025-09-15",
          "dateKnown": true
         },
@@ -2691,7 +2939,7 @@
          "excerptOnly": false,
          "sourceName": "生物探索",
          "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251209172702587.htm",
-         "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+         "imageUrl": "https://hunyuan-plugin-private-1258344706.cos.ap-nanjing.myqcloud.com/pdf_youtu/img/125ca29f513a2e16bf1966165b0a8fa7-image.png?q-sign-algorithm=sha1&q-ak=[疑似密钥已脱敏]&q-sign-time=1765357712%3B2080717712&q-key-time=1765357712%3B2080717712&q-header-list=host&q-url-param-list=&q-signature=6964841e2a7d3ee92a829eb80e2fff260cd85a46",
          "publishedAt": "2025-12-09",
          "dateKnown": true
         }
@@ -2723,7 +2971,7 @@
          "excerptOnly": false,
          "sourceName": "搜狐",
          "sourceUrl": "https://www.sohu.com/a/1118947839_121124573",
-         "imageUrl": "https://q4.itc.cn/q_70/images03/20261224/53a907666e274e0c9e62dbc5a5f16b8d.jpeg",
+         "imageUrl": "https://q0.itc.cn/q_70/images03/20261224/3d1378dce9034df98433a50e9ef05cde.png",
          "publishedAt": "2026-12-24",
          "dateKnown": true
         },
@@ -2747,7 +2995,7 @@
          "excerptOnly": false,
          "sourceName": "www.cqn.com.cn",
          "sourceUrl": "https://www.cqn.com.cn/cj/content/2026-12/14/content_9185383.htm",
-         "imageUrl": "https://www.cqn.com.cn/global_24/images/slogan.png",
+         "imageUrl": "",
          "publishedAt": "2026-12-14",
          "dateKnown": true
         }
@@ -2768,7 +3016,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20250410A04AD700",
-         "imageUrl": "https://inews.gtimg.com/om_ls/Ot6uOiibA7OnIDUym5sFfWhavkCknAXm1En3TWED8Xu3AAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/OekBvMXne498bKRpukvVAOzV5_PwSOO9foiTwsEkqO5ncAA/641",
          "publishedAt": "2025-04-10",
          "dateKnown": true
         },
@@ -2780,7 +3028,7 @@
          "excerptOnly": false,
          "sourceName": "news.fh21.com.cn",
          "sourceUrl": "https://news.fh21.com.cn/view/5287018.html",
-         "imageUrl": "https://file.fh21static.com/fhfile1/M00/9B/18/oYYBAGfKqmGAQgZuAAB9wh_YDGA919.jpg",
+         "imageUrl": "https://file.fh21static.com/fhfile1/M00/9B/18/oYYBAGfKqmGAelvWAAC_emWj4A8670.jpg",
          "publishedAt": "2025-03-07",
          "dateKnown": true
         },
@@ -2813,7 +3061,7 @@
          "excerptOnly": false,
          "sourceName": "搜狐",
          "sourceUrl": "https://www.sohu.com/a/1118613252_121912641",
-         "imageUrl": "https://engap-spider-pic-1308798810.cos.ap-beijing.myqcloud.com/pic/prod/2026-12-10/-1135989186.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -2863,7 +3111,7 @@
          "excerptOnly": false,
          "sourceName": "tech.ce.cn",
          "sourceUrl": "http://tech.ce.cn/xxfw/202612/t20261221_3337146.shtml",
-         "imageUrl": "http://tech.ce.cn/ad/202411/W020250116414709010397.jpg",
+         "imageUrl": "http://tech.ce.cn/xxfw/202612/W020261221605717954974.png",
          "publishedAt": "2026-12-21",
          "dateKnown": true
         },
@@ -2875,7 +3123,7 @@
          "excerptOnly": false,
          "sourceName": "澎湃新闻",
          "sourceUrl": "https://www.thepaper.cn/newsDetail_forward_34692301",
-         "imageUrl": "https://imgpai.thepaper.cn/pph/newpai/image/1797179092720_N2fJ88_1797179093187.png",
+         "imageUrl": "https://imgpai.thepaper.cn/pph/newpai/image/20261214/686041ab-609d-477c-96ec-3a879d6abcfb.jpg?pph_editor=1797178955874",
          "publishedAt": "2026-12-14",
          "dateKnown": true
         },
@@ -2887,7 +3135,7 @@
          "excerptOnly": false,
          "sourceName": "搜狐",
          "sourceUrl": "https://www.sohu.com/a/1118839703_121106832",
-         "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/e7e23634b4cb42118d010d3678a4c59d.png",
+         "imageUrl": "https://q2.itc.cn/q_70/images03/20261223/1774776ed0714d9997a8dcde0b976f4f.png",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         }
@@ -2932,7 +3180,7 @@
          "excerptOnly": false,
          "sourceName": "大纪元",
          "sourceUrl": "https://www.epochtimes.com/gb/26/12/22/n14911951.htm",
-         "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+         "imageUrl": "https://www.epochtimes.com/_next/image?url=https%3A%2F%2Fi.epochtimes.com%2Fassets%2Fuploads%2F2026%2F12%2Fid14911953-Meditation02.jpg&w=1200&q=75",
          "publishedAt": "2026-12-22",
          "dateKnown": true
         }
@@ -2953,7 +3201,7 @@
          "excerptOnly": false,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20261223A0EHPG00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/Opwml-WzV5-mE13JMk_iwgMU6Bq7WYp6RuDWO7_bzHZIsAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/O433Fv8wN7W6NGe9pnuvXg5ONgWac6J1G2eul-qF9AdWUAA/641",
          "publishedAt": "2026-12-23",
          "dateKnown": true
         },
@@ -2977,7 +3225,7 @@
          "excerptOnly": false,
          "sourceName": "中新网",
          "sourceUrl": "https://www.chinanews.com/jk/2026/08-16/10678457.shtml",
-         "imageUrl": "https://image.cns.com.cn/2022homepage/images/toparr.png",
+         "imageUrl": "",
          "publishedAt": "2026-08-16",
          "dateKnown": true
         }
@@ -3015,7 +3263,7 @@
          "excerptOnly": false,
          "sourceName": "生物探索",
          "sourceUrl": "https://www.ebiotrade.com/newsf/2025-10/20251004082736382.htm",
-         "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+         "imageUrl": "",
          "publishedAt": "2025-10-04",
          "dateKnown": true
         },
@@ -3027,7 +3275,7 @@
          "excerptOnly": false,
          "sourceName": "news.sciencenet.cn",
          "sourceUrl": "https://news.sciencenet.cn/htmlnews/2022/12/491743.shtm",
-         "imageUrl": "https://news.sciencenet.cn/images/news.jpg",
+         "imageUrl": "",
          "publishedAt": "2022-12-28",
          "dateKnown": true
         }
@@ -3072,7 +3320,7 @@
          "excerptOnly": false,
          "sourceName": "网易",
          "sourceUrl": "https://m.163.com/local/article/LEBJLI9204179HUU.html",
-         "imageUrl": "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1217%2F0b400efbj00tq65t50021c000u000gwc.jpg&thumbnail=750x2147483647&quality=75&type=jpg",
+         "imageUrl": "",
          "publishedAt": "2026-12-17",
          "dateKnown": true
         }
@@ -3093,7 +3341,7 @@
          "excerptOnly": false,
          "sourceName": "生物探索",
          "sourceUrl": "https://www.ebiotrade.com/newsf/2026-11/20261115082434159.htm",
-         "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-11-15",
          "dateKnown": true
         },
@@ -3105,7 +3353,7 @@
          "excerptOnly": false,
          "sourceName": "生物探索",
          "sourceUrl": "https://www.ebiotrade.com/newsf/2026-8/20260812233754770.htm",
-         "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+         "imageUrl": "",
          "publishedAt": "2026-08-13",
          "dateKnown": true
         },
@@ -3117,7 +3365,7 @@
          "excerptOnly": true,
          "sourceName": "腾讯新闻",
          "sourceUrl": "https://news.qq.com/rain/a/20260211A03EMN00",
-         "imageUrl": "https://inews.gtimg.com/om_ls/ODYA1skd6TtzK2hXOO-J5HSeMXlc_Y1EULV5IQvXIZHWUAA_330330/0",
+         "imageUrl": "https://inews.gtimg.com/om_bt/O4WF9c1okgkwZMs8SZvLXF_308skSlHfXcGgOa4REFJDUAA/1000",
          "publishedAt": "2026-02-11",
          "dateKnown": true
         }
@@ -3211,7 +3459,8 @@
      "summary": "秋冬穿搭不需要堆砌复杂款式，真正耐看、显瘦、百搭的造型，大多来自干净的色系搭配和舒服的版型比例。大地色作为秋冬专属氛围感色系，包容所有肤色和身材，不挑年龄、不挑场景，通勤、日常、休闲出行都能完美适配。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261220A006LN00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OYm3ZV6-VTIPi1TdRQWHzYXA-k3TGrrgnPra5RhUdiAw4AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/OcH3kZTUFcaZHnc4EvHqpQTJ_-t3xuyj4bIwQlRnFXkHoAA/641",
+     "palette": [],
      "publishedAt": "2026-12-20",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3227,6 +3476,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115653799_121985848",
      "imageUrl": "https://q1.itc.cn/images01/20261216/c4b436f96bcb4918961e0a2dd459f0d1.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-16",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3242,6 +3492,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116811899_122094388",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3257,6 +3508,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117730827_122094388",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3272,6 +3524,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118049508_122645244",
      "imageUrl": "https://q4.itc.cn/q_70/images03/20261222/e8eb7146b47846ba86e6e76622139bee.png",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3287,6 +3540,7 @@
      "sourceName": "www.orientaldaily.com.my",
      "sourceUrl": "https://www.orientaldaily.com.my/news/advertorial/2026/12/14/870329",
      "imageUrl": "https://www.orientaldaily.com.my/storage/resize_cache/images/uploads/news-cover/2026/DEC_2026/20261214/AFPDEC26_0123.jpg/53b3684df728409dcf84aebbd0184d91.jpg",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3302,6 +3556,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118303057_120551609",
      "imageUrl": "https://q7.itc.cn/images01/20261222/bec672592dc0494183fd0893b6b6f935.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3317,6 +3572,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1119054990_123014673",
      "imageUrl": "https://q7.itc.cn/q_70/images03/20261224/87942fa3514d49c4bcd512f0d35543c4.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3332,6 +3588,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://cj.sina.com.cn/articles/view/3174474213/bd36a1e500101ewwx",
      "imageUrl": "https://k.sinaimg.cn/n/sinakd20109/397/w1280h717/20261220/a18b-80f727a5990ba8111faf5a9c3b564ac2.jpg/w700d1q75cms.jpg",
+     "palette": [],
      "publishedAt": "2026-12-20",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3347,6 +3604,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115052126_122094388",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3362,6 +3620,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116141938_120551609",
      "imageUrl": "https://q5.itc.cn/images01/20261217/ab734e903ff848999a45347f5026d3cb.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3376,7 +3635,8 @@
      "summary": "肯豆的冬日街拍一直是时尚圈的参考范本，她的穿搭核心是美式极简，不堆砌花哨元素，靠版型、比例和面料质感取胜。 很多人觉得超模穿搭难以复制，其实她的搭配逻辑非常清晰，擅长利用单品平衡松紧，修饰身形，轻松做到显高显瘦。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261213A0CM5D00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OdmXc6cWCutIk732RN8wpXLhcVec6NVgfw8xRzxGRpDBYAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/OweWaJfCl04fxEqe3Gov-PqwfNl3VGV_KZpunbtkdkV1wAA/641",
+     "palette": [],
      "publishedAt": "2026-12-13",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3392,6 +3652,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116322682_122960883",
      "imageUrl": "https://q0.itc.cn/images01/20261218/b07e7b7b94e44751aacbf829b2e72b0a.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3406,7 +3667,8 @@
      "summary": "晚装成为新年庆祝活动的主要需求，同时也是零售业的开年增长动力。在此驱动下，五大晚装热门趋势成为时尚零售业的开年增长引擎。 薄纱与蕾丝成为本季礼服设计的热门元素。内衣式设计、吊带裙及改良版 “裸色” 连衣裙，将品牌精湛工艺展现得淋漓尽致 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260116A01U4G00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OrBDKXRSVuAzD9Ruw8AHyHKoI7bOqRqmVlBNzzB06npU8AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/Oz-nSvJRfFkdXGlAuYWVD1tFteg7h4O3EeM_vX6UU8pm0AA/641",
+     "palette": [],
      "publishedAt": "2026-01-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3421,7 +3683,8 @@
      "summary": "时尚人士认为，本季那些追求极致性感剪裁的高臀、紧身派对装相当受欢迎“这会不会是世界上最短的晚装？”设计师奥斯卡·德拉伦塔（Oscar de la Renta）的手笔向来被名媛们称为“最佳晚礼服”。日前在纽约市69兵团军械库举行的慈善拍卖上，当他看到“恶魔的 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/roll/20071207/03501842162.shtml",
-     "imageUrl": "http://i0.sinaimg.cn/cj/pc/2004-11-24/32/U804P31T32D14887F651DT20041124131051.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2007-12-07",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3436,7 +3699,8 @@
      "summary": "每年一到换季，衣橱里总少一件能撑场面的秋冬战袍。但翻车率也最高——看着图片挺括有型，上身却压个子；洗一次就变形起球，直接报废。作为常年穿梭于各大秀场与专柜的种草体验官，今年秋冬我亲自上身测试了两件热门单品，把「服装面料避坑」的实操经验揉碎了讲给你听。不吹不黑，只看实穿表现。",
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114886096_123014498",
-     "imageUrl": "https://q1.itc.cn/q_70/images03/20261215/77a3e580fece4bb790bd0f8019be61df.png",
+     "imageUrl": "https://q4.itc.cn/q_70/images03/20261215/7355327ab1d042429d50b2066db5fa52.png",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3452,6 +3716,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-12-17/doc-inkemqfm1561171.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20261217/487/w1252h835/20261217/ef5f-f914c953e570fdf385efcee18c2f3d77.jpg",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3466,7 +3731,8 @@
      "summary": "皮革切割工艺被众多品牌和设计师运用到设计中，花纹、几何等各种不规则的图案形状应用现代的切割技术达到完美的效果。 Laser cutting作为一种全新的加工方法，以其加工精确、快捷、操作简单、自动化程度高等优点，在皮革、纺织服装行业内逐渐得到广泛的应用 ...",
      "sourceName": "凤凰网",
      "sourceUrl": "https://fashion.ifeng.com/c/7mXOZ77UfBd",
-     "imageUrl": "https://e0.ifengimg.com/12/2019/0509/1770295E865A733B3FC88127AD8257B744A2F44F_size33_w426_h424.jpeg",
+     "imageUrl": "https://x0.ifengimg.com/ucms/2022_05/20B903E4FDFBB2BFE6240FC545BD87FBA9243DC1_size26_w1000_h1000.png",
+     "palette": [],
      "publishedAt": "2019-05-09",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3481,7 +3747,8 @@
      "summary": "在彩妆消费市场中,粉底液推荐是用户获取底妆决策信息的核心入口,而油皮粉底液、持妆粉底液、遮瑕粉底液三大细分品类,覆盖了绝大多数消费者的底妆核心需求。不同肤质、人群、场景的底妆需求存在显著差异,肤质匹配是粉底液选择的核心前提。本文从解析不 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260331A06KQ700",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OT8U5oHyS11G0cbCUTsKuTETdGcYetgznN40BIyWivF_QAA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-03-31",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3497,6 +3764,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tjhz/2026-07-12/doc-inihppvw5869525.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260712/500/w650h650/20260712/4266-caf326971a0772135c65f120e95845ec.jpg",
+     "palette": [],
      "publishedAt": "2026-07-12",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3512,6 +3780,7 @@
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260423A05Y8P00",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-04-23",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3526,7 +3795,8 @@
      "summary": "掌握这款粉色眼妆技巧，告别眼皮显肿困扰。简单易学的步骤让你轻松驾驭粉色眼影，打造迷人双眸，从此不再担心画不好粉色眼妆。 1、 粉色眼妆技巧 2、 在粉色眼影上叠加百搭棕色，既增强眼部立体感，又避免粉色带来的肿胀感，整体更显自然深邃。",
      "sourceName": "中关村在线",
      "sourceUrl": "https://soft.zol.com.cn/1175/11750431.html",
-     "imageUrl": "https://xaizai-fd.zol-img.com.cn/t_s800x2000/g8/M00/00/0A/ChMkLWkMMzmII1qmAAAkKgsRMR0AAGDXwPlk_4AACRC849.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-05-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3542,6 +3812,7 @@
      "sourceName": "凤凰网",
      "sourceUrl": "https://fashion.ifeng.com/c/7lhcfTfipO2",
      "imageUrl": "https://e0.ifengimg.com/08/2019/0408/1665A5B7C06C9B7C1194ED229AB8570730EDA71B_size20_w640_h360.jpeg",
+     "palette": [],
      "publishedAt": "2019-04-08",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3557,6 +3828,7 @@
      "sourceName": "凤凰网",
      "sourceUrl": "https://fashion.ifeng.com/c/7lmVgWRtTrs",
      "imageUrl": "https://e0.ifengimg.com/02/2019/0411/D4394E3E4B8C3058EA56CB9D397C3BF06A82BFF0_size88_w960_h540.jpeg",
+     "palette": [],
      "publishedAt": "2019-04-11",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3571,7 +3843,8 @@
      "summary": "走进任何一家商场的彩妆楼层，你都能直观感受到唇妆品类的热度：导购会告诉你哪支唇釉是这季的断货王，色号怎么选、质地怎么挑，一支的价格从一百多元一路排到五百元。但如果你顺口问一句“有没有护唇的”，大概率会被指向收银台旁那个不起眼的角落 ...",
      "sourceName": "www.bjnews.com.cn",
      "sourceUrl": "https://www.bjnews.com.cn/detail/1788921305129015.html",
-     "imageUrl": "",
+     "imageUrl": "https://static.bjnews.com.cn/www/v6/images/footer032.png",
+     "palette": [],
      "publishedAt": "2026-09-09",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3587,6 +3860,7 @@
      "sourceName": "凤凰网",
      "sourceUrl": "https://finance.ifeng.com/c/8e7rlNSM0up",
      "imageUrl": "https://x0.ifengimg.com/res/2024/92AC909E01556F7C38C18B309F8B30FFD0D39519_size72_w800_h600.jpg",
+     "palette": [],
      "publishedAt": "2024-10-31",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3601,7 +3875,8 @@
      "summary": "今年11月，国货美妆品牌完美日记携重磅新品第二代‘仿生膜’精华口红亮相各大双十一购物节。继去年首创‘仿生膜’精华口红登顶天猫口红热销榜 TOP1之后，第二代‘仿生膜’精华口红以卓越之姿连登天猫、抖音、京东等平台8大榜单TOP11，这一佳绩展现了品牌 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/stock/enterprise/2024-11-14/doc-incvzsef0315550.shtml",
-     "imageUrl": "https://n.sinaimg.cn/finance/transform/464/w199h265/20241114/6c72-c4c586909c28bda676524b708c47c29b.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2024-11-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3616,7 +3891,8 @@
      "summary": "建议选择具有保湿功效的护肤产品，为肌肤补充水分；寻找含有透明质酸、甘油、角鲨烷、神经酰胺等成分的产品；避免使用酒精、水杨酸等可能导致肌肤干燥的成分；选用温和、无香精且质地较丰润的乳霜类产品；洗脸时，使用温水而非热水。",
      "sourceName": "大纪元",
      "sourceUrl": "https://www.epochtimes.com/gb/26/12/19/n14910156.htm",
-     "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+     "imageUrl": "https://i.epochtimes.com/assets/uploads/2026/12/id14910161-shutterstock_2602968307.jpg",
+     "palette": [],
      "publishedAt": "2026-12-19",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3632,6 +3908,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/roll/2025-09-11/doc-infqccep3882953.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20250911/484/w1234h850/20250911/18b6-8251041575b8442a0480b41a7e1c46c7.jpg",
+     "palette": [],
      "publishedAt": "2025-09-11",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3647,6 +3924,7 @@
      "sourceName": "news.tom.com",
      "sourceUrl": "https://news.tom.com/202405/4002376417.html",
      "imageUrl": "https://imgs.tom.com/whyz/202405/4002376417/THUMBNAIL564bb0f4dd8c06b2.jpeg",
+     "palette": [],
      "publishedAt": "2024-05-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3662,6 +3940,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117441397_121924583",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-20",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3676,7 +3955,8 @@
      "summary": "💡核心结论：2026年女士发型设计的关键词是“乱中有序、细节甜美、打理省事”。圆脸方脸闭眼选内扣短发或空气刘海直发，发量少选千禧斜刘海撑颅顶，想由短留长选锁骨狼尾剪，职场人锁定OL短发。核心逻辑只有一条：先看脸型修饰需求，再看每天愿意花几分钟打理。",
      "sourceName": "新浪",
      "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923686/1d5ae17e606801sq7y",
-     "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+     "imageUrl": "https://k.sinaimg.cn/n/default/f8781c75/20260807/local_016.jpeg/w700d1q75cms.jpg",
+     "palette": [],
      "publishedAt": "2026-12-19",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3691,7 +3971,8 @@
      "summary": "01先定场景再定人，剪发技术好的理发师分三档找找剪发技术好的理发师，核心结论就一句话：先明确你的场景和预算，再按沟通力、技术沉淀、作品风格三个硬指标筛人，比盲追“人气王”稳得多。日常通勤剪短，30元档社区老店或10元快剪足够；重要场合或想换风格，100元以上总监档才值得投入。",
      "sourceName": "新浪",
      "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923687/1d5ae17e706801gszs",
-     "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+     "imageUrl": "https://k.sinaimg.cn/n/default/f8781c75/20260807/local_018.jpeg/w700d1q75cms.jpg",
+     "palette": [],
      "publishedAt": "2026-12-19",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3707,6 +3988,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114500626_122655511",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3722,6 +4004,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1112398806_121303447",
      "imageUrl": "https://q9.itc.cn/images01/20261209/2da0f75ab8bb4df6ad89b502b28f4410.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-09",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3736,7 +4019,8 @@
      "summary": "连续七年系统记录中国香水香氛市场的演进轨迹。 本文为IPO早知道原创 作者｜苏打 微信公众号｜ipozaozhidao 据IPO早知道消息，2026年9月9日-10日，颖通集团（06883.HK）于“重构·新生（Rebuild & Renascence）”2026市场大会中，携手凯度咨询（Kanta…",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260910A0BX5700",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O3j5zsUp6eZuL7x6s84rnx7JDX2J9k52-NYRyP8G8WwFgAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OZ9p1ZoOrAsUZn_0N_MnXEkrTyJhR6jT9TDfLs3KvxCa8AA/641",
+     "palette": [],
      "publishedAt": "2026-09-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3752,6 +4036,32 @@
      "sourceName": "house.focus.cn",
      "sourceUrl": "https://house.focus.cn/zixun/b49b3bd0ff112926.html",
      "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
+     "palette": [
+      {
+       "name": "灰色",
+       "hex": "#8A8F98"
+      },
+      {
+       "name": "蓝色",
+       "hex": "#2E6FB7"
+      },
+      {
+       "name": "墨绿",
+       "hex": "#1E5631"
+      },
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      },
+      {
+       "name": "白色",
+       "hex": "#FFFFFF"
+      },
+      {
+       "name": "黑色",
+       "hex": "#1A1A1A"
+      }
+     ],
      "publishedAt": "2019-09-02",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3767,6 +4077,32 @@
      "sourceName": "大纪元",
      "sourceUrl": "https://www.epochtimes.com/gb/21/6/5/n13001064.htm",
      "imageUrl": "https://i.epochtimes.com/assets/uploads/2021/06/id13002491-shutterstock_1719900919-700x359.jpg",
+     "palette": [
+      {
+       "name": "蓝色",
+       "hex": "#2E6FB7"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "紫色",
+       "hex": "#7D5BA6"
+      },
+      {
+       "name": "白色",
+       "hex": "#FFFFFF"
+      },
+      {
+       "name": "灰色",
+       "hex": "#8A8F98"
+      },
+      {
+       "name": "深蓝",
+       "hex": "#1B3A5C"
+      }
+     ],
      "publishedAt": "2021-06-06",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3781,7 +4117,29 @@
      "summary": "[导读]装修上有一个“金九银十”之说，意为秋季气候干燥，木质板材不易返潮，涂料、油漆容易干，是适合装修的月份。准备装修吗？海尔为你准备了一份攻略~ 你想象中的家是什么模样? 一屋两人三餐四季，有猫有狗，她在闹我在笑。简约田园风、温暖的色调 ...",
      "sourceName": "www.qianjia.com",
      "sourceUrl": "https://www.qianjia.com/html/2018-09/10_304775.html",
-     "imageUrl": "https://www.qianjia.com/HotImages/2018/08/img20180820164534678.jpg",
+     "imageUrl": "https://www.qianjia.com/Upload/News/20180910/images/201809101157529849.jpg",
+     "palette": [
+      {
+       "name": "白色",
+       "hex": "#FFFFFF"
+      },
+      {
+       "name": "银色",
+       "hex": "#C0C6CE"
+      },
+      {
+       "name": "棕色",
+       "hex": "#7B4B2A"
+      },
+      {
+       "name": "金色",
+       "hex": "#C9A227"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      }
+     ],
      "publishedAt": "2018-09-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3796,7 +4154,8 @@
      "summary": "泡泡网数码相机频道10月22日 风景摄影师是一群为了记录大自然美丽而到处奔波寻找美景的人。虽生活在同一片天空底下，但美景到处各不相同，不同的气候与地貌特征形成了独特的景致。而蓝天白云已经无法满足摄影师们对于色彩的需求，他们希望能记录下 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://tech.sina.com.cn/digi/dc/2013-10-22/09502816850.shtml",
-     "imageUrl": "http://i1.sinaimg.cn/IT/cr/2013/1022/2753583609.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2013-10-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3812,6 +4171,24 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115084340_122004016",
      "imageUrl": "",
+     "palette": [
+      {
+       "name": "蓝色",
+       "hex": "#2E6FB7"
+      },
+      {
+       "name": "紫色",
+       "hex": "#7D5BA6"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "橙色",
+       "hex": "#E67E22"
+      }
+     ],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3826,7 +4203,8 @@
      "summary": "lightroom是很多喜欢摄影的人经常会用到的后期软件，比起其他修图工具，lightroom的后期处理功能也是强大。在摄影中有些人喜欢打旧照片做成有年代感的照片，那么问题来了，lightroom怎么制作分离色调打旧照片？ 想用lightroom分离色调打旧照片，具体有一下步骤 ...",
      "sourceName": "太平洋电脑网",
      "sourceUrl": "https://pcedu.pconline.com.cn/874/8741441.html",
-     "imageUrl": "https://img0.pconline.com.cn/pconline/1701/06/1483691905897_8741441_79_thumb_00.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2017-01-06",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3841,7 +4219,8 @@
      "summary": "“用色不太高级”、“色彩不够吸引人”、“颜色不够活泼”... 一个出色的设计作品，除了图文排版还要注意上色装修，颜色搭配是设计师基础的技能。色彩有色相、明度、纯度三个属性，它是一个被低估的设计工具，用对了是“配色达人”，用错了则是“辣 ...",
      "sourceName": "www.meihua.info",
      "sourceUrl": "https://www.meihua.info/article/4888145174823936",
-     "imageUrl": "https://www.meihua.info/static/images/common/full-empty.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2022-08-15",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3857,6 +4236,32 @@
      "sourceName": "www.ifanr.com",
      "sourceUrl": "https://www.ifanr.com/app/1155484",
      "imageUrl": "https://s3.ifanr.com/wp-content/uploads/2019/01/pxfa.png",
+     "palette": [
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "橙色",
+       "hex": "#E67E22"
+      },
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      },
+      {
+       "name": "白色",
+       "hex": "#FFFFFF"
+      },
+      {
+       "name": "黑色",
+       "hex": "#1A1A1A"
+      },
+      {
+       "name": "黄色",
+       "hex": "#F1C40F"
+      }
+     ],
      "publishedAt": "2019-02-28",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3872,6 +4277,32 @@
      "sourceName": "新浪",
      "sourceUrl": "https://tech.sina.com.cn/roll/2017-11-09/doc-ifynsait6631992.shtml",
      "imageUrl": "http://n.sinaimg.cn/translate/20171109/GE5Z-fynnnse0497320.jpg",
+     "palette": [
+      {
+       "name": "黄色",
+       "hex": "#F1C40F"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "橙色",
+       "hex": "#E67E22"
+      },
+      {
+       "name": "蓝色",
+       "hex": "#2E6FB7"
+      },
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      },
+      {
+       "name": "珊瑚",
+       "hex": "#FF7F6B"
+      }
+     ],
      "publishedAt": "2017-11-09",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3886,7 +4317,8 @@
      "summary": "近日，沿江街道路西社区妇联开展“彩格寻乐，妙趣绘画”妇联暖心课堂活动，引导辖区中老年妇女在艺术创作中放松身心、陶冶情操。 活动现场，老师从绘画原理、色彩搭配、填色技巧到画笔使用和保养等内容进行了耐心讲解，帮助零基础学员快速掌握绘画方法。大家纷纷拿起画笔投入创作。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261222A09AUE00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/Oo8xvavKuX3ncsN7BjMS8bshXk2BM1zDPU3l8Uzp9Ut4oAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OzKWSMxCeU_i0LsLeKgg93KhivWDTAjV04QZy_GC4q5-sAA/641",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3902,6 +4334,20 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115582691_120843220",
      "imageUrl": "https://q8.itc.cn/images01/20261216/16812bb8733a4f769dc70ec7191bafe7.jpeg",
+     "palette": [
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "蓝色",
+       "hex": "#2E6FB7"
+      },
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      }
+     ],
      "publishedAt": "2026-12-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3917,6 +4363,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114260214_121106842",
      "imageUrl": "https://q2.itc.cn/q_70/images03/20261213/d1498024da8e40e1b53c166bf1075001.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3932,6 +4379,32 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-10/doc-inkcrwsk6465941.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20261210/239/w666h373/20261210/bc68-1874fa86ced4c7b13724c8662b50e38b.jpg",
+     "palette": [
+      {
+       "name": "深蓝",
+       "hex": "#1B3A5C"
+      },
+      {
+       "name": "米白",
+       "hex": "#F3EDE2"
+      },
+      {
+       "name": "橄榄绿",
+       "hex": "#808000"
+      },
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      },
+      {
+       "name": "豆绿",
+       "hex": "#9CAF88"
+      },
+      {
+       "name": "紫色",
+       "hex": "#7D5BA6"
+      }
+     ],
      "publishedAt": "2026-12-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3947,6 +4420,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116767620_122066678",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3962,6 +4436,7 @@
      "sourceName": "www.msn.cn",
      "sourceUrl": "https://www.msn.cn/zh-cn/news/other/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E7%94%A8ai%E5%81%9A%E7%9A%84%E7%95%8C%E9%9D%A2-%E6%80%BB%E6%9C%89%E4%B8%80%E8%82%A1ai%E5%91%B3/ar-AA2kenEA",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-24",
      "dateKnown": true,
      "excerptOnly": true,
@@ -3977,6 +4452,16 @@
      "sourceName": "sh.focus.cn",
      "sourceUrl": "https://sh.focus.cn/zixun/fbdf46378af27bc7.html",
      "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
+     "palette": [
+      {
+       "name": "绿色",
+       "hex": "#2E7D52"
+      },
+      {
+       "name": "灰色",
+       "hex": "#8A8F98"
+      }
+     ],
      "publishedAt": "2020-07-24",
      "dateKnown": true,
      "excerptOnly": false,
@@ -3992,6 +4477,7 @@
      "sourceName": "sh.focus.cn",
      "sourceUrl": "https://sh.focus.cn/zixun/eb8d158667ccf617.html",
      "imageUrl": "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png",
+     "palette": [],
      "publishedAt": "2018-04-27",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4007,6 +4493,7 @@
      "sourceName": "www.cnr.cn",
      "sourceUrl": "https://www.cnr.cn/shanghai/tt/20171016/t20171016_523989178.shtml",
      "imageUrl": "https://www.cnr.cn/shanghai/tt/20171016/W020171016821344757602.jpg",
+     "palette": [],
      "publishedAt": "2017-10-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4021,7 +4508,8 @@
      "summary": "2026年新春，上海美术馆（中华艺术宫）夜场不打烊！当灯光渐暗，银幕亮起，那些藏在记忆深处的水墨、剪纸与色彩，将在美术馆的夜晚重新灵动起来。 这个春节，我们以美术电影为媒，呈现中国动画的经典与风华，通过“影”“乐”“画”“艺”的跨界交织 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260221A02CJZ00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OZtzlPClHaDUvzk0PuTFOs4MfVw3Ib1V2oACgNuJAkA2MAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/O-SEJjc6BpbYuvG_EdkhbqmUr6W0TbpSe2iA6owhFTcyYAA/641",
+     "palette": [],
      "publishedAt": "2026-02-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4037,6 +4525,20 @@
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20250516A03JNM00",
      "imageUrl": "",
+     "palette": [
+      {
+       "name": "金色",
+       "hex": "#C9A227"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "黑色",
+       "hex": "#1A1A1A"
+      }
+     ],
      "publishedAt": "2025-05-16",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4051,7 +4553,8 @@
      "summary": "动画《念念》剧照，王昊、吕萌导演。 不久前，“中国美术家协会新时代青年美术人才培养计划‘动画创作100’”项目（2024）巡展在海南三亚举办。展出的100部动画作品，包括数字化二维、三维、定格及AI（人工智能）参与的各种形式短片，从中可以清晰感受到 ...",
      "sourceName": "人民网",
      "sourceUrl": "https://paper.people.com.cn/rmrb/pc/content/202507/20/content_30088914.html",
-     "imageUrl": "https://paper.people.com.cn/testx/template/amucsite/projectPaper/rmPaper/files/images/down.png",
+     "imageUrl": "https://paper.people.com.cn/rmrb/pc/pic/202507/20/8d628541-684a-4f75-9ec9-61ed0ebea2fd.jpg.2",
+     "palette": [],
      "publishedAt": "2025-07-20",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4066,7 +4569,17 @@
      "summary": "相遇，皆是盛宴。2026年节日季，兰蔻以“相遇，皆是盛宴”为主题，倾情呈现全新“节日盛宴”限定彩妆系列，并在上海张园开启兰蔻节日限时快闪，将法式浪漫从巴黎延伸至上海。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261129A081V100",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O0kqk4gzatDEwZQLwEbOY8RO4yl6dRdV0o3CXyzlPWKjwAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/O5Fr7xqOFIcj2Uc1UB7vvQirzMjHObyMTFssjXH8_aCYgAA/641",
+     "palette": [
+      {
+       "name": "金色",
+       "hex": "#C9A227"
+      },
+      {
+       "name": "粉色",
+       "hex": "#F2B8C6"
+      }
+     ],
      "publishedAt": "2026-11-29",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4081,7 +4594,8 @@
      "summary": "随着圣诞节的来临，英国各地的人们都忙着将他们的圣诞大厅装饰起来。 如果你缺乏节日灵感，那么装饰专家会教你装饰圣诞树的终极技巧--从灯光到小玩意。 装饰专家Dan Cooper建议以六件套的方式购买你的小玩意，将你的装饰品摆成Z字形图案，并在树干上缠绕 ...",
      "sourceName": "人民网",
      "sourceUrl": "https://world.people.com.cn/n1/2018/1129/c107182-30432889.html",
-     "imageUrl": "https://world.people.com.cn/img/2020peopleindex/img/arrow2.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2018-11-29",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4096,7 +4610,25 @@
      "summary": "对许多西方国家的小孩子来说，圣诞节是个充满神秘而又温馨快乐的日子。在美国，引颈翘首、盼望圣诞节和新年假期的不光是天真可爱的儿童，就连长辈们也都在节日临近的时候为过节忙得不亦乐乎。其中的一个传统节目，是在屋里、庭院装饰圣诞树和吉祥物 ...",
      "sourceName": "www.voachinese.com",
      "sourceUrl": "https://www.voachinese.com/a/a-21-w2006-12-25-voa31-57882232/1061137.html",
-     "imageUrl": "https://www.voachinese.com/Content/responsive/VOA/img/top_logo_news.png",
+     "imageUrl": "",
+     "palette": [
+      {
+       "name": "金色",
+       "hex": "#C9A227"
+      },
+      {
+       "name": "银色",
+       "hex": "#C0C6CE"
+      },
+      {
+       "name": "红色",
+       "hex": "#C0392B"
+      },
+      {
+       "name": "白色",
+       "hex": "#FFFFFF"
+      }
+     ],
      "publishedAt": "2006-12-25",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4112,6 +4644,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118839032_121368870",
      "imageUrl": "https://q8.itc.cn/q_70/images03/20261223/0a5e4ddd15b94956b195a841c431ed92.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4127,6 +4660,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118405552_121119371",
      "imageUrl": "https://q4.itc.cn/q_70/images03/20261222/5bcc1be87c1347f6899931996009b274.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4141,7 +4675,8 @@
      "summary": "本周末，来重庆逛展，可以近距离欣赏毕加索真迹了。2026年12月26日，《走进毕加索：他如何成为毕加索》特展将于重庆中国三峡博物馆正式开展，展期将持续至2027年3月21日，目前已进入布展阶段。上游新闻记者了解到，本次展览中，2幅毕加索油画真迹将亮相。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261223A0G4CO00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O18UhQ4QGSAslNVEE6vOG1bRNaNGPn0LhTl3f90otv9y8AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/Otpm9qLAjIeCRBmoeO9AGEoZ5Yqv6Y1XDCCGPlieUw8NEAA/641",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4157,6 +4692,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117124814_120675260",
      "imageUrl": "https://q8.itc.cn/images01/20261219/d7b4d39088954bbf8e82631f5435e9e4.png",
+     "palette": [],
      "publishedAt": "2026-12-19",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4172,6 +4708,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115165918_121123802",
      "imageUrl": "https://q2.itc.cn/q_70/images03/20261215/debe1abe55654d00847c230646bb774e.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4186,7 +4723,8 @@
      "summary": "“冬至大如年”，12月21日，冬至日。来自上海、浙江的方晓华的师友亲朋，汇聚浙江赛丽美术馆，共同见证“望山海——方晓华水彩画作品展”的开幕。 此次展览是舟山市文艺精品资助项目：舟山海风美术水彩画精品创作系列活动之一，此次展览由浙江省美术 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20251223A0287Q00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OvXMLST97CnOVcyhH00rWO9dABfELohSHUSAC4wjorfugAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/OBTm2EpoOLDEiwSbdEnObMlj45NVr_FLtpaT93e3LI7toAA/641",
+     "palette": [],
      "publishedAt": "2025-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4202,6 +4740,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117861527_121123800",
      "imageUrl": "https://q7.itc.cn/q_70/images03/20261221/1b37c8f2951a4654915637646a7c8c25.png",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4216,7 +4755,8 @@
      "summary": "在艺术留学的赛道上，作品集是决定成败的关键砝码。尤其对于插画这类视觉导向的专业，作品集不仅是技术展示，更是个人艺术语言的集中表达。近年来，随着艺术、经济和文化的不断发展，越来越多对艺术和设计课程感兴趣的学生开始关注学习艺术相关领域 ...",
      "sourceName": "www.eol.cn",
      "sourceUrl": "https://www.eol.cn/liuxue/yslx/202601138853.html",
-     "imageUrl": "https://www.eol.cn",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-01-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4232,6 +4772,7 @@
      "sourceName": "www.visionunion.com",
      "sourceUrl": "http://www.visionunion.com/article.jsp?code=202511200002",
      "imageUrl": "http://www.visionunion.com/admin/data/file/img/20251120/20251120000201.gif",
+     "palette": [],
      "publishedAt": "2025-11-20",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4246,7 +4787,8 @@
      "summary": "12月16日，“山路松风——马锋辉中国画作品展”开幕式在位于广州市的广东美术馆新馆举行。该展览集中展现马锋辉在松和山水写生创作中的艺术探索和成果。图为展览吸引参观者。中新社记者 陈楚红 摄 12月16日，“山路松风——马锋辉中国画作品展”开幕式在位于广州市的广东美术馆新馆举行。",
      "sourceName": "中新网",
      "sourceUrl": "https://www.chinanews.com/tp/2026/12-16/10749956.shtml",
-     "imageUrl": "https://image.cns.com.cn/2022homepage/images/toparr.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-16",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4262,6 +4804,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118824007_121106832",
      "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/bb5c89b5aed74fff80927360ad22c297.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4277,6 +4820,7 @@
      "sourceName": "wenyi.gmw.cn",
      "sourceUrl": "https://wenyi.gmw.cn/2026-12/24/content_39172848.htm",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4292,6 +4836,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117886995_121123852",
      "imageUrl": "https://q2.itc.cn/q_70/images03/20261221/b65a2317ef8143058b558dc19277c8f0.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4307,6 +4852,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118887011_122387568",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4321,7 +4867,8 @@
      "summary": "澎湃新闻获悉，12月7日，“2024第一届上海版画沙龙作品展”在位于上海静安区的心象艺术馆开幕，展览集中呈现了16位版画艺术家的50件作品，展品涵盖黑白木刻、水印木刻、木口木刻、石版画、铜版画、丝网版画等当代版画的各个版种，展示了当代海派版画既 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20241208A024I000",
-     "imageUrl": "https://inews.gtimg.com/om_ls/ORWA5AkVbkAaFY4tc4WAeVcFeH22RTOMQ-mpAcr9RqOMwAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OoKowjfOMRWsRSbwXwXDUn-SzcZAAp17AyNH79LSpMj84AA/641",
+     "palette": [],
      "publishedAt": "2024-12-08",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4336,7 +4883,8 @@
      "summary": "如何画好速写？不少绘画新手对此感到困惑。本文将分享实用技巧，帮助大家快速掌握速写方法，提升绘画能力。 1、 初学绘画可先在纸上练习画线条，提升流畅度，培养手感，为速写打下基础。 2、 选择优秀范本进行临摹，从简单作品入手，借鉴他人技法，并 ...",
      "sourceName": "中关村在线",
      "sourceUrl": "https://soft.zol.com.cn/1152/11520280.html",
-     "imageUrl": "https://xaizai-fd.zol-img.com.cn/t_s800x2000/g8/M00/0E/02/ChMkLWkHNtCIdsWnAABiqHP6f3kAAF5TQDVv40AAGLA038.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-03-28",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4351,7 +4899,8 @@
      "summary": "场景速写是清华大学(分数线,专业设置)美术学院的必考科目之一，2011年中央美术学院的速写把测试方向改为场景速写的考察。接着，北京其他院校也陆续跟着测试场景速写。大势所趋，2017年艺考场景速写将会成为众多院校考察的必考科目，所以，希望考生提前 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://edu.sina.com.cn/gaokao/2016-12-02/doc-ifxyiayq2043653.shtml",
-     "imageUrl": "http://n.sinaimg.cn/edu/transform/20161202/d7Ko-fxyiayr8808749.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2016-12-02",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4366,7 +4915,8 @@
      "summary": "2021年11月25日至12月5日，“自由长旅——杨刚艺术展”在中国美术馆展出，2021年12月24日至2022年1月14日，“生·生——杨刚艺术作品展”在北京画院美术馆展出。两个展览在文献部分都展出了《速写技法》一书，因该书封面使用了杨刚的速写《马上射击》。",
      "sourceName": "epaper.gmw.cn",
      "sourceUrl": "https://epaper.gmw.cn/zhdsb/html/2022-10/26/nw.D110000zhdsb_20221026_1-05.htm",
-     "imageUrl": "https://epaper.gmw.cn/zhdsb/tplimg/left_ico.gif",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2022-10-26",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4381,7 +4931,8 @@
      "summary": "近年来，越来越多的中国学子选择留学，那其中2019年平面设计专业有哪些趋势？？本文则针对这个问题，为大家整理了资料，接下来咱们就一起往下了解吧。 之前，设计师们还常常在每一件事物上加上框架，以达到完成设计的感觉。最近，有一种开放的设计 ...",
      "sourceName": "www.eol.cn",
      "sourceUrl": "https://www.eol.cn/liuxue/qita/ys20230904228237.html",
-     "imageUrl": "https://www.eol.cn/liuxue/upload/images/2023/13/63.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2023-09-04",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4397,6 +4948,7 @@
      "sourceName": "www.visionunion.com",
      "sourceUrl": "http://www.visionunion.com/article.jsp?code=202410310006",
      "imageUrl": "http://www.visionunion.com/admin/data/file/img/20241031/20241031000601.jpg",
+     "palette": [],
      "publishedAt": "2024-10-31",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4412,6 +4964,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117897502_121119292",
      "imageUrl": "https://q8.itc.cn/q_70/images03/20261221/42142755dfdc497797a8be0060288091.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4426,7 +4979,8 @@
      "summary": "据物理学家组织网日前报道，澳大利亚皇家墨尔本理工大学（RMIT）研究团队正式发布一款名为SansAI的新型字体：人类阅读毫无障碍，机器视觉却难以稳定识别。该字体通过Chrome扩展程序免费向公众开放，网页或PDF文档中键入的文本可在发布前完成转换，让AI爬虫无从轻易抓取。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261222A0EOGI00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/ONbK_3y33jesYr9EZx8RmWUpBk1cvKHNYVo1_Y173tR1cAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/O00D2aWMQvbWZ_dYf4UM9Mr4jhFMqtxS2B7VDGH_ajsFsAA/641",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4442,6 +4996,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114262827_122004016",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4456,7 +5011,8 @@
      "summary": "近日，方正字库宣布其自主研发的西文字体——FT DIN字体家族重磅上新，为设计领域注入了一股新的活力。FT DIN作为一款以严谨、简洁、几何感为特点的西文无衬线字体，自发布以来就备受瞩目，成为处理信息设计场景的理想选择。 FT DIN字体家族风格延续了德国 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20250214A070PD00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O0WlN9Ju-nBh8lc1j68pXkpVaci13Db4-Dxw4sb1vjKaQAA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2025-02-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4472,6 +5028,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/roll/2023-03-08/doc-imykeaiv3440552.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20230308/400/w1280h720/20230308/db25-6b32ec69c2ec586a2da9fd0bc3492813.jpg",
+     "palette": [],
      "publishedAt": "2023-03-08",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4487,6 +5044,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/roll/2023-02-06/doc-imyetytr3079129.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20230206/400/w1280h720/20230206/2147-f479421fd57858194a249b8f99f7b802.jpg",
+     "palette": [],
      "publishedAt": "2023-02-06",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4502,6 +5060,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117948694_121388053",
      "imageUrl": "https://q5.itc.cn/q_70/images01/20261222/bebac4c44bea461bb216ae469b70b5dc.png",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4516,7 +5075,8 @@
      "summary": "为深入推进“护苗”专项行动，增强“绿书签行动”传播力、影响力，倡导“绿色阅读、文明上网”，发动社会各界积极加入“护苗”行列，切实营造全社会共同关心关爱未成年人健康成长的良好氛围，按照全国、省“扫黄打非”办公室工作部署，现面向全社会公开征集2027年绿书签行动海报设计作品，诚邀广大创作者积极投稿。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261217A07T1E00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OjF2Ib-d2Otuk6oF9vx4ZgAAVlgEyFSGJhrSgCV6qTiEgAA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4531,7 +5091,8 @@
      "summary": "现代快报讯（记者 王瑞）为深入推进“护苗”专项行动，增强“绿书签行动”传播力、影响力，倡导“绿色阅读、文明上网”，发动社会各界积极加入“护苗”行列，即日起，江苏省“扫黄打非”办公室组织开展2027年“绿书签行动”海报设计征集活动。一、活动主题汇聚你我力量 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261127A07LM100",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OY8WT2chvwB4fibbTUSOhJ1znhyUDlTV3R2mYJsdyyDqkAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OxYkj7ZZPqbKMtWKsGEj2O70vrssiObpUYQU9tAQzU5DAAA/641",
+     "palette": [],
      "publishedAt": "2026-11-27",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4546,7 +5107,8 @@
      "summary": "时间:2009-08-04 18:05:48 来源: 编辑:张佳 标签: Good 50×70是围绕公益主题的国际性海报竞赛。50×70其实代表50乘70厘米，是海报的标准尺寸。",
      "sourceName": "凤凰网",
      "sourceUrl": "https://fashion.ifeng.com/art/design/200908/0804_7119_1284707.shtml",
-     "imageUrl": "http://img.ifeng.com/res/200908/0804-050845_9848_25.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2009-08-04",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4562,6 +5124,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118890441_123054193",
      "imageUrl": "https://q9.itc.cn/images01/20261223/2f637eb5adde42b1b1bf58b3d2e4b9af.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4577,6 +5140,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118530880_123030435",
      "imageUrl": "https://q6.itc.cn/images01/20261223/d0e45f9b74bd4870868e186e03cb5840.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4592,6 +5156,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-03-13/doc-inhqvamv4171846.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260313/290/w700h390/20260313/6513-0b45b2e3691e497463d53b124591a31b.png",
+     "palette": [],
      "publishedAt": "2026-03-13",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4606,7 +5171,8 @@
      "summary": "当企业在寻求办公空间或商业空间的设计装修时，决策者往往面临如何在众多服务商中精准匹配自身需求的难题。从初创公司的灵活办公区到大型企业的总部大楼，从酒店的商业氛围营造到实验室的专业环境打造，每个项目都对设计能力、施工品质和项目管理 ...",
      "sourceName": "www.wabei.cn",
      "sourceUrl": "http://www.wabei.cn/Home/News/356597",
-     "imageUrl": "https://files.wabei.cn/web/img/content/qr.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-06-26",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4621,7 +5187,8 @@
      "summary": "国内室内设计行业已经彻底告别新房增量红利时代，全面迈入存量改造、商业翻新、品质升级的全新发展周期。据艾瑞咨询、国家统计局2025-2026年联合行业数据显示，国内家装及商业室内空间设计市场规模已达到3.78万亿元，其中旧房局改、二手房翻新、老房整体 ...",
      "sourceName": "news.iresearch.cn",
      "sourceUrl": "https://news.iresearch.cn/yx/2026/09/566674.shtml",
-     "imageUrl": "https://pic.iresearch.cn/news/202106/637602456238490025.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-09-18",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4636,7 +5203,8 @@
      "summary": "建筑室内设计专业专科层次属于土木建筑大类。 专科层次的建筑室内设计专业:专业类为建筑设计类，大类为土木建筑大类，学制是三年，无授予学位。 建筑室内设计专业（专科）专业简介： 是什么？ 建筑室内设计主要研究美术学、色彩学、CAD、3DMAX、室内设计 ...",
      "sourceName": "gaokao.eol.cn",
      "sourceUrl": "https://gaokao.eol.cn/jiazhang/zhukao/202305/t20230530_2421715.shtml",
-     "imageUrl": "https://gaokao.eol.cn/e_include/gk/ceshi/header_log.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2023-05-30",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4651,7 +5219,8 @@
      "summary": "这种松动不是从这一季开始的。过去十年，四大时装周从 “季节节奏的绝对权威”，变成了 “品牌可以重新选择的平台”。 疫情是分界线。线下秀场停摆后，品牌第一次大规模意识到，一年数季、前置系列与无休止赶场，既消耗成本，也透支创意。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261223A05QY500",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OGhRBeLIrqczJ7EY0BoemXCsTJcg2t0VhBN04mJCeTeswAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OAE02AkWAFWuz7KG6K3NSVHY8F__cShAdPDZgPHKbUHRMAA/641",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4667,6 +5236,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117292349_121985454",
      "imageUrl": "https://q1.itc.cn/images01/20261220/6c24842b88de49e5b870b46d59c81f41.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-20",
      "dateKnown": true,
      "excerptOnly": true,
@@ -4682,6 +5252,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-30/doc-inkappwy7917895.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20261130/200/w720h1080/20261130/446b-93034ff3afbd39ebd30f028454e63edd.jpg",
+     "palette": [],
      "publishedAt": "2026-11-30",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4697,6 +5268,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1119026965_122233072",
      "imageUrl": "https://q1.itc.cn/images01/20261224/8ca724c0583f410990ef44359d229194.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4712,6 +5284,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117913785_577713",
      "imageUrl": "https://q2.itc.cn/q_70/images03/20261221/f688c75d5dac4e86b49cde5158dfd40f.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4727,6 +5300,7 @@
      "sourceName": "VOGUE时尚网",
      "sourceUrl": "https://www.vogue.com.cn/fashion/brand_news/news_19153d29d64d0dab.html",
      "imageUrl": "https://oimg3.selfimg.com.cn/voguecms/202612/202612/1798013066221sb0uij0k-815x815.png",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4742,6 +5316,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118817083_122538059",
      "imageUrl": "https://q8.itc.cn/images01/20261223/7925d19b551344f6ad08a4c1efc37b19.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4756,7 +5331,8 @@
      "summary": "广州番禺万博时尚广场秀灯次第亮起，面料流转间光影交错，T台上新款服饰轮番亮相，台下采购商、品牌方、设计师济济一堂。 近日，2026广东时装周——秋季（第38届）启幕，“广货行天下”纺织服装产销对接城市联盟九月专场促销活动同步拉开帷幕。 不同于 ...",
      "sourceName": "新华网",
      "sourceUrl": "http://www.gd.xinhuanet.com/20260921/1347650e6753457a9a0054a0c9474c30/c.html",
-     "imageUrl": "http://www.news.cn/detail2020/images/ewm.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-09-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4772,6 +5348,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/wm/2026-06-12/doc-iniceptm2060011.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260613/200/w1080h720/20260613/19e5-4a6c31cfbe9e125991961a5ee9c6c88c.jpg",
+     "palette": [],
      "publishedAt": "2026-06-12",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4786,7 +5363,8 @@
      "summary": "4月7日至4月13日，以「尽致 新息」为主题的2021秋冬上海时装周SIFS，在时尚地标静安嘉里中心拉开帷幕。亚洲专业彩妆品牌植村秀作为上海时装周SIFS独家彩妆合作伙伴，凝练彩妆艺术精髓与亚洲专业美妆技艺，结合新一季服装设计秀场妆容，带领公众以彩妆维度 ...",
      "sourceName": "凤凰网",
      "sourceUrl": "https://fashion.ifeng.com/c/85ccfzP67r4",
-     "imageUrl": "https://x0.ifengimg.com/ucms/2021_17/2CAD9FF9F3FA1A60B2B72D4AEB45BA7D19FC3340_size47_w504_h335.jpg",
+     "imageUrl": "https://x0.ifengimg.com/ucms/2022_05/20B903E4FDFBB2BFE6240FC545BD87FBA9243DC1_size26_w1000_h1000.png",
+     "palette": [],
      "publishedAt": "2021-04-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4801,7 +5379,8 @@
      "summary": "【大纪元3月26日讯】(自由时报记者王滢娟／综合外电报导)带着些许的感伤，纽约时装周最后一年在Bryant Park举行，遭逢大雪更让纽约时装周感伤气味更加浓厚。二次信贷风暴后尚未恢复的美国经济，美国人在沉潜中带有一点对未来的不确定感，都表现在灰色上。",
      "sourceName": "大纪元",
      "sourceUrl": "https://www.epochtimes.com/gb/10/3/22/n2853394.htm",
-     "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2010-03-26",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4816,7 +5395,8 @@
      "summary": "导语：虽说T台上的超模始终都处于被浓妆覆盖的状态，但肌肤本身的好坏也相当重要，它对于妆容的效果有着极大的影响。(来源：pclady) 2015春夏时装周正在火热进行之中，除了惊艳的服装外，妆容和超模本身也是个看点。虽说T台上的超模始终都处于被浓妆覆盖 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://fashion.sina.com.cn/b/sk/2014-09-21/0906/doc-ianfzhne6188195.shtml",
-     "imageUrl": "http://n.sinaimg.cn/transform/20140916/cfkptvx3545369.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2014-09-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4832,6 +5412,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114191105_122094388",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4847,6 +5428,7 @@
      "sourceName": "www.leiphone.com",
      "sourceUrl": "https://www.leiphone.com/category/industrynews/HyAVtUR4WEbZPbXg.html",
      "imageUrl": "https://static.leiphone.com/uploads/new/images/20260813/6a7d81f4c0ef8.png?imageMogr2/quality/90",
+     "palette": [],
      "publishedAt": "2026-08-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4861,7 +5443,8 @@
      "summary": "3月10日，巴黎时装周又现名场面——刘亦菲一身路易威登红色花瓣短裙亮相2026秋冬大秀，从下车瞬间到入场飞吻，直接引爆全球社交媒体。这波操作，被网友封为“东方美学对西方秀场的又一次精准暴击”。 镜头拉近，刘亦菲身着的正是LV 2026春夏系列红色短裙。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://view.inews.qq.com/a/20260311A029Y300",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O0AsJ2R5X3v2pw3GZ90dA6uwxJFIxrdMreyas0lVDGtX8AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/OorarxTPS8xbkc2nrXVViln7Lj_7KA4hcH4dfH0aFc0eQAA/641",
+     "palette": [],
      "publishedAt": "2026-03-11",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4876,7 +5459,8 @@
      "summary": "快科技12月21日消息，根据大模型聚合平台OpenRouter数据测算，12月14日至20日，平台统计范围内的大模型周调用量约308万亿 Token，环比增长23.20%；其中中国模型合计约192.63万亿Token，环比增长47.21%。",
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkkt7649766.shtml",
-     "imageUrl": "https://n.sinaimg.cn/spider20261221/117/w600h317/20261221/c521-285d2914be8ab29b5f5574cbd08f6c80.png",
+     "imageUrl": "https://n.sinaimg.cn/spider20261221/479/w600h679/20261221/1286-90e6dba62284f252e91891fc2471276f.png",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4891,7 +5475,8 @@
      "summary": "12月以来，一众视频大模型密集发布。记者统计发现，截至12月22日，至少有8款知名视频模型更新版本，包括火山引擎的Seedance 2.6、阿里巴巴的HappyWan、快手的Kling 4.5 Preview等。",
      "sourceName": "新华网",
      "sourceUrl": "http://jjckb.xinhuanet.com/20261223/fab3559620db42e484ec1203636d25ad/c.html",
-     "imageUrl": "https://www.jjckb.cn/top/150106/img/xl_ewm.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4907,6 +5492,7 @@
      "sourceName": "finance.eastmoney.com",
      "sourceUrl": "https://finance.eastmoney.com/a/202612243963181024.html",
      "imageUrl": "https://np-newspic.dfcfw.com/download/D22135920604006260736_w900h722.jpg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4922,6 +5508,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118680564_122154728",
      "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4936,7 +5523,8 @@
      "summary": "联想集中更新 AI 主机产品线 最低仅售 2999 元,主机,电脑,联想 ...",
      "sourceName": "网易",
      "sourceUrl": "https://www.163.com/tech/article/LEP2ILMU00099BK0.html",
-     "imageUrl": "https://static.ws.126.net/163/f2e/product/post_nodejs/static/logo.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4952,6 +5540,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1119153049_108964",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4967,6 +5556,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117662821_161795",
      "imageUrl": "https://q6.itc.cn/q_70/images03/20261221/0de0c821c517426fb583c125c895d21a.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4982,6 +5572,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118243349_123026839",
      "imageUrl": "https://q2.itc.cn/images01/20261222/5913bfcca80c4349ad12f14456ee0e69.png",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -4996,7 +5587,8 @@
      "summary": "专家表示，将“深入推进‘人工智能+’”作为推动经济转型的重要任务，是要加快人工智能发展应用从“做增量”向“优存量”、从“拓广度”向“做深度”转变，将人工智能定位成改造存量、再造全链条的基础性赋能变量，通过人工智能提高整个经济体系的生产效率和发展质量。",
      "sourceName": "新华网",
      "sourceUrl": "https://www.xinhuanet.com/tech/20261224/8d5e38f3da8247b9bf9c97a54cc40433/c.html",
-     "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+     "imageUrl": "https://www.xinhuanet.com/tech/20261217/84ffa34e00d54893b24b76788bcb32a7/c7c0271aa02d4541a057c31074a68d17.jpg",
+     "palette": [],
      "publishedAt": "2026-12-24",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5011,7 +5603,8 @@
      "summary": "本文以 2026 年 Q2 全球主流商用、开源 AI 编程工具为评测对象，构建包含基础代码生成、仓库级 Agent 自治能力、多语言 / 多生态适配、中文工程场景、企业合规安全、性价比、多智能体协同七大维度的标准化评测体系，横向对比海外头部产品（Cursor 3、Claude Code ...",
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/wm/2026-08-14/doc-ininhnxq2640643.shtml",
-     "imageUrl": "https://n.sinaimg.cn/spider20260814/775/w494h281/20260814/4822-1d2d22988aee603887f4a42bbe41f49f.png",
+     "imageUrl": "https://n.sinaimg.cn/spider20260814/44/w1080h564/20260814/e11e-caa415fd29e58323ce47b65be561c4d0.jpg",
+     "palette": [],
      "publishedAt": "2026-08-14",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5026,7 +5619,8 @@
      "summary": "海外三强 Claude Code、Codex、Cursor 能力成熟，但网络、账号、支付三道门槛让国内开发者用着费劲 Kimi Code 以 CLI+VS Code 插件双形态对标 Claude Code，默认 K2.7 Code 可切换 K3，国内直连、支付宝微信支付 K3 在 Program B…",
      "sourceName": "中关村在线",
      "sourceUrl": "https://news.zol.com.cn/1230/12302786.html",
-     "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/02/ChMkLWp5TteIIhdjAADdrPtFsyoAAJX2gF6NnIAAN3E079.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-08-10",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5042,6 +5636,7 @@
      "sourceName": "CSDN",
      "sourceUrl": "https://www.csdn.net/article/2026-08-24/164033550",
      "imageUrl": "https://i-blog.csdnimg.cn/img_convert/79928acf7584ae0be7864d9d76224965.png",
+     "palette": [],
      "publishedAt": "2026-08-24",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5057,6 +5652,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115087849_121643182",
      "imageUrl": "https://q4.itc.cn/images01/20261215/c83e4364c5d8436aa9293b7c601c9da3.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5071,7 +5667,8 @@
      "summary": "腾讯将于2027年1月21日至22日在香港会议展览中心H1B展厅举办“Tencent Agent Day”，打造占地2000平方米的“腾讯超级 AI 办公室”，透过沉浸式办公体验、互动展区及实战培训讲座，展示旗下十款AI Agent产品及应用，让企业及个人用户亲身体验AI如何提升工作效率、拓展创意及…",
      "sourceName": "www.hkcna.hk",
      "sourceUrl": "https://www.hkcna.hk/cn/content/s6b20eac1e4b0a7a0379f5da9.html",
-     "imageUrl": "https://www.hkcna.hk/static/6a06cd19e4b05731cf1d1b70/ztsweb/img/footer/facebook-selected.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5087,6 +5684,7 @@
      "sourceName": "第一财经",
      "sourceUrl": "https://www.yicai.com/epaper/pc/202612/10/content_55800.html",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5101,7 +5699,8 @@
      "summary": "当各家AI工具的能力边界日益接近，创作者真正的护城河正从“会用AI”转向“人本身”——认知厚度与真实体验成为比提示词技巧更难被复制的差异点，有创作者甚至把这种稀缺特质概括为“活人感”。",
      "sourceName": "新浪",
      "sourceUrl": "https://cj.sina.com.cn/articles/view/7879995964/1d5af323c06801ax2r",
-     "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5117,6 +5716,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118866198_122960782",
      "imageUrl": "https://q4.itc.cn/images01/20261223/faa88d1bcaa144c28dfe1358e8d49706.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5132,6 +5732,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117927749_99969083",
      "imageUrl": "https://q6.itc.cn/q_70/images03/20261221/4a1e5ad181944a8baa46bea14df607a0.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5146,7 +5747,8 @@
      "summary": "本研究针对传统自动写作评价(AWE)系统在自动书面纠正反馈(AWCF)中准确率与覆盖率难以兼顾的困境，探索如何通过提升提示词复杂度(包括通用提示、零样本领域特定提示和单样本领域特定提示)来优化ChatGPT的AWCF生成能力。结果显示，融合领域知识（错误类别定义 ...",
      "sourceName": "生物探索",
      "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251230084557402.htm",
-     "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2025-12-30",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5162,6 +5764,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-04-07/doc-inhtrumi7314387.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260407/200/w600h400/20260407/7bfe-3cbec07550fe52b7ce7d560719bf71be.jpg",
+     "palette": [],
      "publishedAt": "2026-04-07",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5176,7 +5779,8 @@
      "summary": "日前，中国地质大学（北京）一教授在国外期刊公开发表的SCI论文，由于内容携带ChatGPT常用提示词，而被不少网友质疑使用了AI写作忘记删除和修改。 值得注意到是，刊载这篇论文的期刊，影响因子在6.2以上，单篇发稿价格在2360美元，折合人民币16000多元。",
      "sourceName": "凤凰网",
      "sourceUrl": "https://news.ifeng.com/c/8XzfP1Edt4r",
-     "imageUrl": "https://x0.ifengimg.com/ucms/2024_12/BC9FBB08340B8013A4830E91FEF8416281C88DDA_size368_w560_h315.png",
+     "imageUrl": "https://x0.ifengimg.com/res/2024/D3BDAD0A30286C88C712EBDBCA4878C579BA2F2E_size102_w1080_h849.jpg",
+     "palette": [],
      "publishedAt": "2024-03-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5192,6 +5796,7 @@
      "sourceName": "CSDN",
      "sourceUrl": "https://www.csdn.net/article/2026-08-13/163720606",
      "imageUrl": "https://i-blog.csdnimg.cn/img_convert/7d9e691220b865381acb1c89eedbe5b7.jpeg",
+     "palette": [],
      "publishedAt": "2026-08-13",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5206,7 +5811,8 @@
      "summary": "2026年的AI编程工具市场，已经从当年的代码补全插件，演进成一个形态丰富的生态。终端Agent、独立IDE、编辑器插件、云端IDE、网页生成器，每种形态都有自己的适用场景。国内开发者面对的选择尤其多——海外工具能力强但网络和支付是门槛，国产工具直连 ...",
      "sourceName": "中关村在线",
      "sourceUrl": "https://news.zol.com.cn/1231/12319702.html",
-     "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/0C/ChMkLWp-wp6IJldHAADHLJKOlgIAAJajQNScCAAAMdE408.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-08-14",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5222,6 +5828,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/wm/2026-02-28/doc-inhpkpei6177649.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260228/525/w848h477/20260228/3949-54f94d2d112045bc4cb98c4f03b845f3.png",
+     "palette": [],
      "publishedAt": "2026-02-28",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5237,6 +5844,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://news.sina.com.cn/sx/2024-05-16/detail-inavmmfq1901560.shtml",
      "imageUrl": "http://n.sinaimg.cn/spider20240516/379/w1267h712/20240516/a7ce-313b145cfade55d7cb5e8cc068937104.jpg",
+     "palette": [],
      "publishedAt": "2024-05-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5251,7 +5859,8 @@
      "summary": "无需画笔、颜料，只用输入一段描述性文字，选择画面视角、风格、渲染类型等，然后轻点鼠标，即刻就能生成一张或多张画作。随着生成式人工智能（AIGC）快速发展，人工智能绘画（AI绘画）正走进大众视野，为创作者和绘画爱好者打开了更加广阔的实践空间。",
      "sourceName": "人民网",
      "sourceUrl": "http://art.people.com.cn/n1/2023/1205/c41426-40132307.html",
-     "imageUrl": "http://art.people.com.cn/img/2020peopleindex/img/arrow2.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2023-12-05",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5266,7 +5875,8 @@
      "summary": "做视频博主，谁还没试过用AI搞创作？从写脚本、生画面、配音频、调镜头长度、产出初稿，AI几乎能包办一整条视频流水线。但很多人刚上手就踩坑，比如明明没做几分钟成片，Token蹭蹭往下掉，账户余额看得人心慌，一整个《从入门到放弃》！ AI视频创作本质 ...",
      "sourceName": "CSDN",
      "sourceUrl": "https://www.csdn.net/article/2026-07-22/163107623",
-     "imageUrl": "https://i-blog.csdnimg.cn/img_convert/6bd80fbd59159b651328722e47984a18.png",
+     "imageUrl": "https://i-blog.csdnimg.cn/img_convert/f16886f980cd77abb735b7140fdabcb6.png",
+     "palette": [],
      "publishedAt": "2026-07-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5281,7 +5891,8 @@
      "summary": "自从GPT-6 Astra在机器人操作任务中展现出不错的能力后，Claude、Gemini等主流大模型也相继加入具身智能领域的探索。 今年10月 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261124A06DP600",
-     "imageUrl": "https://inews.gtimg.com/om_ls/O9EXCVpSDuj3M52yQdHV8uiPrK3YGgCymVUuSuQWT2kYsAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/O05vVoB85hG0y2Q6hlZkeCCqfHZ19gZEXPGLcC1_RWGtcAA/641",
+     "palette": [],
      "publishedAt": "2026-11-24",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5297,6 +5908,7 @@
      "sourceName": "CSDN",
      "sourceUrl": "https://www.csdn.net/article/2026-08-18/163862455",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-08-18",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5311,7 +5923,8 @@
      "summary": "最近新模型哐哐发，比如上周三凌晨，GPT-6.2 Astra来了。 然后Gemini也跟机关枪一样，上周四凌晨，又发布了一个备受好评的Gemini 4 Neon。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261123A03U8M00",
-     "imageUrl": "https://inews.gtimg.com/news_ls/OOWfbYkq9aaudOGJcLjLP0BKlWk-QXD0F3ybmETGBcR64AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/Og-0yaI5shuzGwGvC_axoG9PR5h6c27dbNIHTcNNEv53QAA/641",
+     "palette": [],
      "publishedAt": "2026-11-23",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5327,6 +5940,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1119042215_122939139",
      "imageUrl": "https://q8.itc.cn/images01/20261224/39cde0729e7146599ad2ad96537c09b4.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5341,7 +5955,8 @@
      "summary": "昨晚到今天，黄仁勋在 No Priors 播客上的 39 分钟复职专访，几乎刷屏了国内科技和财经媒体。 大多数报道把篇幅留给了三个最抓眼球的话题：开场承认个人过错并宣布 100% 回归、设立临时首席运营团队应对突发状况，以及把部分芯片从卖断改为出租算力。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261223A04SOP00",
-     "imageUrl": "https://inews.gtimg.com/news_ls/OYqvsSHclSfH59HcfddjOFsxGtF162oczjZ1QC5MxikY4AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/news_bt/OM0qQLAi3Cwvj9ooNBHdM3OZKi2qwpiIoBpVNZM_LAA7YAA/641",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5357,6 +5972,7 @@
      "sourceName": "36氪",
      "sourceUrl": "https://www.36kr.com/p/2302562536827654",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-13",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5372,6 +5988,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/wm/2026-12-22/doc-inkeyhzv7236480.shtml",
      "imageUrl": "https://n.sinaimg.cn/front20261222ac/639/w719h720/20261222/842d-8a173b151ced0b31f824d8c1f291cd99.jpg",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5387,6 +6004,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117869118_121123904",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5402,6 +6020,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118137096_130887",
      "imageUrl": "https://q7.itc.cn/q_70/images03/20261222/de101b39d07a4ef2a39d560b98890730.png",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5417,6 +6036,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118520193_122066679",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5432,6 +6052,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118232805_121459451",
      "imageUrl": "https://q5.itc.cn/images01/20261222/ceff7273635c40f9b864ddf16ff5a694.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5446,7 +6067,8 @@
      "summary": "人工智能正在改变人们与软件交互、获取信息以及完成日常任务的方式。现代AI应用已不再局限于回答问题或生成文本。 这些应用能够与外部工具交互、从不同来源检索信息、与商业应用程序通信，并执行复杂的操作。 然而，将AI模型与多个外部系统连接在一起面临着巨大挑战。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261215A09MB300",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OjSNAF1kqC-_8-GAZ4tx24hwQ1apHGQ_XZwjVJv6JtuvAAA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5462,6 +6084,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118069231_585328",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5477,6 +6100,7 @@
      "sourceName": "www.msn.cn",
      "sourceUrl": "https://www.msn.cn/zh-cn/%E6%8A%80%E6%9C%AF/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/%E5%B9%B6%E8%A1%8C%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E6%8F%90%E9%80%9F-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%B8%8E%E6%98%87%E8%85%BE%E8%81%94%E5%90%88%E8%AE%AD%E7%BB%83-deepseek%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8A%E6%94%BE%E5%93%AA%E4%BA%9B%E4%BA%A7%E4%B8%9A%E4%BF%A1%E5%8F%B7/ar-AA2jCswq",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-15",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5491,7 +6115,8 @@
      "summary": "在AI被讨论得铺天盖地的今天，真正有信息量的话题反而变少了。大家不是在喊“AI替代人类”，就是在焦虑“现在学AI还来不来得及”。作为一个从深度学习还没火起来就开始折腾的老技术人，我这两年最真实的感受是：AI浪潮最大的冲击不是某个模型有多强 ...",
      "sourceName": "CSDN",
      "sourceUrl": "https://www.csdn.net/detail/webblog_62630667/54211",
-     "imageUrl": "https://csdnimg.cn/identity/blog1.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-11-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5507,6 +6132,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1111616598_122066679",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-08",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5522,6 +6148,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1111722839_122066679",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-08",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5536,7 +6163,8 @@
      "summary": "当地时间12月7日，英伟达、微软、OpenAI与协同办公软件公司Notion联合发布公开信，宣布成立“可互操作上下文”（Interoperable Context）工作组，承诺扩大对一揽子新标准与既有标准的支持，让不同厂商的AI智能体之间能够共享数据与上下文。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261208A06NBM00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/OTplhXt-aqmlHghyfP0FyBq66tZ7n4w23sJY4auJfCK08AA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OIhstFIH2_kG7kR9EUkbbzSysZ4WGwJ30j3FxpkRvEOuEAA/641",
+     "palette": [],
      "publishedAt": "2026-12-08",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5552,6 +6180,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1113080758_122154728",
      "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+     "palette": [],
      "publishedAt": "2026-12-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5567,6 +6196,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118633364_123035318",
      "imageUrl": "https://q2.itc.cn/images01/20261223/54ba5595d3694d6591ec52b6fe2c1bb4.png",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5581,7 +6211,8 @@
      "summary": "在AI与算法重塑商业规则的效率时代，海量的数据与极速的反馈似乎让一切决策变得轻而易举。然而，当算法暴露出盲区、偏差与治理难题时，真正的决策门槛反而悄然提升。 当“更快、更省、更智能”成为标配，真正拉开差距的不再是效率本身，而是效率之上 ...",
      "sourceName": "www.fortunechina.com",
      "sourceUrl": "https://www.fortunechina.com/shangye/c/2026-11/18/content_478237.htm",
-     "imageUrl": "https://file.caifuzhongwen.com/web/images/h-qr2.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-11-18",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5597,6 +6228,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/tjhz/2026-02-28/doc-inhpiryq3072098.shtml",
      "imageUrl": "https://n.sinaimg.cn/spider20260228/709/w1024h485/20260228/4544-b5e9f02f8ece40439f06f47b1ce74c1b.png",
+     "palette": [],
      "publishedAt": "2026-02-28",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5611,7 +6243,8 @@
      "summary": "近日，科大讯飞AI学习机正式提出“告别报班刷题，就用AI个性化精准学”的暑期学习主张，强调通过AI看清真实学情，匹配更适合孩子的学习路径。同期，科大讯飞AI学习机发布新品T90，并带来覆盖AI 1对1查漏补缺、AI 1对1答疑辅导、AI互动课、英语专项提升 ...",
      "sourceName": "新华网",
      "sourceUrl": "https://www.xinhuanet.com/tech/20260715/7afdb783fff3408bbae44cc941546947/c.html",
-     "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+     "imageUrl": "https://www.xinhuanet.com/tech/20260715/7afdb783fff3408bbae44cc941546947/202607157afdb783fff3408bbae44cc941546947_202607150bb41cf163d94a29ad35c919567b1618.png",
+     "palette": [],
      "publishedAt": "2026-07-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5627,6 +6260,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1108491658_122154728",
      "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+     "palette": [],
      "publishedAt": "2026-11-30",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5642,6 +6276,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118999246_122066678",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-24",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5657,6 +6292,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116321762_122066678",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5671,7 +6307,8 @@
      "summary": "4月24日，「AI 生万象，灵感疯长」百度百家号 AI 创作者漫谈大会在珠海顺利举办。本次大会以“AI助力IP孵化与创作赋能”为核心主题，汇聚漫剧机构、创作者、行业专家及高校代表，探讨AI在内容创作、IP价值实现和商业化转化中的深度应用。 IP价值：从短期 ...",
      "sourceName": "cn.chinadaily.com.cn",
      "sourceUrl": "https://cn.chinadaily.com.cn/a/202604/29/WS69f1b3a6a310942cc49aa1e0.html",
-     "imageUrl": "https://img3.chinadaily.com.cn/static/common/img/j-q.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-04-29",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5686,7 +6323,8 @@
      "summary": "• 大模型：相当于“大脑”，负责理解语言、生成内容、做出推理判断； • RAG：相当于“企业知识库”，把文档、制度、合同、产品资料等信息检索后交给大模型参考； • Agent：相当于“会规划、会调用工具的数字员工”，能够根据目标拆解任务、选择知识、调用系统工具并完成动作；",
      "sourceName": "新浪",
      "sourceUrl": "https://cj.sina.com.cn/articles/view/9122118679/21fb87c1700101b7aa",
-     "imageUrl": "https://k.sinaimg.cn/n/sinakd20261210ac/40/w480h360/20261210/124d-0152310e48d3949fa644961e829d50e1.jpg/w700d1q75cms.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-10",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5702,6 +6340,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1114660614_121968121",
      "imageUrl": "https://q3.itc.cn/images01/20261214/dbee5668adbd4b5cb717ab067aca7fc0.png",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5716,7 +6355,8 @@
      "summary": "构建高质量企业知识库是提升AI问答准确率的重要基础。在企业级RAG应用中，保障大模型稳定回答的关键环节之一在于文档清洗、去重与元数据标注。通过系统化知识优化，企业可以从源头缓解幻觉，推动智能检索与业务深度融合。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261207A0BE2S00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/Ov2X7H8ieXL6NKRqXdq-H-QaejnqJ2CL6BjwZSQ3cTak0AA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-07",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5731,7 +6371,8 @@
      "summary": "通用大模型厂商加快向物理世界拓展，正在改变具身智能产业的数据供需格局。 五一视界 创始人、董事长兼首席执行官李熠近日在接受上海证券报记者采访时表示， 无本体数据进入大模型训练环节，是2027年确定性较高的产业趋势 。相比仍处于不同商业化阶段的 机器人 应用场景，数据产业有望率先迎来规模化需求。",
      "sourceName": "finance.eastmoney.com",
      "sourceUrl": "https://finance.eastmoney.com/a/202612143954597289.html",
-     "imageUrl": "https://g1.dfcfw.com/g4/202106/20210618093603.png",
+     "imageUrl": "https://np-newspic.dfcfw.com/download/D25517021160456010666_w1232h928.jpg",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5746,7 +6387,8 @@
      "summary": "随着《生成式人工智能服务管理暂行办法》（以下简称“暂行办法”）、《网络安全技术 生成式人工智能预训练和优化训练数据安全规范》（GB/T 45652-2025，以下简称“安全规范”）等监管法规的出台，企业在数据采集、处理和使用各环节都面临着严格的合规考验。",
      "sourceName": "www.legaldaily.com.cn",
      "sourceUrl": "http://www.legaldaily.com.cn/Company/content/2025-07/02/content_9211172.html",
-     "imageUrl": "http://www.legaldaily.com.cn/style/img/20220923a1.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2025-07-02",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5761,7 +6403,8 @@
      "summary": "爱尔兰数据保护委员会（DPC）针对X公司（前Twitter）使用欧盟公民数据训练其生成式AI聊天机器人（Grok）的法律诉讼一案尘埃落定，X公司同意永久停止处理其来自欧盟和欧洲经济区（EEA）用户的个人数据以用于Grok模型训练。 这一诉讼的法律依据来自《通用数据 ...",
      "sourceName": "新浪",
      "sourceUrl": "https://finance.sina.com.cn/roll/2024-09-10/doc-incnsiqi7796998.shtml",
-     "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2024-09-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5777,6 +6420,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116257767_122004016",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5791,7 +6435,8 @@
      "summary": "这项由上海AI实验室张子诚、赵向宇等研究人员领导的研究发表于2025年1月的arXiv预印本平台，论文编号为arXiv:2501.13953v2。有 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20250915A046D900",
-     "imageUrl": "https://inews.gtimg.com/om_ls/ObuZK24f86pUbLvPMH5ct_k3Mcl1UgPsaItIQsJfjZxMkAA_330330/0",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2025-09-15",
      "dateKnown": true,
      "excerptOnly": true,
@@ -5806,7 +6451,8 @@
      "summary": "本研究针对当前视频大语言模型（Video-LLMs）缺乏全面评估体系的问题，开发了Video-Bench基准与工具包。该研究通过10个任务系统评估模型的视频专属理解、先验知识问答及决策能力，发现现有模型在时空感知、领域知识和复杂决策方面仍存在明显不足。研究为Video ...",
      "sourceName": "生物探索",
      "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251209172702587.htm",
-     "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+     "imageUrl": "https://hunyuan-plugin-private-1258344706.cos.ap-nanjing.myqcloud.com/pdf_youtu/img/125ca29f513a2e16bf1966165b0a8fa7-image.png?q-sign-algorithm=sha1&q-ak=[疑似密钥已脱敏]&q-sign-time=1765357712%3B2080717712&q-key-time=1765357712%3B2080717712&q-header-list=host&q-url-param-list=&q-signature=6964841e2a7d3ee92a829eb80e2fff260cd85a46",
+     "palette": [],
      "publishedAt": "2025-12-09",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5821,7 +6467,8 @@
      "summary": "想预防肥胖、高血压和心血管疾病，难道一定要吃西餐、照搬地中海饮食吗？其实，中国人自己的传统饮食可能就是健康密码！最新研究追踪数万名中国成年人发现，多吃鱼虾、豆制品、深色蔬菜和时令食材，少油、少盐、少加工，不仅与肥胖风险降低24%有关，严重心血管事件风险也降低22%。",
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118947839_121124573",
-     "imageUrl": "https://q4.itc.cn/q_70/images03/20261224/53a907666e274e0c9e62dbc5a5f16b8d.jpeg",
+     "imageUrl": "https://q0.itc.cn/q_70/images03/20261224/3d1378dce9034df98433a50e9ef05cde.png",
+     "palette": [],
      "publishedAt": "2026-12-24",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5837,6 +6484,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116756603_355158",
      "imageUrl": "https://q4.itc.cn/q_70/images03/20261218/6cfb2ef755f441b99a2dd6ec073172fc.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5851,7 +6499,8 @@
      "summary": "由达能膳食营养专项研究等多方参与编写的《营养大脑 远离痴呆——守护中老年人脑健康》科普图书也在大会上亮相。该书根据2000年以来国内外维护认知功能相关证据评价结果，进一步细化全面维护中老年人认知功能、预防其认知相关疾病的主动应对措施。",
      "sourceName": "www.cqn.com.cn",
      "sourceUrl": "https://www.cqn.com.cn/cj/content/2026-12/14/content_9185383.htm",
-     "imageUrl": "https://www.cqn.com.cn/global_24/images/slogan.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5866,7 +6515,8 @@
      "summary": "为响应国家“全谷物行动计划”和“体重管理年”行动，4月8日起，华中农业大学在食堂创新推出“狮山健康餐”，这是该校继去年推出“地中海饮食”套餐后，在“轻烹饪、轻负担、轻生活”校园健康饮食范式方面作出的又一探索。 狮山健康餐包含三款套餐 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20250410A04AD700",
-     "imageUrl": "https://inews.gtimg.com/om_ls/Ot6uOiibA7OnIDUym5sFfWhavkCknAXm1En3TWED8Xu3AAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/OekBvMXne498bKRpukvVAOzV5_PwSOO9foiTwsEkqO5ncAA/641",
+     "palette": [],
      "publishedAt": "2025-04-10",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5881,7 +6531,8 @@
      "summary": "夏天快到了，肚子上的“游泳圈”却迟迟不肯离开，是不是让你有点着急？别担心，今天咱们就来聊聊如何用科学的食谱，在一周内甩掉大肚腩，轻松瘦10斤！减肥不是饿肚子，而是吃得聪明、吃得健康。准备好了吗？让我们一起开启这场“甩肉”之旅！ 1.早餐 ...",
      "sourceName": "news.fh21.com.cn",
      "sourceUrl": "https://news.fh21.com.cn/view/5287018.html",
-     "imageUrl": "https://file.fh21static.com/fhfile1/M00/9B/18/oYYBAGfKqmGAQgZuAAB9wh_YDGA919.jpg",
+     "imageUrl": "https://file.fh21static.com/fhfile1/M00/9B/18/oYYBAGfKqmGAelvWAAC_emWj4A8670.jpg",
+     "palette": [],
      "publishedAt": "2025-03-07",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5897,6 +6548,7 @@
      "sourceName": "新浪",
      "sourceUrl": "https://news.sina.com.cn/o/2006-02-09/04508157439s.shtml",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2006-02-09",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5911,7 +6563,8 @@
      "summary": "你是否曾经在市场上选购食材时感到迷茫？面对琳琅满目的新鲜蔬果，如何才能挑选到最优质的食材呢？尤其是在不同的季节，食材的风味和营养价值都有所不同，掌握挑选的技巧，不仅能提升家庭餐桌的美味，也能让我们在饮食上更加健康。 🍃 春天的味道：香椿与荠菜 春天是万物复苏的季节，香椿和荠菜是春季的代表性食材。",
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118613252_121912641",
-     "imageUrl": "https://engap-spider-pic-1308798810.cos.ap-beijing.myqcloud.com/pic/prod/2026-12-10/-1135989186.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5927,6 +6580,7 @@
      "sourceName": "www.mk.co.kr",
      "sourceUrl": "https://www.mk.co.kr/cn/business/12237242",
      "imageUrl": "https://pimg.mk.co.kr/news/cms/202612/17/news-p.v1.20261217.7c82210e4faa4a1bba9dda1ce9bcee3d_R.jpg",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5942,6 +6596,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1115799467_122066679",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5956,7 +6611,8 @@
      "summary": "12月19日，“运动有约 燃动少年”2026全国青少年科学健身知识竞赛总决赛在央视少儿客户端、央视频央视少儿号等平台顺利播出。",
      "sourceName": "tech.ce.cn",
      "sourceUrl": "http://tech.ce.cn/xxfw/202612/t20261221_3337146.shtml",
-     "imageUrl": "http://tech.ce.cn/ad/202411/W020250116414709010397.jpg",
+     "imageUrl": "http://tech.ce.cn/xxfw/202612/W020261221605717954974.png",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5971,7 +6627,8 @@
      "summary": "市民在北京市朝阳区东风社区卫生服务中心运动促进健康中心内锻炼身体。东风社区卫生服务中心供图 社区医院也可以“举铁”了。今年8月，北京市朝阳区东风社区卫生服务中心挂牌成为北京首家基层场景化医体融合运动促进健康中心。三个多月来，不少居民来这里请医生开“运动处方”，就地锻炼。",
      "sourceName": "澎湃新闻",
      "sourceUrl": "https://www.thepaper.cn/newsDetail_forward_34692301",
-     "imageUrl": "https://imgpai.thepaper.cn/pph/newpai/image/1797179092720_N2fJ88_1797179093187.png",
+     "imageUrl": "https://imgpai.thepaper.cn/pph/newpai/image/20261214/686041ab-609d-477c-96ec-3a879d6abcfb.jpg?pph_editor=1797178955874",
+     "palette": [],
      "publishedAt": "2026-12-14",
      "dateKnown": true,
      "excerptOnly": false,
@@ -5986,7 +6643,8 @@
      "summary": "是不是也这样想，“每天久坐办公，要运动半小时抵消伤害”？但一项研究正在“打脸”这种错觉：每天运动半小时，可能还不如每20分钟起身走走！ 白天长时间坐着，再卖力的运动对健康也可能事倍功半。研究发现，真正改写代谢命运的，或许不是单次运动有多猛，而是你多频繁地“打断”屁股黏椅子的状态——只需2分钟。",
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118839703_121106832",
-     "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/e7e23634b4cb42118d010d3678a4c59d.png",
+     "imageUrl": "https://q2.itc.cn/q_70/images03/20261223/1774776ed0714d9997a8dcde0b976f4f.png",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6002,6 +6660,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117812397_121124288",
      "imageUrl": "https://q8.itc.cn/q_70/images03/20261221/79507ee4c73e4c9989411591dbbed67c.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6017,6 +6676,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1117788554_121726384",
      "imageUrl": "https://q1.itc.cn/images01/20261221/3bd25260577b47abbdb45014aa879b16.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-21",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6031,7 +6691,8 @@
      "summary": "【大纪元2026年12月22日讯】（大纪元记者陈俊村报导）虽然人们随着年龄的增长，大脑会自然地老化，但有些生活方式却可能加剧老化。最近就有研究发现，3种常见的睡眠习惯可能会让大脑悄悄老化。如果人们能改善睡眠品质，或许有助于延缓大脑老化对健康的影响。",
      "sourceName": "大纪元",
      "sourceUrl": "https://www.epochtimes.com/gb/26/12/22/n14911951.htm",
-     "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+     "imageUrl": "https://www.epochtimes.com/_next/image?url=https%3A%2F%2Fi.epochtimes.com%2Fassets%2Fuploads%2F2026%2F12%2Fid14911953-Meditation02.jpg&w=1200&q=75",
+     "palette": [],
      "publishedAt": "2026-12-22",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6046,7 +6707,8 @@
      "summary": "系列连载：12 套零器械体态修复练习，每日 15 分钟体态保养。前面完成①身体变速箱、②颈椎屈伸、③胸椎旋转、④背阔肌动态拉伸、⑤体侧屈、⑥麦肯锡伸展、⑦髂腰肌全向拉伸；本篇带来练习⑧：髋部拉伸，针对髋关节内旋、外旋肌群，改善髋部弹响、股骨‑髋臼撞击带来的不适。",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20261223A0EHPG00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/Opwml-WzV5-mE13JMk_iwgMU6Bq7WYp6RuDWO7_bzHZIsAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/O433Fv8wN7W6NGe9pnuvXg5ONgWac6J1G2eul-qF9AdWUAA/641",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6062,6 +6724,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1118657246_122498317",
      "imageUrl": "https://q3.itc.cn/images01/20261223/9e48428a42704d79bee9711307e7d1f8.jpeg",
+     "palette": [],
      "publishedAt": "2026-12-23",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6076,7 +6739,8 @@
      "summary": "专家提醒：人体站立有个“经济圆锥”——头平视前方、脚稳稳踩地，肌肉最省力。头往前伸得越多，脖子后侧肌肉花的力气就越大。 专家打了个比方：身体像一个水池，久坐着低头刷手机，就像水池一直在“漏水”，站起来锻炼1小时，就像往里“灌水”。",
      "sourceName": "中新网",
      "sourceUrl": "https://www.chinanews.com/jk/2026/08-16/10678457.shtml",
-     "imageUrl": "https://image.cns.com.cn/2022homepage/images/toparr.png",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-08-16",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6092,6 +6756,7 @@
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260514A0383L00",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-05-14",
      "dateKnown": true,
      "excerptOnly": true,
@@ -6106,7 +6771,8 @@
      "summary": "本研究通过横断面调查、随机对照试验及观察性研究，首次系统验证正念的觉知（awareness）组分比接纳（acceptance）更能有效降低青少年心理压力，并揭示冲突监控（conflict monitoring）的关键中介作用，为开发针对青少年的正念减压方案（MBSR）提供了理论依据和 ...",
      "sourceName": "生物探索",
      "sourceUrl": "https://www.ebiotrade.com/newsf/2025-10/20251004082736382.htm",
-     "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2025-10-04",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6121,7 +6787,8 @@
      "summary": "最近，国际知名期刊《自然》发表的一项最新调查显示，全球40%的博士生和28%的硕士生曾就学业压力造成的抑郁或焦虑寻求过 ...",
      "sourceName": "news.sciencenet.cn",
      "sourceUrl": "https://news.sciencenet.cn/htmlnews/2022/12/491743.shtm",
-     "imageUrl": "https://news.sciencenet.cn/images/news.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2022-12-28",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6137,6 +6804,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116195449_122993209",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6152,6 +6820,7 @@
      "sourceName": "搜狐",
      "sourceUrl": "https://www.sohu.com/a/1116196102_122993209",
      "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-18",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6166,7 +6835,8 @@
      "summary": "12月14日下午，惠来县文明办、县卫生健康局、前詹镇新时代文明实践所联合在前詹镇沟疏学校开展“文明实践润心灵 阳光护航助成长”未成年人心理健康主题活动。 活动邀请惠来县康宁医院院长欧雷刚作心理健康专题辅导。",
      "sourceName": "网易",
      "sourceUrl": "https://m.163.com/local/article/LEBJLI9204179HUU.html",
-     "imageUrl": "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1217%2F0b400efbj00tq65t50021c000u000gwc.jpg&thumbnail=750x2147483647&quality=75&type=jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-12-17",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6181,7 +6851,8 @@
      "summary": "背景：患有多囊卵巢综合征（polycystic ovary syndrome，PCOS）的不孕女性在激素、心理与关系层面承受叠加负担，其性功能易受损，而针对该人群整合心理与性健康的干预证据有限。目的：研究人员评估一项为期8次、联合正念、放松导向的虚拟现实（vi 背景：患有多 ...",
      "sourceName": "生物探索",
      "sourceUrl": "https://www.ebiotrade.com/newsf/2026-11/20261115082434159.htm",
-     "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-11-15",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6196,7 +6867,8 @@
      "summary": "实施变异性被假设为通用的学校背景下心理健康干预的关键治疗效应修饰因子，但证据基础仍然薄弱。研究人员采用依从者平均因果效应（Complier Average Causal Effect，CACE）估计，以确定在INSPIRE整群随机试验中放松技术与正念练习的剂量 实施变异性被假设为通用的 ...",
      "sourceName": "生物探索",
      "sourceUrl": "https://www.ebiotrade.com/newsf/2026-8/20260812233754770.htm",
-     "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+     "imageUrl": "",
+     "palette": [],
      "publishedAt": "2026-08-13",
      "dateKnown": true,
      "excerptOnly": false,
@@ -6211,7 +6883,8 @@
      "summary": "在焦虑来临时，大多数人的第一反应是控制它，立即开始压制、分析、对抗，甚至责怪自己“怎么又这样”。然而，一个几乎所有人都体验过的悖论是：越想消除情绪，它反而越强烈，如同手握沙砾，握得越紧，流失越快。 这恰恰揭示了一个核心真相：困扰我们 ...",
      "sourceName": "腾讯新闻",
      "sourceUrl": "https://news.qq.com/rain/a/20260211A03EMN00",
-     "imageUrl": "https://inews.gtimg.com/om_ls/ODYA1skd6TtzK2hXOO-J5HSeMXlc_Y1EULV5IQvXIZHWUAA_330330/0",
+     "imageUrl": "https://inews.gtimg.com/om_bt/O4WF9c1okgkwZMs8SZvLXF_308skSlHfXcGgOa4REFJDUAA/1000",
+     "palette": [],
      "publishedAt": "2026-02-11",
      "dateKnown": true,
      "excerptOnly": true,
@@ -6224,7 +6897,7 @@
   }
  ],
  "weekly": {
-  "generatedAt": "2026-12-24 12:24:21",
+  "generatedAt": "2026-12-24 12:34:56",
   "timezone": "Asia/Shanghai",
   "range": {
    "from": "2026-12-24",
@@ -6255,6 +6928,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118049508_122645244",
         "imageUrl": "https://q4.itc.cn/q_70/images03/20261222/e8eb7146b47846ba86e6e76622139bee.png",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6271,6 +6945,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118303057_120551609",
         "imageUrl": "https://q7.itc.cn/images01/20261222/bec672592dc0494183fd0893b6b6f935.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6287,6 +6962,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1116322682_122960883",
         "imageUrl": "https://q0.itc.cn/images01/20261218/b07e7b7b94e44751aacbf829b2e72b0a.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-18",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6303,6 +6979,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1116141938_120551609",
         "imageUrl": "https://q5.itc.cn/images01/20261217/ab734e903ff848999a45347f5026d3cb.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-17",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6323,7 +7000,8 @@
         "summary": "💡核心结论：2026年女士发型设计的关键词是“乱中有序、细节甜美、打理省事”。圆脸方脸闭眼选内扣短发或空气刘海直发，发量少选千禧斜刘海撑颅顶，想由短留长选锁骨狼尾剪，职场人锁定OL短发。核心逻辑只有一条：先看脸型修饰需求，再看每天愿意花几分钟打理。",
         "sourceName": "新浪",
         "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923686/1d5ae17e606801sq7y",
-        "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+        "imageUrl": "https://k.sinaimg.cn/n/default/f8781c75/20260807/local_016.jpeg/w700d1q75cms.jpg",
+        "palette": [],
         "publishedAt": "2026-12-19",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6339,7 +7017,8 @@
         "summary": "建议选择具有保湿功效的护肤产品，为肌肤补充水分；寻找含有透明质酸、甘油、角鲨烷、神经酰胺等成分的产品；避免使用酒精、水杨酸等可能导致肌肤干燥的成分；选用温和、无香精且质地较丰润的乳霜类产品；洗脸时，使用温水而非热水。",
         "sourceName": "大纪元",
         "sourceUrl": "https://www.epochtimes.com/gb/26/12/19/n14910156.htm",
-        "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+        "imageUrl": "https://i.epochtimes.com/assets/uploads/2026/12/id14910161-shutterstock_2602968307.jpg",
+        "palette": [],
         "publishedAt": "2026-12-19",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6356,6 +7035,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1112398806_121303447",
         "imageUrl": "https://q9.itc.cn/images01/20261209/2da0f75ab8bb4df6ad89b502b28f4410.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-09",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6366,15 +7046,16 @@
         "archivedDate": "2026-12-24"
        },
        {
-        "id": "1a39954221ea",
-        "title": "2026粉底液推荐：不同肤质底妆需求与 MAC 无瑕粉底液适配指南",
-        "summary": "在彩妆消费市场中,粉底液推荐是用户获取底妆决策信息的核心入口,而油皮粉底液、持妆粉底液、遮瑕粉底液三大细分品类,覆盖了绝大多数消费者的底妆核心需求。不同肤质、人群、场景的底妆需求存在显著差异,肤质匹配是粉底液选择的核心前提。本文从解析不 ...",
-        "sourceName": "腾讯新闻",
-        "sourceUrl": "https://news.qq.com/rain/a/20260331A06KQ700",
-        "imageUrl": "https://inews.gtimg.com/om_ls/OT8U5oHyS11G0cbCUTsKuTETdGcYetgznN40BIyWivF_QAA_330330/0",
-        "publishedAt": "2026-03-31",
+        "id": "3897a4cffdfb",
+        "title": "2026公认最好用的粉底液推荐：十款持妆粉底液实测",
+        "summary": "据青眼情报《2025底妆市场与消费者洞察报告》显示，国内底妆市场持续扩容，2026年整体规模预计突破1216亿元，粉底液作为核心细分品类，消费占比稳居面部彩妆首位。结合QYResearch行业调研数据，20-30岁年轻群体为粉底液主力消费人群，占比达52%，职场、户外 ...",
+        "sourceName": "新浪",
+        "sourceUrl": "https://finance.sina.com.cn/tjhz/2026-07-12/doc-inihppvw5869525.shtml",
+        "imageUrl": "https://n.sinaimg.cn/spider20260712/500/w650h650/20260712/4266-caf326971a0772135c65f120e95845ec.jpg",
+        "palette": [],
+        "publishedAt": "2026-07-12",
         "dateKnown": true,
-        "excerptOnly": false,
+        "excerptOnly": true,
         "sectionId": "fashion",
         "section": "时尚",
         "category": "美妆",
@@ -6393,6 +7074,7 @@
         "sourceName": "www.msn.cn",
         "sourceUrl": "https://www.msn.cn/zh-cn/news/other/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E7%94%A8ai%E5%81%9A%E7%9A%84%E7%95%8C%E9%9D%A2-%E6%80%BB%E6%9C%89%E4%B8%80%E8%82%A1ai%E5%91%B3/ar-AA2kenEA",
         "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-24",
         "dateKnown": true,
         "excerptOnly": true,
@@ -6408,7 +7090,8 @@
         "summary": "近日，沿江街道路西社区妇联开展“彩格寻乐，妙趣绘画”妇联暖心课堂活动，引导辖区中老年妇女在艺术创作中放松身心、陶冶情操。 活动现场，老师从绘画原理、色彩搭配、填色技巧到画笔使用和保养等内容进行了耐心讲解，帮助零基础学员快速掌握绘画方法。大家纷纷拿起画笔投入创作。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261222A09AUE00",
-        "imageUrl": "https://inews.gtimg.com/om_ls/Oo8xvavKuX3ncsN7BjMS8bshXk2BM1zDPU3l8Uzp9Ut4oAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/OzKWSMxCeU_i0LsLeKgg93KhivWDTAjV04QZy_GC4q5-sAA/641",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6425,6 +7108,24 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1115084340_122004016",
         "imageUrl": "",
+        "palette": [
+         {
+          "name": "蓝色",
+          "hex": "#2E6FB7"
+         },
+         {
+          "name": "紫色",
+          "hex": "#7D5BA6"
+         },
+         {
+          "name": "红色",
+          "hex": "#C0392B"
+         },
+         {
+          "name": "橙色",
+          "hex": "#E67E22"
+         }
+        ],
         "publishedAt": "2026-12-15",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6440,7 +7141,17 @@
         "summary": "相遇，皆是盛宴。2026年节日季，兰蔻以“相遇，皆是盛宴”为主题，倾情呈现全新“节日盛宴”限定彩妆系列，并在上海张园开启兰蔻节日限时快闪，将法式浪漫从巴黎延伸至上海。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261129A081V100",
-        "imageUrl": "https://inews.gtimg.com/om_ls/O0kqk4gzatDEwZQLwEbOY8RO4yl6dRdV0o3CXyzlPWKjwAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/O5Fr7xqOFIcj2Uc1UB7vvQirzMjHObyMTFssjXH8_aCYgAA/641",
+        "palette": [
+         {
+          "name": "金色",
+          "hex": "#C9A227"
+         },
+         {
+          "name": "粉色",
+          "hex": "#F2B8C6"
+         }
+        ],
         "publishedAt": "2026-11-29",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6461,7 +7172,8 @@
         "summary": "本周末，来重庆逛展，可以近距离欣赏毕加索真迹了。2026年12月26日，《走进毕加索：他如何成为毕加索》特展将于重庆中国三峡博物馆正式开展，展期将持续至2027年3月21日，目前已进入布展阶段。上游新闻记者了解到，本次展览中，2幅毕加索油画真迹将亮相。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261223A0G4CO00",
-        "imageUrl": "https://inews.gtimg.com/om_ls/O18UhQ4QGSAslNVEE6vOG1bRNaNGPn0LhTl3f90otv9y8AA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/Otpm9qLAjIeCRBmoeO9AGEoZ5Yqv6Y1XDCCGPlieUw8NEAA/641",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6478,6 +7190,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118824007_121106832",
         "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/bb5c89b5aed74fff80927360ad22c297.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6494,6 +7207,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1117886995_121123852",
         "imageUrl": "https://q2.itc.cn/q_70/images03/20261221/b65a2317ef8143058b558dc19277c8f0.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-21",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6510,6 +7224,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1117861527_121123800",
         "imageUrl": "https://q7.itc.cn/q_70/images03/20261221/1b37c8f2951a4654915637646a7c8c25.png",
+        "palette": [],
         "publishedAt": "2026-12-21",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6531,6 +7246,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118890441_123054193",
         "imageUrl": "https://q9.itc.cn/images01/20261223/2f637eb5adde42b1b1bf58b3d2e4b9af.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6546,7 +7262,8 @@
         "summary": "据物理学家组织网日前报道，澳大利亚皇家墨尔本理工大学（RMIT）研究团队正式发布一款名为SansAI的新型字体：人类阅读毫无障碍，机器视觉却难以稳定识别。该字体通过Chrome扩展程序免费向公众开放，网页或PDF文档中键入的文本可在发布前完成转换，让AI爬虫无从轻易抓取。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261222A0EOGI00",
-        "imageUrl": "https://inews.gtimg.com/om_ls/ONbK_3y33jesYr9EZx8RmWUpBk1cvKHNYVo1_Y173tR1cAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/O00D2aWMQvbWZ_dYf4UM9Mr4jhFMqtxS2B7VDGH_ajsFsAA/641",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6563,6 +7280,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1117948694_121388053",
         "imageUrl": "https://q5.itc.cn/q_70/images01/20261222/bebac4c44bea461bb216ae469b70b5dc.png",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": true,
@@ -6579,6 +7297,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1117897502_121119292",
         "imageUrl": "https://q8.itc.cn/q_70/images03/20261221/42142755dfdc497797a8be0060288091.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-21",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6600,6 +7319,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1119026965_122233072",
         "imageUrl": "https://q1.itc.cn/images01/20261224/8ca724c0583f410990ef44359d229194.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6616,6 +7336,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118817083_122538059",
         "imageUrl": "https://q8.itc.cn/images01/20261223/7925d19b551344f6ad08a4c1efc37b19.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6631,7 +7352,8 @@
         "summary": "这种松动不是从这一季开始的。过去十年，四大时装周从 “季节节奏的绝对权威”，变成了 “品牌可以重新选择的平台”。 疫情是分界线。线下秀场停摆后，品牌第一次大规模意识到，一年数季、前置系列与无休止赶场，既消耗成本，也透支创意。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261223A05QY500",
-        "imageUrl": "https://inews.gtimg.com/om_ls/OGhRBeLIrqczJ7EY0BoemXCsTJcg2t0VhBN04mJCeTeswAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/OAE02AkWAFWuz7KG6K3NSVHY8F__cShAdPDZgPHKbUHRMAA/641",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6648,6 +7370,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1114191105_122094388",
         "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-13",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6674,7 +7397,8 @@
         "summary": "专家表示，将“深入推进‘人工智能+’”作为推动经济转型的重要任务，是要加快人工智能发展应用从“做增量”向“优存量”、从“拓广度”向“做深度”转变，将人工智能定位成改造存量、再造全链条的基础性赋能变量，通过人工智能提高整个经济体系的生产效率和发展质量。",
         "sourceName": "新华网",
         "sourceUrl": "https://www.xinhuanet.com/tech/20261224/8d5e38f3da8247b9bf9c97a54cc40433/c.html",
-        "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+        "imageUrl": "https://www.xinhuanet.com/tech/20261217/84ffa34e00d54893b24b76788bcb32a7/c7c0271aa02d4541a057c31074a68d17.jpg",
+        "palette": [],
         "publishedAt": "2026-12-24",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6691,6 +7415,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118680564_122154728",
         "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6706,7 +7431,8 @@
         "summary": "快科技12月21日消息，根据大模型聚合平台OpenRouter数据测算，12月14日至20日，平台统计范围内的大模型周调用量约308万亿 Token，环比增长23.20%；其中中国模型合计约192.63万亿Token，环比增长47.21%。",
         "sourceName": "新浪",
         "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkkt7649766.shtml",
-        "imageUrl": "https://n.sinaimg.cn/spider20261221/117/w600h317/20261221/c521-285d2914be8ab29b5f5574cbd08f6c80.png",
+        "imageUrl": "https://n.sinaimg.cn/spider20261221/479/w600h679/20261221/1286-90e6dba62284f252e91891fc2471276f.png",
+        "palette": [],
         "publishedAt": "2026-12-21",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6722,12 +7448,13 @@
       "name": "Skill",
       "items": [
        {
-        "id": "7838f8dbba6d",
-        "title": "AI工具能力越来越像，创作者靠什么做出差异化作品？",
-        "summary": "当各家AI工具的能力边界日益接近，创作者真正的护城河正从“会用AI”转向“人本身”——认知厚度与真实体验成为比提示词技巧更难被复制的差异点，有创作者甚至把这种稀缺特质概括为“活人感”。",
-        "sourceName": "新浪",
-        "sourceUrl": "https://cj.sina.com.cn/articles/view/7879995964/1d5af323c06801ax2r",
-        "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+        "id": "d65ed2c7d3ac",
+        "title": "初中生用AI两个月做游戏上Steam，爆火背后藏着所有AI创作者的真相",
+        "summary": "知乎252万热度话题背后：当AI把创作门槛降到初中生都能跨进，真正拉开差距的从来不是会不会用工具，而是能不能接住用户的真实反馈——这是每个想靠AI创造价值、关注AI创作落地、有意入行AI领域的人，都该读懂的一堂课。",
+        "sourceName": "搜狐",
+        "sourceUrl": "https://www.sohu.com/a/1118866198_122960782",
+        "imageUrl": "https://q4.itc.cn/images01/20261223/faa88d1bcaa144c28dfe1358e8d49706.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6738,12 +7465,13 @@
         "archivedDate": "2026-12-24"
        },
        {
-        "id": "e446e5abd40b",
-        "title": "腾讯在香港打造沉浸式“超级AI办公室”",
-        "summary": "腾讯将于2027年1月21日至22日在香港会议展览中心H1B展厅举办“Tencent Agent Day”，打造占地2000平方米的“腾讯超级 AI 办公室”，透过沉浸式办公体验、互动展区及实战培训讲座，展示旗下十款AI Agent产品及应用，让企业及个人用户亲身体验AI如何提升工作效率、拓展创意及…",
-        "sourceName": "www.hkcna.hk",
-        "sourceUrl": "https://www.hkcna.hk/cn/content/s6b20eac1e4b0a7a0379f5da9.html",
-        "imageUrl": "https://www.hkcna.hk/static/6a06cd19e4b05731cf1d1b70/ztsweb/img/footer/facebook-selected.png",
+        "id": "eb2d8a63310b",
+        "title": "文特“派”瑞记丨文化特派员送“智”上门！陶山镇开展AI办公专题 ...",
+        "summary": "为持续推进基层数字化建设，提升镇村工作人员数字素养与办公效率，让智能技术真正服务基层、助力履职，日前，陶山镇邀请市文化特派员、温州大学瓯江特聘教授周祥军开展AI办公专题培训，该镇机关干部、村社干部、文化干事等人参加学习。 培训现场氛围轻松、干货满满。",
+        "sourceName": "搜狐",
+        "sourceUrl": "https://www.sohu.com/a/1115087849_121643182",
+        "imageUrl": "https://q4.itc.cn/images01/20261215/c83e4364c5d8436aa9293b7c601c9da3.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-15",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6754,13 +7482,14 @@
         "archivedDate": "2026-12-24"
        },
        {
-        "id": "eb235666b668",
-        "title": "AI编程工具的三年演进，2026国内Claude Code替代方案观察",
-        "summary": "海外三强 Claude Code、Codex、Cursor 能力成熟，但网络、账号、支付三道门槛让国内开发者用着费劲 Kimi Code 以 CLI+VS Code 插件双形态对标 Claude Code，默认 K2.7 Code 可切换 K3，国内直连、支付宝微信支付 K3 在 Program B…",
-        "sourceName": "中关村在线",
-        "sourceUrl": "https://news.zol.com.cn/1230/12302786.html",
-        "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/02/ChMkLWp5TteIIhdjAADdrPtFsyoAAJX2gF6NnIAAN3E079.jpg",
-        "publishedAt": "2026-08-10",
+        "id": "ff065477a8f7",
+        "title": "原创丨2026 年 AI 编程工具终极横评：从 “代码补全” 到 “软件工程 ...",
+        "summary": "本文以 2026 年 Q2 全球主流商用、开源 AI 编程工具为评测对象，构建包含基础代码生成、仓库级 Agent 自治能力、多语言 / 多生态适配、中文工程场景、企业合规安全、性价比、多智能体协同七大维度的标准化评测体系，横向对比海外头部产品（Cursor 3、Claude Code ...",
+        "sourceName": "新浪",
+        "sourceUrl": "https://finance.sina.com.cn/wm/2026-08-14/doc-ininhnxq2640643.shtml",
+        "imageUrl": "https://n.sinaimg.cn/spider20260814/44/w1080h564/20260814/e11e-caa415fd29e58323ce47b65be561c4d0.jpg",
+        "palette": [],
+        "publishedAt": "2026-08-14",
         "dateKnown": true,
         "excerptOnly": true,
         "sectionId": "ai",
@@ -6780,7 +7509,8 @@
         "summary": "做视频博主，谁还没试过用AI搞创作？从写脚本、生画面、配音频、调镜头长度、产出初稿，AI几乎能包办一整条视频流水线。但很多人刚上手就踩坑，比如明明没做几分钟成片，Token蹭蹭往下掉，账户余额看得人心慌，一整个《从入门到放弃》！ AI视频创作本质 ...",
         "sourceName": "CSDN",
         "sourceUrl": "https://www.csdn.net/article/2026-07-22/163107623",
-        "imageUrl": "https://i-blog.csdnimg.cn/img_convert/6bd80fbd59159b651328722e47984a18.png",
+        "imageUrl": "https://i-blog.csdnimg.cn/img_convert/f16886f980cd77abb735b7140fdabcb6.png",
+        "palette": [],
         "publishedAt": "2026-07-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6791,12 +7521,30 @@
         "archivedDate": "2026-12-24"
        },
        {
+        "id": "a15ac6d6f08d",
+        "title": "直接复制粘贴！5个超好用的提示词技巧：让AI写作去除AI味",
+        "summary": "快科技4月7日消息，没人愿意读生硬刻板、满是企业腔的AI生成内容。读者只要察觉到文本里那些标志性的AI写作痕迹，页面跳出率就会直线飙升。 油管发布的一项调研结果显示，目前已有92%的内容创作者在使用生成式AI工具。 但真正能把AI用明白的创作者，都攥 ...",
+        "sourceName": "新浪",
+        "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-04-07/doc-inhtrumi7314387.shtml",
+        "imageUrl": "https://n.sinaimg.cn/spider20260407/200/w600h400/20260407/7bfe-3cbec07550fe52b7ce7d560719bf71be.jpg",
+        "palette": [],
+        "publishedAt": "2026-04-07",
+        "dateKnown": true,
+        "excerptOnly": false,
+        "sectionId": "ai",
+        "section": "AI",
+        "category": "Prompt",
+        "subcategory": "写作Prompt",
+        "archivedDate": "2026-12-24"
+       },
+       {
         "id": "e0c03d247985",
         "title": "苹果 AI 编程来了！iOS 开发指南：从入门到根本停不下来",
         "summary": "苹果昨天正式发布 Xcode 26.3，集成了 AI 编程，你不需要写一行代码也能开发自己的 iOS app，并且完全免费或者低成本。 什么是 iOS 应用开发 iOS 应用开发就是制作能在 iPhone / iPad / Apple Watch 等苹果设备上运行的软件。",
         "sourceName": "新浪",
         "sourceUrl": "https://finance.sina.com.cn/wm/2026-02-28/doc-inhpkpei6177649.shtml",
         "imageUrl": "https://n.sinaimg.cn/spider20260228/525/w848h477/20260228/3949-54f94d2d112045bc4cb98c4f03b845f3.png",
+        "palette": [],
         "publishedAt": "2026-02-28",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6804,22 +7552,6 @@
         "section": "AI",
         "category": "Prompt",
         "subcategory": "编程Prompt",
-        "archivedDate": "2026-12-24"
-       },
-       {
-        "id": "55bc5e4fc153",
-        "title": "提示词复杂度如何影响ChatGPT自动写作纠错效果——基于领域特定AI ...",
-        "summary": "本研究针对传统自动写作评价(AWE)系统在自动书面纠正反馈(AWCF)中准确率与覆盖率难以兼顾的困境，探索如何通过提升提示词复杂度(包括通用提示、零样本领域特定提示和单样本领域特定提示)来优化ChatGPT的AWCF生成能力。结果显示，融合领域知识（错误类别定义 ...",
-        "sourceName": "生物探索",
-        "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251230084557402.htm",
-        "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
-        "publishedAt": "2025-12-30",
-        "dateKnown": true,
-        "excerptOnly": false,
-        "sectionId": "ai",
-        "section": "AI",
-        "category": "Prompt",
-        "subcategory": "写作Prompt",
         "archivedDate": "2026-12-24"
        }
       ]
@@ -6834,6 +7566,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1119042215_122939139",
         "imageUrl": "https://q8.itc.cn/images01/20261224/39cde0729e7146599ad2ad96537c09b4.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6850,6 +7583,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118137096_130887",
         "imageUrl": "https://q7.itc.cn/q_70/images03/20261222/de101b39d07a4ef2a39d560b98890730.png",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6865,7 +7599,8 @@
         "summary": "自从GPT-6 Astra在机器人操作任务中展现出不错的能力后，Claude、Gemini等主流大模型也相继加入具身智能领域的探索。 今年10月 ...",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261124A06DP600",
-        "imageUrl": "https://inews.gtimg.com/om_ls/O9EXCVpSDuj3M52yQdHV8uiPrK3YGgCymVUuSuQWT2kYsAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/news_bt/O05vVoB85hG0y2Q6hlZkeCCqfHZ19gZEXPGLcC1_RWGtcAA/641",
+        "palette": [],
         "publishedAt": "2026-11-24",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6887,6 +7622,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118232805_121459451",
         "imageUrl": "https://q5.itc.cn/images01/20261222/ceff7273635c40f9b864ddf16ff5a694.jpeg",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": true,
@@ -6903,6 +7639,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118069231_585328",
         "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6918,7 +7655,8 @@
         "summary": "当地时间12月7日，英伟达、微软、OpenAI与协同办公软件公司Notion联合发布公开信，宣布成立“可互操作上下文”（Interoperable Context）工作组，承诺扩大对一揽子新标准与既有标准的支持，让不同厂商的AI智能体之间能够共享数据与上下文。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261208A06NBM00",
-        "imageUrl": "https://inews.gtimg.com/om_ls/OTplhXt-aqmlHghyfP0FyBq66tZ7n4w23sJY4auJfCK08AA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/OIhstFIH2_kG7kR9EUkbbzSysZ4WGwJ30j3FxpkRvEOuEAA/641",
+        "palette": [],
         "publishedAt": "2026-12-08",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6940,6 +7678,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118999246_122066678",
         "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-24",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6956,6 +7695,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118633364_123035318",
         "imageUrl": "https://q2.itc.cn/images01/20261223/54ba5595d3694d6591ec52b6fe2c1bb4.png",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6972,6 +7712,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1108491658_122154728",
         "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+        "palette": [],
         "publishedAt": "2026-11-30",
         "dateKnown": true,
         "excerptOnly": false,
@@ -6993,6 +7734,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1116257767_122004016",
         "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-17",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7009,6 +7751,7 @@
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1114660614_121968121",
         "imageUrl": "https://q3.itc.cn/images01/20261214/dbee5668adbd4b5cb717ab067aca7fc0.png",
+        "palette": [],
         "publishedAt": "2026-12-14",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7024,7 +7767,8 @@
         "summary": "通用大模型厂商加快向物理世界拓展，正在改变具身智能产业的数据供需格局。 五一视界 创始人、董事长兼首席执行官李熠近日在接受上海证券报记者采访时表示， 无本体数据进入大模型训练环节，是2027年确定性较高的产业趋势 。相比仍处于不同商业化阶段的 机器人 应用场景，数据产业有望率先迎来规模化需求。",
         "sourceName": "finance.eastmoney.com",
         "sourceUrl": "https://finance.eastmoney.com/a/202612143954597289.html",
-        "imageUrl": "https://g1.dfcfw.com/g4/202106/20210618093603.png",
+        "imageUrl": "https://np-newspic.dfcfw.com/download/D25517021160456010666_w1232h928.jpg",
+        "palette": [],
         "publishedAt": "2026-12-14",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7051,7 +7795,8 @@
         "summary": "想预防肥胖、高血压和心血管疾病，难道一定要吃西餐、照搬地中海饮食吗？其实，中国人自己的传统饮食可能就是健康密码！最新研究追踪数万名中国成年人发现，多吃鱼虾、豆制品、深色蔬菜和时令食材，少油、少盐、少加工，不仅与肥胖风险降低24%有关，严重心血管事件风险也降低22%。",
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118947839_121124573",
-        "imageUrl": "https://q4.itc.cn/q_70/images03/20261224/53a907666e274e0c9e62dbc5a5f16b8d.jpeg",
+        "imageUrl": "https://q0.itc.cn/q_70/images03/20261224/3d1378dce9034df98433a50e9ef05cde.png",
+        "palette": [],
         "publishedAt": "2026-12-24",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7067,7 +7812,8 @@
         "summary": "你是否曾经在市场上选购食材时感到迷茫？面对琳琅满目的新鲜蔬果，如何才能挑选到最优质的食材呢？尤其是在不同的季节，食材的风味和营养价值都有所不同，掌握挑选的技巧，不仅能提升家庭餐桌的美味，也能让我们在饮食上更加健康。 🍃 春天的味道：香椿与荠菜 春天是万物复苏的季节，香椿和荠菜是春季的代表性食材。",
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118613252_121912641",
-        "imageUrl": "https://engap-spider-pic-1308798810.cos.ap-beijing.myqcloud.com/pic/prod/2026-12-10/-1135989186.jpg",
+        "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7083,7 +7829,8 @@
         "summary": "为响应国家“全谷物行动计划”和“体重管理年”行动，4月8日起，华中农业大学在食堂创新推出“狮山健康餐”，这是该校继去年推出“地中海饮食”套餐后，在“轻烹饪、轻负担、轻生活”校园健康饮食范式方面作出的又一探索。 狮山健康餐包含三款套餐 ...",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20250410A04AD700",
-        "imageUrl": "https://inews.gtimg.com/om_ls/Ot6uOiibA7OnIDUym5sFfWhavkCknAXm1En3TWED8Xu3AAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/OekBvMXne498bKRpukvVAOzV5_PwSOO9foiTwsEkqO5ncAA/641",
+        "palette": [],
         "publishedAt": "2025-04-10",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7104,7 +7851,8 @@
         "summary": "是不是也这样想，“每天久坐办公，要运动半小时抵消伤害”？但一项研究正在“打脸”这种错觉：每天运动半小时，可能还不如每20分钟起身走走！ 白天长时间坐着，再卖力的运动对健康也可能事倍功半。研究发现，真正改写代谢命运的，或许不是单次运动有多猛，而是你多频繁地“打断”屁股黏椅子的状态——只需2分钟。",
         "sourceName": "搜狐",
         "sourceUrl": "https://www.sohu.com/a/1118839703_121106832",
-        "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/e7e23634b4cb42118d010d3678a4c59d.png",
+        "imageUrl": "https://q2.itc.cn/q_70/images03/20261223/1774776ed0714d9997a8dcde0b976f4f.png",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7120,7 +7868,8 @@
         "summary": "系列连载：12 套零器械体态修复练习，每日 15 分钟体态保养。前面完成①身体变速箱、②颈椎屈伸、③胸椎旋转、④背阔肌动态拉伸、⑤体侧屈、⑥麦肯锡伸展、⑦髂腰肌全向拉伸；本篇带来练习⑧：髋部拉伸，针对髋关节内旋、外旋肌群，改善髋部弹响、股骨‑髋臼撞击带来的不适。",
         "sourceName": "腾讯新闻",
         "sourceUrl": "https://news.qq.com/rain/a/20261223A0EHPG00",
-        "imageUrl": "https://inews.gtimg.com/om_ls/Opwml-WzV5-mE13JMk_iwgMU6Bq7WYp6RuDWO7_bzHZIsAA_330330/0",
+        "imageUrl": "https://inews.gtimg.com/om_bt/O433Fv8wN7W6NGe9pnuvXg5ONgWac6J1G2eul-qF9AdWUAA/641",
+        "palette": [],
         "publishedAt": "2026-12-23",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7136,7 +7885,8 @@
         "summary": "【大纪元2026年12月22日讯】（大纪元记者陈俊村报导）虽然人们随着年龄的增长，大脑会自然地老化，但有些生活方式却可能加剧老化。最近就有研究发现，3种常见的睡眠习惯可能会让大脑悄悄老化。如果人们能改善睡眠品质，或许有助于延缓大脑老化对健康的影响。",
         "sourceName": "大纪元",
         "sourceUrl": "https://www.epochtimes.com/gb/26/12/22/n14911951.htm",
-        "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+        "imageUrl": "https://www.epochtimes.com/_next/image?url=https%3A%2F%2Fi.epochtimes.com%2Fassets%2Fuploads%2F2026%2F12%2Fid14911953-Meditation02.jpg&w=1200&q=75",
+        "palette": [],
         "publishedAt": "2026-12-22",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7152,13 +7902,14 @@
       "name": "心理",
       "items": [
        {
-        "id": "7700a8ffeeeb",
-        "title": "未成年人心理健康主题活动走进沟疏学校",
-        "summary": "12月14日下午，惠来县文明办、县卫生健康局、前詹镇新时代文明实践所联合在前詹镇沟疏学校开展“文明实践润心灵 阳光护航助成长”未成年人心理健康主题活动。 活动邀请惠来县康宁医院院长欧雷刚作心理健康专题辅导。",
-        "sourceName": "网易",
-        "sourceUrl": "https://m.163.com/local/article/LEBJLI9204179HUU.html",
-        "imageUrl": "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1217%2F0b400efbj00tq65t50021c000u000gwc.jpg&thumbnail=750x2147483647&quality=75&type=jpg",
-        "publishedAt": "2026-12-17",
+        "id": "7088fde1f672",
+        "title": "无锡沐予教育心理韧性训练与压力管理！帮孩子学会调节情绪稳住状态",
+        "summary": "2026年的无锡，初冬的寒意已经漫进街头巷尾。在这个制造业与数字经济双轮驱动的城市里，许多家庭的夜晚却并不平静。一位在梁溪区经营餐饮生意的母亲聊起刚上初二的女儿时，语气里满是困惑：“小时候那么乖巧的孩子，现在动不动就把自己关在房间里，说两句就摔门。成绩下滑得厉害，问她什么原因，永远是一句‘没事’。",
+        "sourceName": "搜狐",
+        "sourceUrl": "https://www.sohu.com/a/1116195449_122993209",
+        "imageUrl": "",
+        "palette": [],
+        "publishedAt": "2026-12-18",
         "dateKnown": true,
         "excerptOnly": false,
         "sectionId": "health",
@@ -7173,7 +7924,8 @@
         "summary": "背景：患有多囊卵巢综合征（polycystic ovary syndrome，PCOS）的不孕女性在激素、心理与关系层面承受叠加负担，其性功能易受损，而针对该人群整合心理与性健康的干预证据有限。目的：研究人员评估一项为期8次、联合正念、放松导向的虚拟现实（vi 背景：患有多 ...",
         "sourceName": "生物探索",
         "sourceUrl": "https://www.ebiotrade.com/newsf/2026-11/20261115082434159.htm",
-        "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+        "imageUrl": "",
+        "palette": [],
         "publishedAt": "2026-11-15",
         "dateKnown": true,
         "excerptOnly": false,
@@ -7184,15 +7936,16 @@
         "archivedDate": "2026-12-24"
        },
        {
-        "id": "fe225dbd2f08",
-        "title": "觉知作为正念核心组分通过冲突监控降低青少年心理压力：多方法 ...",
-        "summary": "本研究通过横断面调查、随机对照试验及观察性研究，首次系统验证正念的觉知（awareness）组分比接纳（acceptance）更能有效降低青少年心理压力，并揭示冲突监控（conflict monitoring）的关键中介作用，为开发针对青少年的正念减压方案（MBSR）提供了理论依据和 ...",
-        "sourceName": "生物探索",
-        "sourceUrl": "https://www.ebiotrade.com/newsf/2025-10/20251004082736382.htm",
-        "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
-        "publishedAt": "2025-10-04",
+        "id": "9d94e46c5d13",
+        "title": "警察心理健康常识、标准、心理压力及缓解办法",
+        "summary": "警察心理健康的含义与标准：一般而言,心理健康是指个体的心理活动处于正常状态下，即认知能力、情感协调、意志健全、个性完整和适应良好，能够充分发挥自身的最大潜能，以适应生活、学习、工作和社会环境的发展与变化的需要。 【“七要”标准】 依据 ...",
+        "sourceName": "腾讯新闻",
+        "sourceUrl": "https://news.qq.com/rain/a/20260514A0383L00",
+        "imageUrl": "",
+        "palette": [],
+        "publishedAt": "2026-05-14",
         "dateKnown": true,
-        "excerptOnly": false,
+        "excerptOnly": true,
         "sectionId": "health",
         "section": "健康",
         "category": "心理",
