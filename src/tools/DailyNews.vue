@@ -206,6 +206,7 @@ function toggleFav(it) {
     favorites.value = [{
       id: it.id, title: it.title, summary: it.summary,
       original: it.original || '', excerptOnly: !!it.excerptOnly,
+      truncated: !!it.truncated,
       archiveOnly: !!it.archiveOnly,
       sourceName: it.sourceName, sourceUrl: it.sourceUrl,
       imageUrl: it.imageUrl || '', palette: paletteOf(it),
@@ -317,6 +318,7 @@ const items = computed(() => {
           ...it, secName: section.value.name, cat: cat.name, sub: it.subcategory,
           original: today?.original || '',
           excerptOnly: today ? today.excerptOnly : true,
+          truncated: today ? !!today.truncated : false,
           archiveOnly: !today,
         })
       }
@@ -518,7 +520,8 @@ const NewsCard = defineComponent({
       const backText = it.original || it.summary || ''
       const backLabel = it.archiveOnly
         ? '归档条目 · 总结（全文见出处）'
-        : (it.excerptOnly ? '原文节选' : '原文')
+        : (it.excerptOnly ? '原文节选'
+          : (it.truncated ? '原文（长文截取，全文见出处）' : '原文'))
       return h('article', {
         class: ['dn-card', { flipped: flipped.value.has(it.id) }],
         role: 'button', tabindex: 0,

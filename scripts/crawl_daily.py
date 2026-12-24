@@ -12,7 +12,8 @@ Treebox 每日资讯爬虫（无付费 API，Python 标准库）。
 - 新鲜度：超过 90 天的候选延后到 3 轮检索都试过仍不足才补，并标 stale 与真实日期；
   日期未知不伪装成今天（dateKnown=False、publishedAt 为空）；正文不足时依次试页面正文、
   JSON-LD articleBody、页面/RSS 描述作节选；图片候选增加 srcset 大图与 JSON-LD 图，
-  AVIF/HEIC 可解析尺寸，仍只显示合格图。
+  AVIF/HEIC 可解析尺寸，仍只显示合格图；配色候选按标题/摘要的颜色信号加分，
+跨日去重带上最近 7 天归档，长文截断与真节选分开标注（truncated/excerptOnly）。
 - 外文条目无法可靠翻译时不入库，换中文源（中文占比过滤）；
 - 当天已完成直接跳过不重复抓；当天未完成时只补不足的子分类。
 
@@ -205,12 +206,24 @@ _BAD_IMG_RE = re.compile(
     r"pingfangdi-default|[-_/]default\.(?:png|jpe?g|webp)(?:[?#]|$)|"
     r"(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))", re.I)
 _IMG_Q_CACHE = {}
+# 带密钥 ID 的签名图（腾讯云 COS 的 q-ak=AKID…、AWS 的 x-amz-credential 等）：
+# 入库会触发仓库密钥扫描拦截，签名过期后图也打不开，直接当坏图淘汰。
+_CRED_URL_RE = re.compile(
+    r"(AKID[0-9A-Za-z]{16,}|AKIA[0-9A-Z]{16}|"
+    r"[?&](?:q-ak|x-amz-credential|AWSAccessKeyId)=)", re.I)
 MIN_IMG_W, MIN_IMG_H = 600, 338
 MIN_IMG_BYTES = 15000
 
 
+def image_url_has_credential(url):
+    return bool(url) and bool(_CRED_URL_RE.search(urllib.parse.unquote(url)))
+
+
 def image_url_bad(url):
-    return bool(url) and bool(_BAD_IMG_RE.search(urllib.parse.unquote(url)))
+    if not url:
+        return False
+    u = urllib.parse.unquote(url)
+    return bool(_BAD_IMG_RE.search(u) or _CRED_URL_RE.search(u))
 
 
 def _fetch_image_bytes(url, limit=262144):
@@ -492,8 +505,8 @@ def _pick_srcset(srcset):
 
 
 def _jsonld_data(page):
-    """从 JSON-LD 里取 (articleBody 列表, 图片 URL 列表, description 列表)。"""
-    bodies, images, descs = [], [], []
+    """从 JSON-LD 里取 (articleBody 列表, 图片 URL 列表, description 列表, 日期列表)。"""
+    bodies, images, descs, dates = [], [], [], []
 
     def collect_images(img):
         if isinstance(img, str):
@@ -514,6 +527,10 @@ def _jsonld_data(page):
             desc = obj.get("description")
             if isinstance(desc, str) and desc.strip():
                 descs.append(desc)
+            for dk in ("datePublished", "dateCreated"):
+                dv = obj.get(dk)
+                if isinstance(dv, str) and dv.strip():
+                    dates.append(dv.strip())
             if "image" in obj:
                 collect_images(obj["image"])
             for v in obj.values():
@@ -528,7 +545,7 @@ def _jsonld_data(page):
             walk(json.loads(m.group(1).strip()))
         except Exception:
             continue
-    return bodies, images, descs
+    return bodies, images, descs, dates
 
 
 def _page_meta_description(page):
@@ -598,6 +615,38 @@ def extract_page_image(page, base_url):
     return pick_best_image(extract_page_images(page, base_url))
 
 
+def _norm_date_str(s):
+    """把 '2026-12-20T13:00:00+08:00' / '2026/12/20' 之类归一成 YYYY-MM-DD，解析不出返回空。"""
+    m = re.search(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", s or "")
+    if not m:
+        return ""
+    try:
+        d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return ""
+    return d.isoformat() if d.year >= 2000 else ""
+
+
+def _page_published_date(page, jsonld_dates):
+    """原文页发布日期：JSON-LD datePublished 优先，其次 meta 发布时间，再次 <time datetime>。"""
+    for s in jsonld_dates:
+        d = _norm_date_str(s)
+        if d:
+            return d
+    patterns = [
+        r'(?:name|property)=["\'](?:article:published_time|pubdate|publishdate|datePublished)["\'][^>]*content=(["\'])(.*?)\1',
+        r'content=(["\'])(.*?)\1[^>]*?(?:name|property)=["\'](?:article:published_time|pubdate|publishdate|datePublished)["\']',
+    ]
+    for pat in patterns:
+        m = re.search(pat, page, re.S | re.I)
+        if m:
+            d = _norm_date_str(m.group(2))
+            if d:
+                return d
+    m = re.search(r'<time[^>]*datetime=["\']([^"\']+)', page, re.I)
+    return _norm_date_str(m.group(1)) if m else ""
+
+
 def _clean_block(text):
     """把带标签/换行的正文整理成段落文本（保留分段，不压成一行）。"""
     text = re.sub(r"<(br|/p|/div|/li|/h[1-6])[^>]*>", "\n", text or "", flags=re.I)
@@ -613,16 +662,18 @@ def _clean_block(text):
 def extract_article(url):
     """抓出版社原文页，提取正文、图片与页面描述。
 
-    返回 (正文, 图片, 页面描述)。正文主路径是 <p> 段落；不足时依次试
+    返回 (正文, 图片, 页面描述, 发布日期)。正文主路径是 <p> 段落；不足时依次试
     JSON-LD articleBody、article/div 的文本行。页面描述供上层在正文
-    太短时作节选兜底，仍提取不到返回 ('', '', '') 视为该条失败换源。
+    太短时作节选兜底；发布日期取 JSON-LD/meta，取不到返回空字符串。
+    正文与兜底都提取不到时正文为空字符串，上层视为该条失败换源。
     """
     try:
         page = http_get(url, timeout=10)
     except Exception:
-        return "", "", ""
-    jsonld_bodies, _jsonld_imgs, jsonld_descs = _jsonld_data(page)
+        return "", "", "", ""
+    jsonld_bodies, _jsonld_imgs, jsonld_descs, jsonld_dates = _jsonld_data(page)
     page_desc = _page_meta_description(page) or (jsonld_descs[0] if jsonld_descs else "")
+    page_date = _page_published_date(page, jsonld_dates)
     og = extract_page_image(page, url)
     stripped = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page,
                       flags=re.S | re.I)
@@ -661,7 +712,7 @@ def extract_article(url):
         keep_paras(re.sub(r"\s+", " ", line).strip()
                    for line in html.unescape(raw).splitlines())
         text = "\n\n".join(paras)
-    return text, og, page_desc
+    return text, og, page_desc, page_date
 
 
 def age_days(c, today):
@@ -670,7 +721,7 @@ def age_days(c, today):
     return (today - pub.date()).days if pub else None
 
 
-def score_candidate(c, keywords, today):
+def score_candidate(c, keywords, today, is_color=False):
     title, desc = c["title"], c["desc"]
     score = 0
     for kw in keywords:
@@ -693,6 +744,11 @@ def score_candidate(c, keywords, today):
         else:
             score -= 60
     score += min(len(desc) // 60, 8)
+    if is_color:
+        # 配色选源加分：标题/摘要里真有色值或颜色名的候选优先抓，
+        # 避免入库后才发现全文提不出颜色（曾出现 24 张配色卡 12 张零色）。
+        n_colors = len(extract_palette(title + " " + desc))
+        score += 18 if n_colors >= 3 else (12 if n_colors == 2 else (6 if n_colors == 1 else 0))
     host = urllib.parse.urlparse(c["url"]).netloc
     if "msn." in host:
         score -= 6  # 转载聚合，正文提取成功率低，降权但不禁用
@@ -711,7 +767,7 @@ def make_summary(text, limit=150):
     return cut.rstrip("，、；：") + "…"
 
 
-def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, target=TARGET):
+def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, target=TARGET, is_color=False):
     """单子分类：最多换源 3 轮，凑满 TARGET 条真实条目。
 
     新鲜度门槛：超过 FRESH_MAX_AGE_DAYS 天的候选先延后（连原文页都不抓，
@@ -725,8 +781,9 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
 
     def try_accept(c):
         """抓原文页并尝试入库；正文/节选都不合格返回 False（换源）。"""
-        original, og_image, page_desc = extract_article(c["url"])
+        original, og_image, page_desc, page_date = extract_article(c["url"])
         excerpt_only = False
+        truncated = False
         if len(original) < 180:
             if len(original) >= 60:
                 excerpt_only = True  # 页面真实正文太短，如实作节选，不换摘要冒充
@@ -740,24 +797,36 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
                 else:
                     return False  # 原文为空，丢掉换源
         if len(original) > 3000:
+            # 长文截断只存前 3000 字，单独标 truncated，不再混进节选标签。
             original = original[:3000].rstrip() + "…"
-            excerpt_only = True
+            truncated = True
         pub = c["published"]
-        age = age_days(c, today)
+        pub_date = pub.date() if pub else None
+        if pub_date is None and page_date:
+            # RSS 没日期时读原文页发布日期（JSON-LD/meta），如实采用不再留空；
+            # 未来日期不可信，仍按未知处理。
+            try:
+                cand_d = dt.date.fromisoformat(page_date)
+            except ValueError:
+                cand_d = None
+            if cand_d is not None and cand_d <= today:
+                pub_date = cand_d
+        age = (today - pub_date).days if pub_date else None
         accepted.append({
             "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
             "title": redact_secrets(c["title"]),
             "summary": redact_secrets(make_summary(c["desc"] or original)),
             "original": redact_secrets(original),
             "excerptOnly": excerpt_only,
+            "truncated": truncated,
             "sourceName": c["source"] or next(
                 (v for k, v in SOURCE_NAMES.items()
                  if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
                 urllib.parse.urlparse(c["url"]).netloc),
             "sourceUrl": c["url"],
             "imageUrl": og_image or pick_best_image([c["image"]]),
-            "publishedAt": pub.strftime("%Y-%m-%d") if pub else "",
-            "dateKnown": bool(pub),
+            "publishedAt": pub_date.isoformat() if pub_date else "",
+            "dateKnown": pub_date is not None,
             "ageDays": age,
             "stale": age is not None and age > FRESH_MAX_AGE_DAYS,
         })
@@ -798,7 +867,7 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
                             if kw.lower() in c["desc"].lower())
             if title_hits == 0 and desc_hits < 2:
                 continue  # 相关性不够，丢掉换源，不硬塞
-            c["_score"] = score_candidate(c, keywords, today)
+            c["_score"] = score_candidate(c, keywords, today, is_color=is_color)
             c["_norm_title"] = norm_title
             pool.append(c)
         pool.sort(key=lambda c: -c["_score"])
@@ -831,6 +900,38 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
 
 
 # ---------------------------------------------------------------- 归档与本周整理
+def normalize_stored_item(it, today):
+    """存量条目字段对齐：旧「节选」标签里混着长文截断的拆开标，补齐
+    truncated/ageDays/stale，http 图片升级 https。就地修改并返回该条。"""
+    orig = it.get("original", "") or ""
+    if it.get("excerptOnly") and len(orig) >= 3000:
+        # 旧逻辑把超 3000 字的长文截断后也标成节选；存量里这类原文长 3001。
+        it["truncated"] = True
+        it["excerptOnly"] = False
+    elif "truncated" not in it:
+        it["truncated"] = False
+    pub = (it.get("publishedAt") or "").strip()
+    if pub and it.get("dateKnown", True) is not False:
+        try:
+            d = dt.date.fromisoformat(pub[:10])
+            age = (today - d).days
+            it["publishedAt"] = d.isoformat()
+            it["dateKnown"] = True
+            it["ageDays"] = age
+            it["stale"] = age > FRESH_MAX_AGE_DAYS
+        except Exception:
+            it["publishedAt"], it["dateKnown"] = "", False
+            it["ageDays"], it["stale"] = None, False
+    else:
+        it["publishedAt"], it["dateKnown"] = "", False
+        it["ageDays"], it["stale"] = None, False
+    if it.get("imageUrl"):
+        # 签名图带密钥 ID，撤图不入库（会触发仓库密钥扫描、过期也打不开）。
+        it["imageUrl"] = ("" if image_url_has_credential(it["imageUrl"])
+                          else _https(it["imageUrl"]))
+    return it
+
+
 def light_item(sec_id, sec_name, cat_name, sub_name, it):
     """归档轻量条目：不存全文，避免仓库膨胀。"""
     return {
@@ -840,6 +941,7 @@ def light_item(sec_id, sec_name, cat_name, sub_name, it):
         "publishedAt": it["publishedAt"],
         "dateKnown": it.get("dateKnown", False),
         "excerptOnly": it.get("excerptOnly", False),
+        "truncated": it.get("truncated", False),
         "ageDays": it.get("ageDays"), "stale": it.get("stale", False),
         "sectionId": sec_id, "section": sec_name,
         "category": cat_name, "subcategory": sub_name,
@@ -855,6 +957,21 @@ def payload_light_items(payload):
                     out.append(light_item(sec["id"], sec["name"],
                                           cat["name"], sub["name"], it))
     return out
+
+
+def archive_used_sets(archive, exclude_date=""):
+    """最近归档的 URL/标题集合：跨日去重种子，避免同一篇今天明天各占一格。
+    exclude_date 给 --force 重跑当天时用，跳过当天归档条目。"""
+    urls, titles = set(), set()
+    for entry in archive or []:
+        if exclude_date and entry.get("date") == exclude_date:
+            continue
+        for it in entry.get("items", []):
+            if it.get("sourceUrl"):
+                urls.add(it["sourceUrl"])
+            if it.get("title"):
+                titles.add(re.sub(r"\W+", "", it["title"])[:40])
+    return urls, titles
 
 
 def load_archive(existing):
@@ -914,6 +1031,8 @@ def weekly_score(it, today):
         score += 15
     if not it.get("excerptOnly"):
         score += 10
+    if it.get("category") == "配色" and len(it.get("palette") or []) >= 3:
+        score += 8  # 本周整理优先选色卡完整的配色条目
     score += min(len(it.get("summary", "")) // 30, 5)
     return score
 
@@ -986,8 +1105,9 @@ def attach_archive_weekly(existing, payload, now):
 
 
 def backfill_images(existing, now):
-    """存量图片复检：已有图按新质量规则验，不合格的换原文页合格图，
-    换不到就撤图；无图条目尝试补合格图。只处理图片，不重抓正文。"""
+    """存量复检：字段对齐（节选/截断分标、日期与新鲜度、http 升 https），
+    已有图按新质量规则验，不合格的换原文页合格图，换不到就撤图；
+    无图条目尝试补合格图。只处理图片与字段，不重抓正文。"""
     entries = []  # (大类, 条目)
     for sec in existing.get("sections", []):
         for cat in sec.get("categories", []):
@@ -999,13 +1119,14 @@ def backfill_images(existing, now):
 
     def process(entry):
         cat_name, it = entry
+        normalize_stored_item(it, now.date())
         if cat_name == "配色":
             it["palette"] = extract_palette(
                 it["title"] + it["summary"] + it.get("original", ""))
         old = it.get("imageUrl", "")
         if old and image_quality(old)["ok"]:
             return "kept"
-        _text, img, _desc = extract_article(it["sourceUrl"])
+        _text, img, _desc, _pdate = extract_article(it["sourceUrl"])
         if img and img != old:
             it["imageUrl"] = img
             return "replaced" if old else "filled"
@@ -1085,6 +1206,13 @@ def main():
         for it in items:
             used_urls.add(it["sourceUrl"])
             used_titles.add(re.sub(r"\W+", "", it["title"])[:40])
+    # 跨日去重：最近 7 天归档里的文章不再重复占格（当天已保留条目上面已种子化）；
+    # --force 重跑当天时跳过当天归档，保证真重抓。
+    arch_urls, arch_titles = archive_used_sets(
+        load_archive(existing),
+        exclude_date=today.isoformat() if args.force else "")
+    used_urls |= arch_urls
+    used_titles |= arch_titles
 
     log = {"failed_sources": [], "shortList": [], "rounds": {}}
     sections_out = []
@@ -1111,7 +1239,7 @@ def main():
         # 并发下 used 集合只做尽力去重，落库前再全局去重一遍
         items, rounds = crawl_subcategory(
             queries, keywords, today, set(used_urls), set(used_titles), log,
-            target=need)
+            target=need, is_color=(cat_name == "配色"))
         return (sec_name, cat_name, sub_name), items, rounds
 
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
@@ -1144,6 +1272,8 @@ def main():
                     seen_titles.add(nt)
                     deduped.append(it)
                 items = deduped[:TARGET]
+                for it in items:
+                    normalize_stored_item(it, today)
                 if cat_name == "配色":
                     for it in items:
                         it["palette"] = extract_palette(
