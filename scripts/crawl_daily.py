@@ -9,6 +9,10 @@ Treebox 每日资讯爬虫（无付费 API，Python 标准库）。
   仍不足标注「来源不足（换源试了 3 轮）」，不编造、不拿旧内容充数；
 - 来源路线：公开资讯检索 RSS（Bing News RSS）发现中文来源，再抓出版社原文页
   提取正文段落；提取不到正文时用 RSS 摘要作原文节选并标注；
+- 新鲜度：超过 90 天的候选延后到 3 轮检索都试过仍不足才补，并标 stale 与真实日期；
+  日期未知不伪装成今天（dateKnown=False、publishedAt 为空）；正文不足时依次试页面正文、
+  JSON-LD articleBody、页面/RSS 描述作节选；图片候选增加 srcset 大图与 JSON-LD 图，
+  AVIF/HEIC 可解析尺寸，仍只显示合格图。
 - 外文条目无法可靠翻译时不入库，换中文源（中文占比过滤）；
 - 当天已完成直接跳过不重复抓；当天未完成时只补不足的子分类。
 
@@ -44,6 +48,7 @@ ARCHIVE_DAYS = 7
 TZ = dt.timezone(dt.timedelta(hours=8))  # Asia/Shanghai
 TARGET = 3
 MAX_ROUNDS = 3
+FRESH_MAX_AGE_DAYS = 90  # 超过此天数的候选延后到换源轮次试完才补位
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 
@@ -237,6 +242,12 @@ def parse_image_size(data):
                 h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
                 return w, h
             return None
+        if b"ispe" in data[:8192]:  # AVIF/HEIC：ispe 框里是宽高
+            i = data.find(b"ispe")
+            if i + 16 <= len(data):
+                w, h = struct.unpack(">II", data[i + 8:i + 16])
+                if w and h:
+                    return w, h
         if data[:2] == b"\xff\xd8":  # JPEG：找 SOF 段
             i = 2
             while i + 9 < len(data):
@@ -303,7 +314,7 @@ def pick_best_image(candidates):
             continue
         seen.add(url)
         checked += 1
-        if checked > 8:
+        if checked > 14:
             break
         q = image_quality(url)
         if q["ok"] and (best_score is None or q["score"] > best_score):
@@ -431,9 +442,81 @@ def _abs_image(src, base_url):
     src = urllib.parse.urljoin(base_url, src)
     if not src.startswith("http"):
         return ""
-    if image_url_bad(src) or "blank." in src.lower() or "loading" in src.lower():
+    leaf = src.rsplit("/", 1)[-1].lower()
+    if image_url_bad(src) or "blank." in leaf or leaf.startswith("loading."):
         return ""
     return src
+
+
+def _pick_srcset(srcset):
+    """从 srcset 里挑宽度描述符最大的那张（没有 w 描述符时取第一张）。"""
+    best, best_w = "", -1
+    for part in (srcset or "").split(","):
+        bits = part.strip().split()
+        if not bits:
+            continue
+        w = 0
+        if len(bits) > 1 and bits[1].endswith("w"):
+            try:
+                w = int(bits[1][:-1])
+            except ValueError:
+                w = 0
+        if w > best_w:
+            best, best_w = bits[0], w
+    return best
+
+
+def _jsonld_data(page):
+    """从 JSON-LD 里取 (articleBody 列表, 图片 URL 列表, description 列表)。"""
+    bodies, images, descs = [], [], []
+
+    def collect_images(img):
+        if isinstance(img, str):
+            images.append(img)
+        elif isinstance(img, dict):
+            for k in ("url", "contentUrl"):
+                if isinstance(img.get(k), str):
+                    images.append(img[k])
+        elif isinstance(img, list):
+            for x in img:
+                collect_images(x)
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            body = obj.get("articleBody")
+            if isinstance(body, str) and body.strip():
+                bodies.append(body)
+            desc = obj.get("description")
+            if isinstance(desc, str) and desc.strip():
+                descs.append(desc)
+            if "image" in obj:
+                collect_images(obj["image"])
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v)
+
+    for m in re.finditer(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+                         page, re.S | re.I):
+        try:
+            walk(json.loads(m.group(1).strip()))
+        except Exception:
+            continue
+    return bodies, images, descs
+
+
+def _page_meta_description(page):
+    """页面自身的 description/og:description，作正文不足时的节选兜底。"""
+    patterns = [
+        r'(?:name|property)=["\'](?:description|og:description)["\'][^>]*content=(["\'])(.*?)\1',
+        r'content=(["\'])(.*?)\1[^>]*?(?:name|property)=["\'](?:description|og:description)["\']',
+    ]
+    for pat in patterns:
+        m = re.search(pat, page, re.S | re.I)
+        if m:
+            return clean_text(m.group(2))
+    return ""
 
 
 def extract_page_images(page, base_url):
@@ -452,50 +535,114 @@ def extract_page_images(page, base_url):
             img = _abs_image(m.group(1), base_url)
             if img and img not in candidates:
                 candidates.append(img)
+    for _img_url in _jsonld_data(page)[1]:
+        img = _abs_image(_img_url, base_url)
+        if img and img not in candidates:
+            candidates.append(img)
+    img_entries = []  # (优先级, 图片)：带 srcset 或宽度属性够大的优先验
     for tag in re.findall(r"<img\b[^>]*>", page, re.I):
+        srcset_m = (re.search(r'\bdata-srcset=["\']([^"\']+)', tag, re.I)
+                    or re.search(r'\bsrcset=["\']([^"\']+)', tag, re.I))
         src_m = (re.search(r'\bdata-(?:src|original|lazy-src)=["\']([^"\']+)', tag, re.I)
                  or re.search(r'\bsrc=["\']([^"\']+)', tag, re.I))
-        if not src_m:
+        raw_src = _pick_srcset(srcset_m.group(1)) if srcset_m else ""
+        if not raw_src and src_m:
+            raw_src = src_m.group(1)
+        if not raw_src:
             continue
         w = re.search(r'\bwidth=["\']?(\d+)', tag, re.I)
         h = re.search(r'\bheight=["\']?(\d+)', tag, re.I)
         if w and h and int(w.group(1)) < 300 and int(h.group(1)) < 300:
             continue
-        img = _abs_image(src_m.group(1), base_url)
-        if img and img not in candidates:
+        img = _abs_image(raw_src, base_url)
+        if not img or img in candidates:
+            continue
+        if any(e[1] == img for e in img_entries):
+            continue
+        pri = 0 if srcset_m or (w and int(w.group(1)) >= 600) else 1
+        img_entries.append((pri, img))
+    for _pri, img in sorted(img_entries, key=lambda x: x[0]):
+        if img not in candidates:
             candidates.append(img)
-        if len(candidates) >= 12:
+        if len(candidates) >= 16:
             break
     return candidates
-
 
 def extract_page_image(page, base_url):
     """候选图过质量过滤后挑最好的；没有合格图返回空。"""
     return pick_best_image(extract_page_images(page, base_url))
 
 
+def _clean_block(text):
+    """把带标签/换行的正文整理成段落文本（保留分段，不压成一行）。"""
+    text = re.sub(r"<(br|/p|/div|/li|/h[1-6])[^>]*>", "\n", text or "", flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    parts = []
+    for chunk in re.split(r"\n\s*\n|\n", html.unescape(text)):
+        t = re.sub(r"\s+", " ", chunk).strip()
+        if len(t) >= 28:
+            parts.append(t)
+    return "\n\n".join(parts)
+
+
 def extract_article(url):
-    """抓出版社原文页，提取正文段落与 og:image。失败返回 ('', '')。"""
+    """抓出版社原文页，提取正文、图片与页面描述。
+
+    返回 (正文, 图片, 页面描述)。正文主路径是 <p> 段落；不足时依次试
+    JSON-LD articleBody、article/div 的文本行。页面描述供上层在正文
+    太短时作节选兜底，仍提取不到返回 ('', '', '') 视为该条失败换源。
+    """
     try:
         page = http_get(url, timeout=10)
     except Exception:
-        return "", ""
-    page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page,
-                  flags=re.S | re.I)
+        return "", "", ""
+    jsonld_bodies, _jsonld_imgs, jsonld_descs = _jsonld_data(page)
+    page_desc = _page_meta_description(page) or (jsonld_descs[0] if jsonld_descs else "")
     og = extract_page_image(page, url)
-    paras, seen = [], set()
-    for p in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S | re.I):
-        t = clean_text(p)
-        if len(t) < 28 or t in seen:
-            continue
-        if any(b in t for b in BOILERPLATE):
-            continue
-        if chinese_ratio(t) < 0.35:
-            continue
-        seen.add(t)
-        paras.append(t)
+    stripped = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page,
+                      flags=re.S | re.I)
+    paras, seen, seen_head = [], set(), set()
+
+    def keep_paras(candidates):
+        for t in candidates:
+            if len(t) < 28 or t in seen:
+                continue
+            # 短句命中 boilerplate 多半是页脚/导航；长段里出现「广告」等词
+            # 可能只是正文用词，保留，避免整段误杀。
+            if len(t) < 120 and any(b in t for b in BOILERPLATE):
+                continue
+            if chinese_ratio(t) < 0.35:
+                continue
+            head = re.sub(r"\W+", "", t)[:50]
+            if head in seen_head:
+                continue
+            seen.add(t)
+            seen_head.add(head)
+            paras.append(t)
+
+    keep_paras(clean_text(pp) for pp in re.findall(r"<p[^>]*>(.*?)</p>", stripped, re.S | re.I))
     text = "\n\n".join(paras)
-    return text, og
+    if len(text) < 180 and jsonld_bodies:
+        body = _clean_block(max(jsonld_bodies, key=len))
+        if len(body) > len(text) and chinese_ratio(body) >= 0.35:
+            text = body
+            paras = text.split("\n\n")
+            seen = set(paras)
+            seen_head = {re.sub(r"\W+", "", pp)[:50] for pp in paras}
+    if len(text) < 180:
+        raw = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/section|/article|/tr)[^>]*>", "\n",
+                     stripped, flags=re.I)
+        raw = re.sub(r"<[^>]+>", " ", raw)
+        keep_paras(re.sub(r"\s+", " ", line).strip()
+                   for line in html.unescape(raw).splitlines())
+        text = "\n\n".join(paras)
+    return text, og, page_desc
+
+
+def age_days(c, today):
+    """候选距今天数；日期未知返回 None。"""
+    pub = c.get("published") if isinstance(c, dict) else None
+    return (today - pub.date()).days if pub else None
 
 
 def score_candidate(c, keywords, today):
@@ -508,7 +655,9 @@ def score_candidate(c, keywords, today):
             score += 4
     if c["published"]:
         age = (today - c["published"].date()).days
-        if age <= 3:
+        if age < 0:
+            score -= 30  # 未来日期不可信
+        elif age <= 3:
             score += 50
         elif age <= 14:
             score += 35
@@ -517,7 +666,7 @@ def score_candidate(c, keywords, today):
         elif age <= 365:
             score += 6
         else:
-            score -= 25
+            score -= 60
     score += min(len(desc) // 60, 8)
     host = urllib.parse.urlparse(c["url"]).netloc
     if "msn." in host:
@@ -538,9 +687,59 @@ def make_summary(text, limit=150):
 
 
 def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, target=TARGET):
-    """单子分类：最多换源 3 轮，凑满 TARGET 条真实条目。"""
+    """单子分类：最多换源 3 轮，凑满 TARGET 条真实条目。
+
+    新鲜度门槛：超过 FRESH_MAX_AGE_DAYS 天的候选先延后（连原文页都不抓，
+    省请求），等 3 轮检索词都试过仍不足时，才按最不旧的顺序补进来，
+    并标注 stale 与真实日期。日期未知按普通候选验收（dateKnown=False、
+    publishedAt 为空），不再伪装成今天。
+    """
     accepted = []
     rounds_used = 0
+    deferred, deferred_urls = [], set()
+
+    def try_accept(c):
+        """抓原文页并尝试入库；正文/节选都不合格返回 False（换源）。"""
+        original, og_image, page_desc = extract_article(c["url"])
+        excerpt_only = False
+        if len(original) < 180:
+            if len(original) >= 60:
+                excerpt_only = True  # 页面真实正文太短，如实作节选，不换摘要冒充
+            else:
+                best_desc = ""
+                for d in (c["desc"], page_desc):
+                    if d and len(d) > len(best_desc):
+                        best_desc = d
+                if len(best_desc) >= 120:
+                    original, excerpt_only = best_desc, True
+                else:
+                    return False  # 原文为空，丢掉换源
+        if len(original) > 3000:
+            original = original[:3000].rstrip() + "…"
+            excerpt_only = True
+        pub = c["published"]
+        age = age_days(c, today)
+        accepted.append({
+            "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
+            "title": redact_secrets(c["title"]),
+            "summary": redact_secrets(make_summary(c["desc"] or original)),
+            "original": redact_secrets(original),
+            "excerptOnly": excerpt_only,
+            "sourceName": c["source"] or next(
+                (v for k, v in SOURCE_NAMES.items()
+                 if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
+                urllib.parse.urlparse(c["url"]).netloc),
+            "sourceUrl": c["url"],
+            "imageUrl": og_image or pick_best_image([c["image"]]),
+            "publishedAt": pub.strftime("%Y-%m-%d") if pub else "",
+            "dateKnown": bool(pub),
+            "ageDays": age,
+            "stale": age is not None and age > FRESH_MAX_AGE_DAYS,
+        })
+        used_urls.add(c["url"])
+        used_titles.add(c["_norm_title"])
+        return True
+
     for rnd in range(MAX_ROUNDS):
         if len(accepted) >= target:
             break
@@ -578,42 +777,30 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
             c["_norm_title"] = norm_title
             pool.append(c)
         pool.sort(key=lambda c: -c["_score"])
-        # 逐条抓原文页，凑满为止；抓不到正文用 RSS 摘要作节选
+        # 逐条抓原文页，凑满为止；太旧的先延后补位，不急着抓
         for c in pool:
             if len(accepted) >= target:
                 break
             if c["url"] in used_urls or c["_norm_title"] in used_titles:
                 continue
-            original, og_image = extract_article(c["url"])
-            excerpt_only = False
-            if len(original) < 180:
-                if len(c["desc"]) >= 180:
-                    original = c["desc"]
-                    excerpt_only = True
-                else:
-                    continue  # 原文为空，丢掉换源
-            truncated = len(original) > 3000
-            if truncated:
-                original = original[:3000].rstrip() + "…"
-            pub = c["published"]
-            item = {
-                "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
-                "title": redact_secrets(c["title"]),
-                "summary": redact_secrets(make_summary(c["desc"] or original)),
-                "original": redact_secrets(original),
-                "excerptOnly": excerpt_only or truncated,
-                "sourceName": c["source"] or next(
-                    (v for k, v in SOURCE_NAMES.items()
-                     if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
-                    urllib.parse.urlparse(c["url"]).netloc),
-                "sourceUrl": c["url"],
-                "imageUrl": og_image or pick_best_image([c["image"]]),
-                "publishedAt": pub.strftime("%Y-%m-%d") if pub else today.isoformat(),
-                "dateKnown": bool(pub),
-            }
-            accepted.append(item)
-            used_urls.add(c["url"])
-            used_titles.add(c["_norm_title"])
+            age = age_days(c, today)
+            if age is not None and age > FRESH_MAX_AGE_DAYS:
+                if c["url"] not in deferred_urls:
+                    deferred.append(c)
+                    deferred_urls.add(c["url"])
+                continue
+            try_accept(c)
+        # 3 轮都试过仍不足：延后的旧候选按最不旧优先补进来（卡上标日期/stale）
+        if len(accepted) < target and rnd == MAX_ROUNDS - 1 and deferred:
+            def _defer_key(c):
+                a = age_days(c, today)
+                return (a if a is not None else 10 ** 9, -c.get("_score", 0))
+            for c in sorted(deferred, key=_defer_key):
+                if len(accepted) >= target:
+                    break
+                if c["url"] in used_urls or c["_norm_title"] in used_titles:
+                    continue
+                try_accept(c)
         time.sleep(0.3)
     return accepted, rounds_used
 
@@ -628,6 +815,7 @@ def light_item(sec_id, sec_name, cat_name, sub_name, it):
         "publishedAt": it["publishedAt"],
         "dateKnown": it.get("dateKnown", False),
         "excerptOnly": it.get("excerptOnly", False),
+        "ageDays": it.get("ageDays"), "stale": it.get("stale", False),
         "sectionId": sec_id, "section": sec_name,
         "category": cat_name, "subcategory": sub_name,
     }
@@ -693,8 +881,10 @@ def weekly_score(it, today):
         score += 20
     elif age <= 90:
         score += 8
-    elif age > 365:
-        score -= 20
+    elif age <= 365:
+        score -= 12
+    else:
+        score -= 40
     if it.get("imageUrl"):
         score += 15
     if not it.get("excerptOnly"):
@@ -790,7 +980,7 @@ def backfill_images(existing, now):
         old = it.get("imageUrl", "")
         if old and image_quality(old)["ok"]:
             return "kept"
-        _text, img = extract_article(it["sourceUrl"])
+        _text, img, _desc = extract_article(it["sourceUrl"])
         if img and img != old:
             it["imageUrl"] = img
             return "replaced" if old else "filled"

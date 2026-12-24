@@ -197,7 +197,7 @@ function toggleFav(it) {
       archiveOnly: !!it.archiveOnly,
       sourceName: it.sourceName, sourceUrl: it.sourceUrl,
       imageUrl: it.imageUrl || '', palette: paletteOf(it),
-      publishedAt: it.publishedAt,
+      publishedAt: it.publishedAt, ageDays: it.ageDays ?? null, stale: !!it.stale,
       dateKnown: it.dateKnown, secName: it.secName, cat: it.cat,
       sub: it.sub, favCategory: '', savedAt: new Date().toISOString(),
     }, ...favorites.value]
@@ -499,7 +499,7 @@ const NewsCard = defineComponent({
               h('h3', it.title),
               h('p', { class: 'dn-summary' }, it.summary),
               h('div', { class: 'dn-foot' }, [
-                h('span', `${it.sourceName} · ${it.publishedAt}`),
+                h('span', `${it.sourceName}${it.dateKnown ? ' · ' + it.publishedAt : ''}`),
                 mode.value === 'favorites'
                   ? h('select', {
                       class: 'dn-fav-move', value: it.favCategory || '',
@@ -517,7 +517,7 @@ const NewsCard = defineComponent({
           h('div', { class: 'dn-face dn-back' }, [
             h('div', { class: 'dn-back-head' }, [
               h('strong', backLabel),
-              h('span', `${it.sourceName} · ${it.publishedAt} · ${freshness(it)}`),
+              h('span', `${it.sourceName}${it.dateKnown ? ' · ' + it.publishedAt : ''} · ${freshness(it)}`),
             ]),
             h('div', {
               class: 'dn-original',
