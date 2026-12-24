@@ -45,6 +45,20 @@ class TestImageHelpers(unittest.TestCase):
                 + struct.pack(">II", 900, 500))
         self.assertEqual(mod.parse_image_size(data), (900, 500))
 
+    def test_placeholder_default_image_is_bad(self):
+        self.assertTrue(mod.image_url_bad(
+            "https://t-res.focus-img.cn/front-end/image/pingfangdi-default.png"))
+        self.assertTrue(mod.image_url_bad("https://example.com/a/default.jpg"))
+        # 新浪图床路径里有 default 目录名，但文件名是真实图片，不误杀
+        self.assertFalse(mod.image_url_bad(
+            "https://k.sinaimg.cn/n/default/f8781c75/x/local_016.jpeg/w700.jpg"))
+
+    def test_pick_best_image_upgrades_http_to_https(self):
+        with mock.patch.object(mod, "image_quality",
+                               return_value={"ok": True, "score": 10}):
+            got = mod.pick_best_image(["http://n.sinaimg.cn/x.jpg"])
+        self.assertEqual(got, "https://n.sinaimg.cn/x.jpg")
+
     def test_extract_page_images_srcset_and_jsonld(self):
         page = (
             '<html><head>'
@@ -61,6 +75,17 @@ class TestImageHelpers(unittest.TestCase):
         self.assertIn("https://example.com/big.jpg", got)
         self.assertNotIn("https://example.com/small.jpg", got)
         self.assertIn("https://example.com/body.jpg", got)
+
+
+class TestPalette(unittest.TestCase):
+    def test_rgb_and_expanded_color_names(self):
+        got = mod.extract_palette("薄荷绿配奶茶色，再加 rgb(217, 164, 65)，樱花粉点缀")
+        by_hex = {c["hex"]: c["name"] for c in got}
+        self.assertIn("#A9D6C5", by_hex)   # 薄荷绿（新增颜色名）
+        self.assertIn("#C9A689", by_hex)   # 奶茶
+        self.assertIn("#D9A441", by_hex)   # rgb(217,164,65)
+        self.assertIn("#FBDCE5", by_hex)   # 樱花粉
+        self.assertLessEqual(len(got), 6)
 
 
 class TestExtractArticle(unittest.TestCase):

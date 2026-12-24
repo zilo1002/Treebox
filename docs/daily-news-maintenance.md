@@ -174,4 +174,4 @@ VPS 推送需要配好 GitHub 凭据（SSH key 或 token），且注意：
 
 - 本周整理由爬虫每次运行后自动生成（最近 7 天轻量归档选条，规则见规则文档第 9 节）。归档内嵌在 `public/data/daily.json` 的 `archive`/`weekly` 字段里，所以现有 workflow 只提交 daily.json 也能跨天积累，不用改 workflow；`archive.json`/`weekly.json` 是同内容独立文件，Actions 里生成后随构建部署，但不单独提交回仓库。
 - 收藏存在用户自己浏览器的 localStorage（键 `treebox-daily-favorites-v1`），不在仓库里；换浏览器/清数据会没，属正常。收藏可自建分类。
-- 图片先过质量门槛再显示（宽≥600、高≥338、比例 0.5~2.5、文件≥15KB，logo/横幅/二维码淘汰），没有合格图就无图，宁缺毋滥；配色卡正面显示色卡（原文色值/颜色名提取，点色块复制），原文图走「看原图」。存量复检+补图：`python3 scripts/crawl_daily.py --backfill-images`（已有图逐张验，不合格换图或撤图，不重抓正文）。
+- 图片先过质量门槛再显示（宽≥600、高≥338、比例 0.5~2.5、文件≥15KB，logo/横幅/二维码淘汰），没有合格图就无图，宁缺毋滥；配色卡正面显示色卡（十六进制/rgb()/颜色名提取合并去重，点色块复制），不足 3 色时直接显示合格原图并保留已提取的 1–2 色；平台默认占位图（pingfangdi-default 等）前后端双拦，http 图自动升 https，放大遮罩 Teleport 到 body 防滚动跑偏。存量复检+补图：`python3 scripts/crawl_daily.py --backfill-images`（已有图逐张验，不合格换图或撤图，不重抓正文）。

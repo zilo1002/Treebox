@@ -123,12 +123,20 @@
       数据生成于 {{ data.generatedAt }}（{{ data.timezone }}），爬虫自动抓取，来源与日期见每张卡。
     </p>
 
-    <!-- 图片放大 -->
-    <div v-if="lightbox" class="dn-lightbox" @click="lightbox = null">
-      <button class="dn-lightbox-close" @click.stop="lightbox = null">✕</button>
-      <img :src="lightbox.imageUrl" :alt="lightbox.title" referrerpolicy="no-referrer" @click.stop />
+    <!-- 图片放大：Teleport 到 body，避免祖先 transform 让 fixed 遮罩定位跑偏 -->
+    <Teleport to="body">
+    <div v-if="lightbox" class="dn-lightbox" @click="closeLightbox">
+      <button class="dn-lightbox-close" @click.stop="closeLightbox">✕</button>
+      <img v-if="!lightboxErr" :src="imgSrc(lightbox.imageUrl)" :alt="lightbox.title"
+        referrerpolicy="no-referrer" @click.stop
+        @error="lightboxErr = true" @load="lightboxErr = false" />
+      <div v-else class="dn-lightbox-fallback" @click.stop>
+        <p>原图加载失败，来源可能已防盗链或图片已下线。</p>
+        <a v-if="lightbox.sourceUrl" :href="lightbox.sourceUrl" target="_blank" rel="noopener noreferrer">打开原文页看图</a>
+      </div>
       <p class="dn-lightbox-cap">{{ lightbox.title }} · {{ lightbox.sourceName }}</p>
     </div>
+    </Teleport>
   </div>
 </template>
 
@@ -148,6 +156,10 @@ const subName = ref('全部')
 const flipped = ref(new Set())
 const imgErr = ref(new Set())
 const lightbox = ref(null)
+const lightboxErr = ref(false)
+function openLightbox(it) { lightboxErr.value = false; lightbox.value = it }
+function closeLightbox() { lightbox.value = null; lightboxErr.value = false }
+function imgSrc(url) { return (url || '').replace(/^http:\/\//i, 'https://') }
 const favError = ref('')
 
 /* ---------- 收藏：localStorage 整卡快照，刷新/部署不删 ---------- */
@@ -258,7 +270,7 @@ async function load() {
     loading.value = false
   }
 }
-function onKey(e) { if (e.key === 'Escape') lightbox.value = null }
+function onKey(e) { if (e.key === 'Escape') closeLightbox() }
 onMounted(() => { loadFavorites(); load(); window.addEventListener('keydown', onKey) })
 onUnmounted(() => window.removeEventListener('keydown', onKey))
 
@@ -362,7 +374,7 @@ function freshness(it) {
 
 /* ---------- 图片质量与配色色卡 ---------- */
 // 旧收藏快照/旧数据里的装饰图不显示；新数据已由爬虫按尺寸过滤
-const BAD_IMG_RE = /(logo|banner|qrcode|qr_code|二维码|sprite|placeholder|favicon|avatar|(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))/i
+const BAD_IMG_RE = /(logo|banner|qrcode|qr_code|二维码|sprite|placeholder|favicon|avatar|pingfangdi-default|[-_/]default\.(?:png|jpe?g|webp)(?:\?|#|$)|(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))/i
 function badImageUrl(url) { return !url || BAD_IMG_RE.test(decodeURIComponent(url)) }
 
 const COLOR_NAMES = {
@@ -376,27 +388,51 @@ const COLOR_NAMES = {
   浅绿: '#A9DFBF', 绿色: '#2E7D52', 湖蓝: '#3E7CB1', 天蓝: '#7FB3D5', 雾蓝: '#8FA8C3',
   浅蓝: '#AED6F1', 深蓝: '#1B3A5C', 藏青: '#232946', 蓝色: '#2E6FB7', 青色: '#2AA198',
   紫色: '#7D5BA6',
+  薄荷绿: '#A9D6C5', 牛油果绿: '#8A9A5B', 抹茶绿: '#A3B18A', 苔藓绿: '#6B7F59',
+  樱花粉: '#FBDCE5', 雾粉: '#E7B7C8', 莲藕粉: '#E3BFC0', 蜜桃: '#FFCFB3',
+  玫瑰金: '#B76E79', 香槟金: '#D9BE8C', 香槟: '#EAD9B0', 奶茶: '#C9A689',
+  燕麦: '#DFCFB0', 摩卡: '#8A6D5A', 可可: '#6F4E37', 孔雀蓝: '#0F6F7A',
+  宝蓝: '#2456C8', 电光蓝: '#2D7FF9', 午夜蓝: '#1B2A6B', 深紫: '#4B2E5E',
+  葡萄紫: '#7B4B94', 勃艮第: '#722F37', 枫叶红: '#C0392B', 南瓜橙: '#D97A2B',
+  姜黄: '#D9A441', 芥末黄: '#D8B13A', 柠檬黄: '#F7E463', 天空蓝: '#87CEEB',
+  青花蓝: '#2C5F8A', 灰蓝: '#8FA3B8', 珍珠白: '#F8F5EE', 玄黑: '#111111',
 }
 const COLOR_RE = new RegExp(
   Object.keys(COLOR_NAMES).sort((a, b) => b.length - a.length).join('|'), 'g')
 function paletteOf(it) {
-  if (Array.isArray(it.palette) && it.palette.length) {
-    return it.palette.map(c => typeof c === 'string' ? { name: c, hex: c } : c)
-  }
-  // 旧数据/收藏没有 palette 时，从文中颜色名现提取
-  const text = `${it.title || ''}${it.summary || ''}${it.original || ''}`
   const out = [], seen = new Set()
+  const push = (name, hex) => {
+    if (!hex) return
+    const hx = String(hex).toUpperCase()
+    if (seen.has(hx)) return
+    seen.add(hx); out.push({ name: name || hx, hex: hx })
+  }
+  // 先用已存的色卡，不足时再从标题/总结/原文里补（旧收藏、周整理条目同样适用）
+  if (Array.isArray(it.palette)) {
+    for (const c of it.palette) {
+      const o = typeof c === 'string' ? { name: c, hex: c } : c
+      if (o && o.hex) push(o.name || o.hex, o.hex)
+      if (out.length >= 6) return out
+    }
+  }
+  const text = `${it.title || ''}${it.summary || ''}${it.original || ''}`
   for (const m of text.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
     let hx = m[0].toUpperCase()
     if (hx.length === 4) hx = '#' + [...hx.slice(1)].map(c => c + c).join('')
-    if (hx === '#FFFFFF' || hx === '#000000' || seen.has(hx)) continue
-    seen.add(hx); out.push({ name: hx, hex: hx })
+    if (hx === '#FFFFFF' || hx === '#000000') continue
+    push(hx, hx)
+    if (out.length >= 6) return out
+  }
+  for (const m of text.matchAll(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/gi)) {
+    const rgb = m.slice(1).map(Number)
+    if (rgb.some(v => v > 255)) continue
+    const hx = '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()
+    if (hx === '#FFFFFF' || hx === '#000000') continue
+    push(hx, hx)
     if (out.length >= 6) return out
   }
   for (const m of text.matchAll(COLOR_RE)) {
-    const hex = COLOR_NAMES[m[0]]
-    if (seen.has(hex)) continue
-    seen.add(hex); out.push({ name: m[0], hex })
+    push(m[0], COLOR_NAMES[m[0]])
     if (out.length >= 6) break
   }
   return out
@@ -414,6 +450,30 @@ async function copyHex(hex) {
 const NewsCard = defineComponent({
   props: { it: { type: Object, required: true } },
   setup(p) {
+    const openOrig = (e, item) => { e.stopPropagation(); e.preventDefault(); openLightbox(item) }
+    const miniSwatches = (cols, cls) => cols.length
+      ? h('div', { class: cls || 'dn-mini-swatches' }, cols.map(c =>
+          h('span', { class: 'dn-mini-swatch', key: c.hex, title: `${c.name} ${c.hex}`,
+            style: { background: c.hex } })))
+      : null
+    const imgNode = item => h('img', {
+      src: imgSrc(item.imageUrl), alt: item.title, loading: 'lazy',
+      referrerpolicy: 'no-referrer', title: '点击放大',
+      onError: () => imgErr.value.add(item.id),
+      onLoad: e => {
+        const { naturalWidth: w, naturalHeight: hgt } = e.target
+        if (w && (w < 600 || hgt < 338 || w / hgt > 2.5 || w / hgt < 0.5)) {
+          imgErr.value.add(item.id)
+        }
+      },
+      onClick: e => openOrig(e, item),
+    })
+    const origBtn = (item, has) => has
+      ? h('button', {
+          class: 'dn-view-orig', type: 'button', title: '查看原文图',
+          onClick: e => openOrig(e, item),
+        }, '看原图')
+      : null
     return () => {
       const it = p.it
       const hasImg = it.imageUrl && !badImageUrl(it.imageUrl)
@@ -427,51 +487,34 @@ const NewsCard = defineComponent({
               h('button', {
                 class: 'dn-swatch', key: c.hex, title: `复制 ${c.hex}`,
                 style: { background: c.hex },
-                onClick: e => { e.stopPropagation(); copyHex(c.hex) },
+                onClick: e => { e.stopPropagation(); e.preventDefault(); copyHex(c.hex) },
               }, [
                 h('span', { class: 'dn-swatch-name' }, c.name),
                 h('span', { class: 'dn-swatch-hex' },
                   copiedHex.value === c.hex ? '已复制' : c.hex),
               ]))),
-            hasImg
-              ? h('button', {
-                  class: 'dn-view-orig', title: '查看原文图',
-                  onClick: e => { e.stopPropagation(); lightbox.value = it },
-                }, '原图')
-              : null,
+            origBtn(it, hasImg),
           ])
-        : isColor
-          ? h('div', { class: 'dn-imgwrap' }, [
-              h('div', { class: 'dn-imgfallback dn-color-fallback' }, [
-                h('span', it.sub),
-                hasImg
-                  ? h('button', {
-                      class: 'dn-view-orig dn-view-orig-inline', title: '查看原文图',
-                      onClick: e => { e.stopPropagation(); lightbox.value = it },
-                    }, '看原图')
-                  : null,
-              ]),
+        : isColor && hasImg
+          ? h('div', { class: 'dn-imgwrap dn-color-imgwrap' }, [
+              imgNode(it),
+              miniSwatches(palette),
+              origBtn(it, hasImg),
             ])
-          : hasImg
+          : isColor
             ? h('div', { class: 'dn-imgwrap' }, [
-                h('img', {
-                  src: it.imageUrl, alt: it.title, loading: 'lazy',
-                  referrerpolicy: 'no-referrer', title: '点击放大',
-                  onError: () => imgErr.value.add(it.id),
-                  onLoad: e => {
-                    const { naturalWidth: w, naturalHeight: hgt } = e.target
-                    if (w && (w < 600 || hgt < 338 || w / hgt > 2.5 || w / hgt < 0.5)) {
-                      imgErr.value.add(it.id)
-                    }
-                  },
-                  onClick: e => { e.stopPropagation(); lightbox.value = it },
-                }),
+                h('div', { class: 'dn-imgfallback dn-color-fallback' }, [
+                  h('span', it.sub),
+                  miniSwatches(palette, 'dn-mini-swatches dn-mini-swatches-static'),
+                ]),
               ])
-            : (it.secName === '时尚'
-                ? h('div', { class: 'dn-imgwrap' }, [
-                    h('div', { class: 'dn-imgfallback' }, it.sub),
-                  ])
-                : null)
+            : hasImg
+              ? h('div', { class: 'dn-imgwrap' }, [imgNode(it)])
+              : (it.secName === '时尚'
+                  ? h('div', { class: 'dn-imgwrap' }, [
+                      h('div', { class: 'dn-imgfallback' }, it.sub),
+                    ])
+                  : null)
       const backText = it.original || it.summary || ''
       const backLabel = it.archiveOnly
         ? '归档条目 · 总结（全文见出处）'
@@ -651,11 +694,22 @@ const NewsCard = defineComponent({
 }
 .dn-swatch-hex { font-family: ui-monospace, monospace; font-size: 0.6rem; }
 .dn-view-orig {
-  position: absolute; right: 8px; bottom: 8px; z-index: 2;
-  padding: 3px 10px; border-radius: 999px; cursor: zoom-in;
-  border: 1px solid var(--border); background: rgba(250, 251, 247, 0.92);
-  color: var(--accent, #356B57); font-size: 0.72rem;
+  position: absolute; right: 8px; bottom: 8px; z-index: 3;
+  min-height: 34px; padding: 7px 14px; border-radius: 999px; cursor: zoom-in;
+  border: 1px solid var(--border); background: rgba(250, 251, 247, 0.95);
+  color: var(--accent, #356B57); font-size: 0.78rem; font-weight: 600;
+  touch-action: manipulation;
 }
+.dn-mini-swatches {
+  position: absolute; left: 8px; bottom: 8px; z-index: 2;
+  display: flex; gap: 4px; pointer-events: none;
+}
+.dn-mini-swatch {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.dn-mini-swatches-static { position: static; }
 .dn-color-fallback { flex-direction: column; gap: 8px; }
 .dn-view-orig-inline { position: static; letter-spacing: normal; }
 .dn-fav-btn {
@@ -729,6 +783,10 @@ const NewsCard = defineComponent({
   border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35);
   color: #fff; font-size: 1rem;
 }
+.dn-lightbox-fallback {
+  color: #EEF3EC; text-align: center; line-height: 1.7; font-size: 0.9rem;
+}
+.dn-lightbox-fallback a { color: #fff; text-decoration: underline; }
 .dn-lightbox-cap {
   color: #EEF3EC; font-size: 0.85rem; margin-top: 12px;
   max-width: 92vw; text-align: center; line-height: 1.5;

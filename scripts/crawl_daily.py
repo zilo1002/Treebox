@@ -202,6 +202,7 @@ def http_get(url, timeout=12):
 # 宁缺毋滥：横幅/低清/小图/logo 不显示，丑图淘汰换下一候选，没有合格图就无图。
 _BAD_IMG_RE = re.compile(
     r"(logo|banner|qrcode|qr_code|二维码|sprite|placeholder|favicon|avatar|"
+    r"pingfangdi-default|[-_/]default\.(?:png|jpe?g|webp)(?:[?#]|$)|"
     r"(^|[/_\-.])(ad|ads|icon|qr)([/_\-.]|$))", re.I)
 _IMG_Q_CACHE = {}
 MIN_IMG_W, MIN_IMG_H = 600, 338
@@ -305,6 +306,10 @@ def image_quality(url):
     return result
 
 
+def _https(url):
+    return "https://" + url[7:] if url[:7].lower() == "http://" else url
+
+
 def pick_best_image(candidates):
     """多候选里挑合格且最好的；没有合格的返回空（无图不显示丑图）。"""
     seen, best, best_score = set(), "", None
@@ -318,7 +323,7 @@ def pick_best_image(candidates):
             break
         q = image_quality(url)
         if q["ok"] and (best_score is None or q["score"] > best_score):
-            best, best_score = url, q["score"]
+            best, best_score = _https(url), q["score"]
     return best
 
 
@@ -336,6 +341,14 @@ COLOR_NAMES = {
     "绿色": "#2E7D52", "湖蓝": "#3E7CB1", "天蓝": "#7FB3D5", "雾蓝": "#8FA8C3",
     "浅蓝": "#AED6F1", "深蓝": "#1B3A5C", "藏青": "#232946", "蓝色": "#2E6FB7",
     "青色": "#2AA198", "紫色": "#7D5BA6",
+    "薄荷绿": "#A9D6C5", "牛油果绿": "#8A9A5B", "抹茶绿": "#A3B18A", "苔藓绿": "#6B7F59",
+    "樱花粉": "#FBDCE5", "雾粉": "#E7B7C8", "莲藕粉": "#E3BFC0", "蜜桃": "#FFCFB3",
+    "玫瑰金": "#B76E79", "香槟金": "#D9BE8C", "香槟": "#EAD9B0", "奶茶": "#C9A689",
+    "燕麦": "#DFCFB0", "摩卡": "#8A6D5A", "可可": "#6F4E37", "孔雀蓝": "#0F6F7A",
+    "宝蓝": "#2456C8", "电光蓝": "#2D7FF9", "午夜蓝": "#1B2A6B", "深紫": "#4B2E5E",
+    "葡萄紫": "#7B4B94", "勃艮第": "#722F37", "枫叶红": "#C0392B", "南瓜橙": "#D97A2B",
+    "姜黄": "#D9A441", "芥末黄": "#D8B13A", "柠檬黄": "#F7E463", "天空蓝": "#87CEEB",
+    "青花蓝": "#2C5F8A", "灰蓝": "#8FA3B8", "珍珠白": "#F8F5EE", "玄黑": "#111111",
 }
 _COLOR_RE = re.compile("|".join(sorted(COLOR_NAMES, key=len, reverse=True)))
 
@@ -348,6 +361,18 @@ def extract_palette(text):
         hx = m.group(0).upper()
         if len(hx) == 4:
             hx = "#" + "".join(c * 2 for c in hx[1:])
+        if hx in ("#FFFFFF", "#000000") or hx in seen:
+            continue
+        seen.add(hx)
+        palette.append({"name": hx, "hex": hx})
+        if len(palette) >= 6:
+            return palette
+    for m in re.finditer(r"rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})",
+                         text, re.I):
+        rgb = [int(v) for v in m.groups()]
+        if any(v > 255 for v in rgb):
+            continue
+        hx = "#%02X%02X%02X" % tuple(rgb)
         if hx in ("#FFFFFF", "#000000") or hx in seen:
             continue
         seen.add(hx)
