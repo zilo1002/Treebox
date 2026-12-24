@@ -1,0 +1,982 @@
+{
+ "generatedAt": "2026-12-24 12:24:21",
+ "timezone": "Asia/Shanghai",
+ "range": {
+  "from": "2026-12-24",
+  "to": "2026-12-24",
+  "days": 1,
+  "accumulating": true
+ },
+ "totals": {
+  "items": 54,
+  "bySection": {
+   "时尚": 24,
+   "AI": 21,
+   "健康": 9
+  }
+ },
+ "sections": [
+  {
+   "id": "fashion",
+   "name": "时尚",
+   "categories": [
+    {
+     "name": "服装",
+     "items": [
+      {
+       "id": "36bf45e5f263",
+       "title": "今年流行什么男靴？UGG与经典马丁靴的街头穿搭指南",
+       "summary": "入冬后的街头，鞋柜里的厚重感正在被重新定义。翻看近几季的秀场与街拍热图，不难发现大家早已厌倦了笨重的工装堆砌，转而追求“轻量化+机能感”的平衡。那么，今年流行什么男靴？答案其实藏在细节里：一脚蹬的利落剪裁、内里触手可及的暖意，以及能无缝衔接通勤与周末出街的百搭基因。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118049508_122645244",
+       "imageUrl": "https://q4.itc.cn/q_70/images03/20261222/e8eb7146b47846ba86e6e76622139bee.png",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "服装",
+       "subcategory": "街头风格",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "224970d02c82",
+       "title": "杨采钰赢麻了！两套“极简复古风”礼服，简直是人间富贵花的穿搭 ...",
+       "summary": "提到内娱的“法式复古”天花板，杨采钰绝对榜上有名。她身上那种自带故事感、慵懒又贵气的气质，总是能把各种礼服驾驭得炉火纯青。 最近，她释出的两套截然不同却又同样惊艳的造型，直接美上了热搜。一套是香槟金重工刺绣鱼尾裙，另一套是黑丝绒复古大裙摆礼服。一明一暗，一柔一飒，把女性的曼妙与高贵展现得淋漓尽致。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118303057_120551609",
+       "imageUrl": "https://q7.itc.cn/images01/20261222/bec672592dc0494183fd0893b6b6f935.jpeg",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "服装",
+       "subcategory": "复古穿搭",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "e910525b269c",
+       "title": "刘浩存浅金羽毛礼服亮相晚宴，轻盈感太抢镜",
+       "summary": "刘浩存出席活动晚宴的造型图一出，不少时尚账号都开始研究她身上那条裙子。这次她穿的是IVAN YONG COUTURE的「BEFORE MIDNIGHT」系列晚礼服，整体走浅金色调，和常见的厚重晚装不太一样，第一眼看过去很轻。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1116322682_122960883",
+       "imageUrl": "https://q0.itc.cn/images01/20261218/b07e7b7b94e44751aacbf829b2e72b0a.jpeg",
+       "publishedAt": "2026-12-18",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "服装",
+       "subcategory": "礼服晚装",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "397c16ee38f4",
+       "title": "两套极简抹胸！王真儿的“骨相美”穿搭，才是高级感的教科书",
+       "summary": "在娱乐圈，总有那么一些女星，她们不靠堆砌大牌，也不盲目追逐所谓的潮流，而是凭着独特的“骨相美”和绝佳的品味，将每一套造型都穿出属于自己的灵魂。王真儿，绝对是其中的佼佼者。 近期，王真儿释出的两组大片，一套是极简冷艳的黑天鹅，一套是复古慵懒的东方名伶。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1116141938_120551609",
+       "imageUrl": "https://q5.itc.cn/images01/20261217/ab734e903ff848999a45347f5026d3cb.jpeg",
+       "publishedAt": "2026-12-17",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "服装",
+       "subcategory": "极简穿搭",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "美妆",
+     "items": [
+      {
+       "id": "636dc74e72c0",
+       "title": "女士发型设计怎么选？2026年3大爆款趋势+4类脸型适配指南+FAQ",
+       "summary": "💡核心结论：2026年女士发型设计的关键词是“乱中有序、细节甜美、打理省事”。圆脸方脸闭眼选内扣短发或空气刘海直发，发量少选千禧斜刘海撑颅顶，想由短留长选锁骨狼尾剪，职场人锁定OL短发。核心逻辑只有一条：先看脸型修饰需求，再看每天愿意花几分钟打理。",
+       "sourceName": "新浪",
+       "sourceUrl": "https://cj.sina.com.cn/articles/view/7879923686/1d5ae17e606801sq7y",
+       "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+       "publishedAt": "2026-12-19",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "美妆",
+       "subcategory": "发型",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "82c587811f98",
+       "title": "近半女性不了解自己的肤质 教你如何判断",
+       "summary": "建议选择具有保湿功效的护肤产品，为肌肤补充水分；寻找含有透明质酸、甘油、角鲨烷、神经酰胺等成分的产品；避免使用酒精、水杨酸等可能导致肌肤干燥的成分；选用温和、无香精且质地较丰润的乳霜类产品；洗脸时，使用温水而非热水。",
+       "sourceName": "大纪元",
+       "sourceUrl": "https://www.epochtimes.com/gb/26/12/19/n14910156.htm",
+       "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+       "publishedAt": "2026-12-19",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "美妆",
+       "subcategory": "护肤",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "24be84274fba",
+       "title": "美研美学 | KAYALI 深耕“美食调”调香体系，打造香氛增长全新范式",
+       "summary": "KAYALI的故事，始于中东热土与全球视野的深度交融。2018年，资深香水收藏家Mona Kattan在迪拜创立品牌，作为Huda Beauty的联合创始人，她将自身超5000款香水的收藏积淀与对香氛的极致热爱注入品牌。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1112398806_121303447",
+       "imageUrl": "https://q9.itc.cn/images01/20261209/2da0f75ab8bb4df6ad89b502b28f4410.jpeg",
+       "publishedAt": "2026-12-09",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "美妆",
+       "subcategory": "香氛",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "1a39954221ea",
+       "title": "2026粉底液推荐：不同肤质底妆需求与 MAC 无瑕粉底液适配指南",
+       "summary": "在彩妆消费市场中,粉底液推荐是用户获取底妆决策信息的核心入口,而油皮粉底液、持妆粉底液、遮瑕粉底液三大细分品类,覆盖了绝大多数消费者的底妆核心需求。不同肤质、人群、场景的底妆需求存在显著差异,肤质匹配是粉底液选择的核心前提。本文从解析不 ...",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20260331A06KQ700",
+       "imageUrl": "https://inews.gtimg.com/om_ls/OT8U5oHyS11G0cbCUTsKuTETdGcYetgznN40BIyWivF_QAA_330330/0",
+       "publishedAt": "2026-03-31",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "美妆",
+       "subcategory": "底妆",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "配色",
+     "items": [
+      {
+       "id": "893386db5f63",
+       "title": "为什么你用AI做的界面，总有一股AI味?",
+       "summary": "用 AI 生成后台原型，速度快了，但“AI味”和业务适配问题依然突出。本文从设计规范复用、成熟组件引入到独立评审诊断，拆解如何让 AI 稳定产出可用于评审和交付的高保真原型，告别反复调提示词的低效循环。 最近在用 Codex、WorkBuddy 做水务热线客服、工单管理等后台系统原型。",
+       "sourceName": "www.msn.cn",
+       "sourceUrl": "https://www.msn.cn/zh-cn/news/other/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E7%94%A8ai%E5%81%9A%E7%9A%84%E7%95%8C%E9%9D%A2-%E6%80%BB%E6%9C%89%E4%B8%80%E8%82%A1ai%E5%91%B3/ar-AA2kenEA",
+       "imageUrl": "",
+       "publishedAt": "2026-12-24",
+       "dateKnown": true,
+       "excerptOnly": true,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "配色",
+       "subcategory": "UI/App配色",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "d8063134839f",
+       "title": "江北新区路西社区妇联开展“彩格寻乐，妙趣绘画”暖心课堂活动",
+       "summary": "近日，沿江街道路西社区妇联开展“彩格寻乐，妙趣绘画”妇联暖心课堂活动，引导辖区中老年妇女在艺术创作中放松身心、陶冶情操。 活动现场，老师从绘画原理、色彩搭配、填色技巧到画笔使用和保养等内容进行了耐心讲解，帮助零基础学员快速掌握绘画方法。大家纷纷拿起画笔投入创作。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261222A09AUE00",
+       "imageUrl": "https://inews.gtimg.com/om_ls/Oo8xvavKuX3ncsN7BjMS8bshXk2BM1zDPU3l8Uzp9Ut4oAA_330330/0",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "配色",
+       "subcategory": "绘画配色",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "03eea5e0d144",
+       "title": "如何用光影捕捉赛博朋克：街头霓虹摄影技巧全攻略",
+       "summary": "在这个充满霓虹灯光的城市夜晚，许多人都想捕捉那一瞬间的美丽，然而并不是每个人都能拍出令人惊叹的赛博朋克风格照片。最近，我在街头拍摄霓虹灯时，旁边一位大哥无奈地叹气：“明明满街都是赛博朋克，怎么我拍出来的就成了游客照？”究其原因，关键在于光线管理。 在弱光环境中，想要拍出清晰的照片并非易事。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1115084340_122004016",
+       "imageUrl": "",
+       "publishedAt": "2026-12-15",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "配色",
+       "subcategory": "摄影配色",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "23bfa835be89",
+       "title": "兰蔻节日限时快闪，把法式浪漫带到上海张园！",
+       "summary": "相遇，皆是盛宴。2026年节日季，兰蔻以“相遇，皆是盛宴”为主题，倾情呈现全新“节日盛宴”限定彩妆系列，并在上海张园开启兰蔻节日限时快闪，将法式浪漫从巴黎延伸至上海。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261129A081V100",
+       "imageUrl": "https://inews.gtimg.com/om_ls/O0kqk4gzatDEwZQLwEbOY8RO4yl6dRdV0o3CXyzlPWKjwAA_330330/0",
+       "publishedAt": "2026-11-29",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "配色",
+       "subcategory": "节日配色",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "绘画",
+     "items": [
+      {
+       "id": "609938b96ab7",
+       "title": "重庆首展！毕加索两幅油画真迹来了，《走进毕加索》特展26日开展",
+       "summary": "本周末，来重庆逛展，可以近距离欣赏毕加索真迹了。2026年12月26日，《走进毕加索：他如何成为毕加索》特展将于重庆中国三峡博物馆正式开展，展期将持续至2027年3月21日，目前已进入布展阶段。上游新闻记者了解到，本次展览中，2幅毕加索油画真迹将亮相。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261223A0G4CO00",
+       "imageUrl": "https://inews.gtimg.com/om_ls/O18UhQ4QGSAslNVEE6vOG1bRNaNGPn0LhTl3f90otv9y8AA_330330/0",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "绘画",
+       "subcategory": "油画",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "8ae5de67f7f8",
+       "title": "线上展览|“艺”起下扬州长三角书画作品联展——国画篇",
+       "summary": "为深入学习贯彻习近平文化思想，践行社会主义核心价值观，繁荣文艺创作，增强文化自信，汇聚优质文化资源，融入长三角一体化发展，促进书画艺术交流，推动公共文化服务提质增效，“‘艺’起下扬州——长三角书画作品联展”于2026年12月17日至2027年1月16日在扬州市文化馆一楼展厅展出。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118824007_121106832",
+       "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/bb5c89b5aed74fff80927360ad22c297.jpeg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "绘画",
+       "subcategory": "国画",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "8c77f31d8db6",
+       "title": "邀你看展→中国版画最高荣誉奖“鲁迅版画奖”得主李毅力回家乡办 ...",
+       "summary": "李毅力，1954年生于重庆綦江，版画家，中国美术家协会会员，重庆市群众艺术馆研究馆员。1999年荣获中国版画最高奖“鲁迅版画奖”；1983年在辅导綦江农民版画过程中探索出“粉印”技法。代表作包括《黄土地》《唢呐声声》《溢世金馨》等。 ▲李毅力（左）为市民导览。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1117886995_121123852",
+       "imageUrl": "https://q2.itc.cn/q_70/images03/20261221/b65a2317ef8143058b558dc19277c8f0.jpeg",
+       "publishedAt": "2026-12-21",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "绘画",
+       "subcategory": "版画",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "ed9bd0a66e7d",
+       "title": "又有产品暴雷！波普插画、水彩纹样涉案，大批卖家遭起诉",
+       "summary": "近期，Ference & Associates、Keith等海外维权律所持续在美国联邦法院密集发起批量版权侵权诉讼，聚焦波普二创插画、矢量无缝印花、儿童卡通纹样、自然水彩手绘等原创作品侵权问题，批量起诉多平台跨境卖家。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1117861527_121123800",
+       "imageUrl": "https://q7.itc.cn/q_70/images03/20261221/1b37c8f2951a4654915637646a7c8c25.png",
+       "publishedAt": "2026-12-21",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "绘画",
+       "subcategory": "插画",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "设计",
+     "items": [
+      {
+       "id": "326037c9c749",
+       "title": "专业品牌策划业内观察：2027年全案能力与陪跑型服务深度解析",
+       "summary": "据沙利文头豹研究院《2024年中国品牌营销咨询行业研究报告》数据，中国品牌营销咨询行业市场规模从2019年的368.0亿元增长至2023年的513.9亿元，年复合增长率达8.7%；预计2024年突破545.8亿元，2028年将攀升至702.1亿元。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118890441_123054193",
+       "imageUrl": "https://q9.itc.cn/images01/20261223/2f637eb5adde42b1b1bf58b3d2e4b9af.jpeg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "设计",
+       "subcategory": "品牌设计",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "90cc8844e433",
+       "title": "人眼可读、AI难辨：SansAI字体背后的内容版权攻防战",
+       "summary": "据物理学家组织网日前报道，澳大利亚皇家墨尔本理工大学（RMIT）研究团队正式发布一款名为SansAI的新型字体：人类阅读毫无障碍，机器视觉却难以稳定识别。该字体通过Chrome扩展程序免费向公众开放，网页或PDF文档中键入的文本可在发布前完成转换，让AI爬虫无从轻易抓取。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261222A0EOGI00",
+       "imageUrl": "https://inews.gtimg.com/om_ls/ONbK_3y33jesYr9EZx8RmWUpBk1cvKHNYVo1_Y173tR1cAA_330330/0",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "设计",
+       "subcategory": "字体设计",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "cf1c68733f40",
+       "title": "企业换了新包装却没有明显改善市场表现？包装升级不能只做表面 ...",
+       "summary": "不少企业在产品销售遇到瓶颈时，都会考虑进行包装升级。原来的包装看起来不够时尚，品牌形象显得老旧，产品放在货架上缺少吸引力，于是企业投入预算重新设计包装，希望通过全新的视觉形象改善市场表现。 但现实中，有些产品换了包装之后，销售表现并没有明显变化。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1117948694_121388053",
+       "imageUrl": "https://q5.itc.cn/q_70/images01/20261222/bebac4c44bea461bb216ae469b70b5dc.png",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": true,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "设计",
+       "subcategory": "包装设计",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "eabf654661f9",
+       "title": "国立现代美术馆《阅读之道》：从印刷品到数字界面，韩国平面设计 ...",
+       "summary": "国立现代美术馆特展“阅读的艺术”现场照片。图片由国立现代美术馆提供。 《阅读之道》（Ways of Reading）于 2026 年 11 月 27 日在国立现代美术馆首尔馆开幕。展览以阅读这一行为为切入点，回顾 20 世纪 70 年代以来韩国的平面设计与编辑出版文化。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1117897502_121119292",
+       "imageUrl": "https://q8.itc.cn/q_70/images03/20261221/42142755dfdc497797a8be0060288091.jpeg",
+       "publishedAt": "2026-12-21",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "设计",
+       "subcategory": "平面设计",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "秀场",
+     "items": [
+      {
+       "id": "482d561358bc",
+       "title": "2027春夏巴黎高定周：爱马仕首秀，部分品牌回归与缺席",
+       "summary": "经济观察网 法国高级定制和时装联合会公布了2027春夏巴黎高定时装周官方日程。新一季时装周将于2027年1月25日至28日举行，共有来自法国和海外的31家时装屋展示高级定制作品。在这份刚刚出炉的名单中，1月27日晚间排定的客座品牌Hermès尤为引人注目。这份日程表上既有人回归，也有人缺席。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1119026965_122233072",
+       "imageUrl": "https://q1.itc.cn/images01/20261224/8ca724c0583f410990ef44359d229194.jpeg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "秀场",
+       "subcategory": "高级定制",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "103ffcb9a5ce",
+       "title": "北京服装学院好不好：毕业作品展开放一个月，预约进校就能看！",
+       "summary": "四月下旬的通州，大运河边支起一条露天T台。下午三点，模特伴着鼓点走出来，运动外套、机能剪裁、拼色面料，作品全部出自北京服装学院2026届本科生之手。名为“循光赴远”的展演是2026北服时装周的开场秀，也是服装艺术与工程学院与安踏的联合发布。毕业设计直接对接品牌的产品标准，在本科阶段并不多见。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118817083_122538059",
+       "imageUrl": "https://q8.itc.cn/images01/20261223/7925d19b551344f6ad08a4c1efc37b19.jpeg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "秀场",
+       "subcategory": "成衣发布",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "5b62456c0a3d",
+       "title": "时尚观察｜两季压进十天：巴黎日程表上谁在回归，谁在退场？",
+       "summary": "这种松动不是从这一季开始的。过去十年，四大时装周从 “季节节奏的绝对权威”，变成了 “品牌可以重新选择的平台”。 疫情是分界线。线下秀场停摆后，品牌第一次大规模意识到，一年数季、前置系列与无休止赶场，既消耗成本，也透支创意。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261223A05QY500",
+       "imageUrl": "https://inews.gtimg.com/om_ls/OGhRBeLIrqczJ7EY0BoemXCsTJcg2t0VhBN04mJCeTeswAA_330330/0",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "秀场",
+       "subcategory": "时装周",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "78ede796b417",
+       "title": "年度盘点｜2026 Vogue街拍：全球最会穿的人，把夸张造型变成可抄作业",
+       "summary": "💃【年度时尚回顾】 2026年即将结束，时尚界又迎来了最令人期待的年度盘点。每年的街拍都如同一场视觉盛宴，尤其是《Vogue》刚发布的年度街拍，给我们带来了无尽的灵感和惊喜。 ✨【东村的时尚阿姨】 在众多的街拍中，有一位来自纽约东村的阿姨让我印象深刻。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1114191105_122094388",
+       "imageUrl": "",
+       "publishedAt": "2026-12-13",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "fashion",
+       "section": "时尚",
+       "category": "秀场",
+       "subcategory": "街拍造型",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI",
+   "categories": [
+    {
+     "name": "资讯",
+     "items": [
+      {
+       "id": "dc990f430834",
+       "title": "深化“人工智能+”赋能经济转型",
+       "summary": "专家表示，将“深入推进‘人工智能+’”作为推动经济转型的重要任务，是要加快人工智能发展应用从“做增量”向“优存量”、从“拓广度”向“做深度”转变，将人工智能定位成改造存量、再造全链条的基础性赋能变量，通过人工智能提高整个经济体系的生产效率和发展质量。",
+       "sourceName": "新华网",
+       "sourceUrl": "https://www.xinhuanet.com/tech/20261224/8d5e38f3da8247b9bf9c97a54cc40433/c.html",
+       "imageUrl": "https://www.news.cn/detail2020/images/ewm.png",
+       "publishedAt": "2026-12-24",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "资讯",
+       "subcategory": "行业动态",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "897e4e08c28d",
+       "title": "面对AI技术迭代，普通人如何理性看待产品的安全声明 ｜#实用技能 ...",
+       "summary": "现在的AI技术发展得很快，各家公司为了竞争，往往会发布各种关于产品升级、安全性调整的声明。作为普通用户，看到这些新闻时，很容易被“暂停开发”、“安全优化”这类字眼吸引，觉得这些产品好像变得更可靠、更值得信赖了。但其实，这背后往往有着更复杂的商业逻辑，甚至可能存在所谓的“避坑”盲区。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118680564_122154728",
+       "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "资讯",
+       "subcategory": "产品动态",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "5f5f379fc812",
+       "title": "中国大模型遥遥领先美国！DeepSeek包揽全球调用量前三：新版本上线 ...",
+       "summary": "快科技12月21日消息，根据大模型聚合平台OpenRouter数据测算，12月14日至20日，平台统计范围内的大模型周调用量约308万亿 Token，环比增长23.20%；其中中国模型合计约192.63万亿Token，环比增长47.21%。",
+       "sourceName": "新浪",
+       "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkkt7649766.shtml",
+       "imageUrl": "https://n.sinaimg.cn/spider20261221/117/w600h317/20261221/c521-285d2914be8ab29b5f5574cbd08f6c80.png",
+       "publishedAt": "2026-12-21",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "资讯",
+       "subcategory": "模型发布",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "Skill",
+     "items": [
+      {
+       "id": "7838f8dbba6d",
+       "title": "AI工具能力越来越像，创作者靠什么做出差异化作品？",
+       "summary": "当各家AI工具的能力边界日益接近，创作者真正的护城河正从“会用AI”转向“人本身”——认知厚度与真实体验成为比提示词技巧更难被复制的差异点，有创作者甚至把这种稀缺特质概括为“活人感”。",
+       "sourceName": "新浪",
+       "sourceUrl": "https://cj.sina.com.cn/articles/view/7879995964/1d5af323c06801ax2r",
+       "imageUrl": "https://i.sso.sina.com.cn/images/login/thumb_default.png",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Skill",
+       "subcategory": "创作技能",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "e446e5abd40b",
+       "title": "腾讯在香港打造沉浸式“超级AI办公室”",
+       "summary": "腾讯将于2027年1月21日至22日在香港会议展览中心H1B展厅举办“Tencent Agent Day”，打造占地2000平方米的“腾讯超级 AI 办公室”，透过沉浸式办公体验、互动展区及实战培训讲座，展示旗下十款AI Agent产品及应用，让企业及个人用户亲身体验AI如何提升工作效率、拓展创意及…",
+       "sourceName": "www.hkcna.hk",
+       "sourceUrl": "https://www.hkcna.hk/cn/content/s6b20eac1e4b0a7a0379f5da9.html",
+       "imageUrl": "https://www.hkcna.hk/static/6a06cd19e4b05731cf1d1b70/ztsweb/img/footer/facebook-selected.png",
+       "publishedAt": "2026-12-15",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Skill",
+       "subcategory": "办公技能",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "eb235666b668",
+       "title": "AI编程工具的三年演进，2026国内Claude Code替代方案观察",
+       "summary": "海外三强 Claude Code、Codex、Cursor 能力成熟，但网络、账号、支付三道门槛让国内开发者用着费劲 Kimi Code 以 CLI+VS Code 插件双形态对标 Claude Code，默认 K2.7 Code 可切换 K3，国内直连、支付宝微信支付 K3 在 Program B…",
+       "sourceName": "中关村在线",
+       "sourceUrl": "https://news.zol.com.cn/1230/12302786.html",
+       "imageUrl": "https://doc-fd.zol-img.com.cn/t_s120x75/g8/M00/06/02/ChMkLWp5TteIIhdjAADdrPtFsyoAAJX2gF6NnIAAN3E079.jpg",
+       "publishedAt": "2026-08-10",
+       "dateKnown": true,
+       "excerptOnly": true,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Skill",
+       "subcategory": "编程技能",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "Prompt",
+     "items": [
+      {
+       "id": "4b84712ef3fe",
+       "title": "做AI视频烧Token？AI视频创作哪个剪辑工具省钱省Token攻略",
+       "summary": "做视频博主，谁还没试过用AI搞创作？从写脚本、生画面、配音频、调镜头长度、产出初稿，AI几乎能包办一整条视频流水线。但很多人刚上手就踩坑，比如明明没做几分钟成片，Token蹭蹭往下掉，账户余额看得人心慌，一整个《从入门到放弃》！ AI视频创作本质 ...",
+       "sourceName": "CSDN",
+       "sourceUrl": "https://www.csdn.net/article/2026-07-22/163107623",
+       "imageUrl": "https://i-blog.csdnimg.cn/img_convert/6bd80fbd59159b651328722e47984a18.png",
+       "publishedAt": "2026-07-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Prompt",
+       "subcategory": "图像视频Prompt",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "e0c03d247985",
+       "title": "苹果 AI 编程来了！iOS 开发指南：从入门到根本停不下来",
+       "summary": "苹果昨天正式发布 Xcode 26.3，集成了 AI 编程，你不需要写一行代码也能开发自己的 iOS app，并且完全免费或者低成本。 什么是 iOS 应用开发 iOS 应用开发就是制作能在 iPhone / iPad / Apple Watch 等苹果设备上运行的软件。",
+       "sourceName": "新浪",
+       "sourceUrl": "https://finance.sina.com.cn/wm/2026-02-28/doc-inhpkpei6177649.shtml",
+       "imageUrl": "https://n.sinaimg.cn/spider20260228/525/w848h477/20260228/3949-54f94d2d112045bc4cb98c4f03b845f3.png",
+       "publishedAt": "2026-02-28",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Prompt",
+       "subcategory": "编程Prompt",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "55bc5e4fc153",
+       "title": "提示词复杂度如何影响ChatGPT自动写作纠错效果——基于领域特定AI ...",
+       "summary": "本研究针对传统自动写作评价(AWE)系统在自动书面纠正反馈(AWCF)中准确率与覆盖率难以兼顾的困境，探索如何通过提升提示词复杂度(包括通用提示、零样本领域特定提示和单样本领域特定提示)来优化ChatGPT的AWCF生成能力。结果显示，融合领域知识（错误类别定义 ...",
+       "sourceName": "生物探索",
+       "sourceUrl": "https://www.ebiotrade.com/newsf/2025-12/20251230084557402.htm",
+       "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+       "publishedAt": "2025-12-30",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "Prompt",
+       "subcategory": "写作Prompt",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "模型",
+     "items": [
+      {
+       "id": "3f727e92eaf1",
+       "title": "开源模型全球下载破100亿次：真正的价值不是跑分，是让小团队用得起",
+       "summary": "工业和信息化部在2026年7月20日的国务院新闻办发布会上介绍，我国人工智能开源大模型全球累计下载量突破100亿次。 中国工信新闻网11月的综述进一步给出： 在模型聚合平台OpenRouter上，中国模型周调用量曾达119.1万亿词元，连续多周居全球首位；",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1119042215_122939139",
+       "imageUrl": "https://q8.itc.cn/images01/20261224/39cde0729e7146599ad2ad96537c09b4.jpeg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "模型",
+       "subcategory": "开源模型",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "433b43200579",
+       "title": "Kimi首款Flash模型发布！K3.2 Flash支持原生多模态与多Agent协作，输入仅2元",
+       "summary": "还记得12月中旬，科技圈还在纷纷猜测杨植麟是否会在年底连发两款模型？当时有爆料称K3.2已抵达最终检查点，大家还在疑惑“难道不该先出K3.1 Flash吗？” 今天，悬念彻底揭晓！月之暗面跳过了中间的等待，正式甩出年底王炸——Kimi首款Flash模型：Kimi K3.2 Flash 今日正式发布！",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118137096_130887",
+       "imageUrl": "https://q7.itc.cn/q_70/images03/20261222/de101b39d07a4ef2a39d560b98890730.png",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "模型",
+       "subcategory": "多模态模型",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "28cc8bc7b5e7",
+       "title": "GPT、Claude、Gemini同台竞技，最新成绩来了！",
+       "summary": "自从GPT-6 Astra在机器人操作任务中展现出不错的能力后，Claude、Gemini等主流大模型也相继加入具身智能领域的探索。 今年10月 ...",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261124A06DP600",
+       "imageUrl": "https://inews.gtimg.com/om_ls/O9EXCVpSDuj3M52yQdHV8uiPrK3YGgCymVUuSuQWT2kYsAA_330330/0",
+       "publishedAt": "2026-11-24",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "模型",
+       "subcategory": "闭源模型",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "AI互通",
+     "items": [
+      {
+       "id": "d8eb472aba24",
+       "title": "幂链AICS×某头部通信企业：构建MCP能力市场，打造AI+iPaaS可控开放的 ...",
+       "summary": "AI 时代，企业数字化转型正从 “信息化建设” 加速迈向 “智能化升级”。当大模型的通用能力逐步普及，企业 AI 落地的核心矛盾已悄然转变：不再是 “模型能力够不够强”，而是 “业务系统与 AI 能力如何安全、高效地衔接”。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118232805_121459451",
+       "imageUrl": "https://q5.itc.cn/images01/20261222/ceff7273635c40f9b864ddf16ff5a694.jpeg",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": true,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI互通",
+       "subcategory": "MCP",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "5d4377a60af0",
+       "title": "智能体工具调用越权风险，OWASP与MITRE技术依据怎么用",
+       "summary": "随着企业通过 MCP（Model Context Protocol）和 Function Calling 将大模型连接到数据库、文件系统、邮件系统及内部业务 API，智能体的能力边界已经从信息生成扩展到业务操作。这也带来了一个新的安全问题。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118069231_585328",
+       "imageUrl": "",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI互通",
+       "subcategory": "API与工具调用",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "d3b791a1d897",
+       "title": "AI智能体迎来“互联互通”时刻：英伟达、微软、OpenAI联合签署互 ...",
+       "summary": "当地时间12月7日，英伟达、微软、OpenAI与协同办公软件公司Notion联合发布公开信，宣布成立“可互操作上下文”（Interoperable Context）工作组，承诺扩大对一揽子新标准与既有标准的支持，让不同厂商的AI智能体之间能够共享数据与上下文。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261208A06NBM00",
+       "imageUrl": "https://inews.gtimg.com/om_ls/OTplhXt-aqmlHghyfP0FyBq66tZ7n4w23sJY4auJfCK08AA_330330/0",
+       "publishedAt": "2026-12-08",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI互通",
+       "subcategory": "Agent互通",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "AI小技巧",
+     "items": [
+      {
+       "id": "7154c7df47f2",
+       "title": "OpenAI Voyager项目：GPT-Ada模型动画创作新突破",
+       "summary": "在人工智能快速发展的背景下，OpenAI于12月24日正式发布了其最新的动画技术预览，展示了Voyager项目中GPT-Ada模型在动画创作方面的强大能力。该技术的推出不仅展示了AI在创意领域的潜力，也为动画制作行业带来了前所未有的变革。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118999246_122066678",
+       "imageUrl": "",
+       "publishedAt": "2026-12-24",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI小技巧",
+       "subcategory": "创作技巧",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "fb12145a33e4",
+       "title": "AI 工具越来越便宜，为什么你做内容还是没效率？本周 AI 变化值得关注",
+       "summary": "摘要： 从海外模型升级到国内模型降价，再到 AI 视频进入专业片场，AI 正在降低内容生产门槛。但工具越来越强，为什么有些企业依然无法提高效率？内容创作者又该如何保持竞争力？本周三条行业动态，带你看懂 AI 变化背后的实际影响。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118633364_123035318",
+       "imageUrl": "https://q2.itc.cn/images01/20261223/54ba5595d3694d6591ec52b6fe2c1bb4.png",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI小技巧",
+       "subcategory": "效率技巧",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "b948fbbb6954",
+       "title": "遇到难题只会问AI？小心陷入“努力但低效”的误区 ｜#实用技能 ...",
+       "summary": "现在遇到难题，大家第一反应往往是打开ChatGPT或者类似的AI工具问个究竟。这确实方便，但最近一项针对学生的研究提醒我们：虽然AI能给你答案，但它并不总是那个最能帮你“学会”难题的帮手。很多人在使用AI时，往往会陷入一种“我查了、我看了，所以我就懂了”的错觉。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1108491658_122154728",
+       "imageUrl": "https://q5.itc.cn/q_70/images01/20260812/78eb299c2c774d399f455dde770f4fc6.png",
+       "publishedAt": "2026-11-30",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "AI小技巧",
+       "subcategory": "学习技巧",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "数据链路",
+     "items": [
+      {
+       "id": "79a115ef6c40",
+       "title": "视频理解新基准VIKON揭示大模型的真实局限",
+       "summary": "在人工智能快速发展的今天，视频理解能力成为了多模态技术的重要指标。然而，随着研究的深入，令人震惊的结果浮出水面：即便是当前最先进的视频大语言模型，在新推出的VIKON基准上，准确率也仅有56%，与人类的91%相差近35个百分点。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1116257767_122004016",
+       "imageUrl": "",
+       "publishedAt": "2026-12-17",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "数据链路",
+       "subcategory": "评估与观测",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "20db0aaeb8fe",
+       "title": "RAG 知识库实践：工具本身解决不了资料治理难题",
+       "summary": "最近在一些数字化沙龙上，不少从业者都在聊私有文档大模型落地踩过的坑。很多团队兴冲冲上线知识库类 AI，期待它一站式解决内部资料查询难题，最后却发现效果远达不到预期，千问千寻也是很多人拿来做实测验证的对象。 很多人对千问千寻的期待，是它可以自主梳理全部资料、自动甄别信息对错，给出可以直接使用的结论。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1114660614_121968121",
+       "imageUrl": "https://q3.itc.cn/images01/20261214/dbee5668adbd4b5cb717ab067aca7fc0.png",
+       "publishedAt": "2026-12-14",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "数据链路",
+       "subcategory": "RAG检索",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "3e575c565a05",
+       "title": "五一视界李熠：无本体数据将加速融入大模型训练",
+       "summary": "通用大模型厂商加快向物理世界拓展，正在改变具身智能产业的数据供需格局。 五一视界 创始人、董事长兼首席执行官李熠近日在接受上海证券报记者采访时表示， 无本体数据进入大模型训练环节，是2027年确定性较高的产业趋势 。相比仍处于不同商业化阶段的 机器人 应用场景，数据产业有望率先迎来规模化需求。",
+       "sourceName": "finance.eastmoney.com",
+       "sourceUrl": "https://finance.eastmoney.com/a/202612143954597289.html",
+       "imageUrl": "https://g1.dfcfw.com/g4/202106/20210618093603.png",
+       "publishedAt": "2026-12-14",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "ai",
+       "section": "AI",
+       "category": "数据链路",
+       "subcategory": "向量与数据处理",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "name": "健康",
+   "categories": [
+    {
+     "name": "美食",
+     "items": [
+      {
+       "id": "c087cd0d7be3",
+       "title": "中国人的“地中海饮食”！研究发现：肥胖风险降24%，心血管疾病 ...",
+       "summary": "想预防肥胖、高血压和心血管疾病，难道一定要吃西餐、照搬地中海饮食吗？其实，中国人自己的传统饮食可能就是健康密码！最新研究追踪数万名中国成年人发现，多吃鱼虾、豆制品、深色蔬菜和时令食材，少油、少盐、少加工，不仅与肥胖风险降低24%有关，严重心血管事件风险也降低22%。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118947839_121124573",
+       "imageUrl": "https://q4.itc.cn/q_70/images03/20261224/53a907666e274e0c9e62dbc5a5f16b8d.jpeg",
+       "publishedAt": "2026-12-24",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "美食",
+       "subcategory": "营养饮食",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "49d351e5efb5",
+       "title": "四季时令食材怎么挑？香椿、春笋、西瓜、螃蟹、莲藕、羊肉挑对才鲜",
+       "summary": "你是否曾经在市场上选购食材时感到迷茫？面对琳琅满目的新鲜蔬果，如何才能挑选到最优质的食材呢？尤其是在不同的季节，食材的风味和营养价值都有所不同，掌握挑选的技巧，不仅能提升家庭餐桌的美味，也能让我们在饮食上更加健康。 🍃 春天的味道：香椿与荠菜 春天是万物复苏的季节，香椿和荠菜是春季的代表性食材。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118613252_121912641",
+       "imageUrl": "https://engap-spider-pic-1308798810.cos.ap-beijing.myqcloud.com/pic/prod/2026-12-10/-1135989186.jpg",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "美食",
+       "subcategory": "时令食材",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "24fc95bf89fb",
+       "title": "健康低脂！华中农业大学推出 “狮山健康餐”",
+       "summary": "为响应国家“全谷物行动计划”和“体重管理年”行动，4月8日起，华中农业大学在食堂创新推出“狮山健康餐”，这是该校继去年推出“地中海饮食”套餐后，在“轻烹饪、轻负担、轻生活”校园健康饮食范式方面作出的又一探索。 狮山健康餐包含三款套餐 ...",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20250410A04AD700",
+       "imageUrl": "https://inews.gtimg.com/om_ls/Ot6uOiibA7OnIDUym5sFfWhavkCknAXm1En3TWED8Xu3AAA_330330/0",
+       "publishedAt": "2025-04-10",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "美食",
+       "subcategory": "健康食谱",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "身体",
+     "items": [
+      {
+       "id": "1a9d5ad5d3aa",
+       "title": "健康科普丨办公室一族每天运动半小时，可能不如多干这件事，只需2 ...",
+       "summary": "是不是也这样想，“每天久坐办公，要运动半小时抵消伤害”？但一项研究正在“打脸”这种错觉：每天运动半小时，可能还不如每20分钟起身走走！ 白天长时间坐着，再卖力的运动对健康也可能事倍功半。研究发现，真正改写代谢命运的，或许不是单次运动有多猛，而是你多频繁地“打断”屁股黏椅子的状态——只需2分钟。",
+       "sourceName": "搜狐",
+       "sourceUrl": "https://www.sohu.com/a/1118839703_121106832",
+       "imageUrl": "https://q3.itc.cn/q_70/images03/20261223/e7e23634b4cb42118d010d3678a4c59d.png",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "身体",
+       "subcategory": "运动健身",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "fc7f13627aa4",
+       "title": "体态修复 12 个练习｜练习⑧：髋部拉伸，改善髋旋转受限",
+       "summary": "系列连载：12 套零器械体态修复练习，每日 15 分钟体态保养。前面完成①身体变速箱、②颈椎屈伸、③胸椎旋转、④背阔肌动态拉伸、⑤体侧屈、⑥麦肯锡伸展、⑦髂腰肌全向拉伸；本篇带来练习⑧：髋部拉伸，针对髋关节内旋、外旋肌群，改善髋部弹响、股骨‑髋臼撞击带来的不适。",
+       "sourceName": "腾讯新闻",
+       "sourceUrl": "https://news.qq.com/rain/a/20261223A0EHPG00",
+       "imageUrl": "https://inews.gtimg.com/om_ls/Opwml-WzV5-mE13JMk_iwgMU6Bq7WYp6RuDWO7_bzHZIsAA_330330/0",
+       "publishedAt": "2026-12-23",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "身体",
+       "subcategory": "体态拉伸",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "730f89b22cb6",
+       "title": "这3种常见睡眠习惯 可能会让大脑悄悄老化",
+       "summary": "【大纪元2026年12月22日讯】（大纪元记者陈俊村报导）虽然人们随着年龄的增长，大脑会自然地老化，但有些生活方式却可能加剧老化。最近就有研究发现，3种常见的睡眠习惯可能会让大脑悄悄老化。如果人们能改善睡眠品质，或许有助于延缓大脑老化对健康的影响。",
+       "sourceName": "大纪元",
+       "sourceUrl": "https://www.epochtimes.com/gb/26/12/22/n14911951.htm",
+       "imageUrl": "https://i.epochtimes.com/assets/uploads/2017/02/DJY_FB_DefaultImage2017.jpg",
+       "publishedAt": "2026-12-22",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "身体",
+       "subcategory": "睡眠恢复",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "name": "心理",
+     "items": [
+      {
+       "id": "7700a8ffeeeb",
+       "title": "未成年人心理健康主题活动走进沟疏学校",
+       "summary": "12月14日下午，惠来县文明办、县卫生健康局、前詹镇新时代文明实践所联合在前詹镇沟疏学校开展“文明实践润心灵 阳光护航助成长”未成年人心理健康主题活动。 活动邀请惠来县康宁医院院长欧雷刚作心理健康专题辅导。",
+       "sourceName": "网易",
+       "sourceUrl": "https://m.163.com/local/article/LEBJLI9204179HUU.html",
+       "imageUrl": "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1217%2F0b400efbj00tq65t50021c000u000gwc.jpg&thumbnail=750x2147483647&quality=75&type=jpg",
+       "publishedAt": "2026-12-17",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "心理",
+       "subcategory": "情绪调节",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "94a0721ddfc2",
+       "title": "整合正念、沉浸式VR放松与CBT的性心理咨询对PCOS不孕女性性功能、性 ...",
+       "summary": "背景：患有多囊卵巢综合征（polycystic ovary syndrome，PCOS）的不孕女性在激素、心理与关系层面承受叠加负担，其性功能易受损，而针对该人群整合心理与性健康的干预证据有限。目的：研究人员评估一项为期8次、联合正念、放松导向的虚拟现实（vi 背景：患有多 ...",
+       "sourceName": "生物探索",
+       "sourceUrl": "https://www.ebiotrade.com/newsf/2026-11/20261115082434159.htm",
+       "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+       "publishedAt": "2026-11-15",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "心理",
+       "subcategory": "正念放松",
+       "archivedDate": "2026-12-24"
+      },
+      {
+       "id": "fe225dbd2f08",
+       "title": "觉知作为正念核心组分通过冲突监控降低青少年心理压力：多方法 ...",
+       "summary": "本研究通过横断面调查、随机对照试验及观察性研究，首次系统验证正念的觉知（awareness）组分比接纳（acceptance）更能有效降低青少年心理压力，并揭示冲突监控（conflict monitoring）的关键中介作用，为开发针对青少年的正念减压方案（MBSR）提供了理论依据和 ...",
+       "sourceName": "生物探索",
+       "sourceUrl": "https://www.ebiotrade.com/newsf/2025-10/20251004082736382.htm",
+       "imageUrl": "https://news.ebiotrade.com/QR_ebiotrade.jpg",
+       "publishedAt": "2025-10-04",
+       "dateKnown": true,
+       "excerptOnly": false,
+       "sectionId": "health",
+       "section": "健康",
+       "category": "心理",
+       "subcategory": "压力管理",
+       "archivedDate": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

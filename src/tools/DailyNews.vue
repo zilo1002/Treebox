@@ -17,119 +17,237 @@
       </button>
     </div>
 
-    <div v-if="loading && !data" class="dn-state">正在加载今日资讯…</div>
-    <div v-else-if="error && !data" class="dn-state dn-error">
+    <!-- 每日 / 本周整理 / 收藏 -->
+    <div class="dn-modes">
+      <button :class="{ active: mode === 'daily' }" @click="mode = 'daily'">每日资讯</button>
+      <button :class="{ active: mode === 'weekly' }" @click="mode = 'weekly'">
+        本周整理<span v-if="weekly" class="dn-tab-count">{{ weekly.totals.items }}</span>
+      </button>
+      <button :class="{ active: mode === 'favorites' }" @click="mode = 'favorites'">
+        ★ 收藏<span class="dn-tab-count">{{ favorites.length }}</span>
+      </button>
+    </div>
+
+    <p v-if="favError" class="dn-short-note">⚠️ {{ favError }}</p>
+
+    <div v-if="loading && !data && mode !== 'favorites'" class="dn-state">正在加载今日资讯…</div>
+    <div v-else-if="error && !data && mode !== 'favorites'" class="dn-state dn-error">
       <p>资讯数据没加载出来（{{ error }}）。</p>
       <p>可能是网络问题，或者今天的数据还没生成。</p>
       <button class="dn-retry" @click="load">再试一次</button>
     </div>
 
-    <template v-if="data">
-      <!-- 三大区 -->
-      <div class="dn-tabs">
-        <button v-for="sec in data.sections" :key="sec.id"
-          :class="{ active: sec.id === sectionId }"
-          @click="selectSection(sec.id)">
-          {{ sec.name }}<span class="dn-tab-count">{{ sectionCount(sec) }}</span>
-        </button>
+    <!-- 每日 / 本周 -->
+    <template v-if="data && mode !== 'favorites'">
+      <p v-if="mode === 'weekly' && weekly" class="dn-meta dn-weekly-meta">
+        覆盖 {{ weekly.range.from }} ~ {{ weekly.range.to }}（归档 {{ weekly.range.days }} 天）
+        <span v-if="weekly.range.accumulating">· 数据积累中，满 7 天后为完整一周</span>
+        · 按新鲜度/有图/原文完整选条，每子分类最多 1 条
+      </p>
+      <div v-if="mode === 'weekly' && !weekly" class="dn-state">
+        本周整理还没生成，明天爬虫跑完后自动出现。
       </div>
 
-      <!-- 大类筛选 -->
-      <div class="dn-chips">
-        <button :class="{ active: catName === '全部' }" @click="selectCat('全部')">全部</button>
-        <button v-for="cat in section.categories" :key="cat.name"
-          :class="{ active: catName === cat.name }"
-          @click="selectCat(cat.name)">{{ cat.name }}</button>
-      </div>
+      <template v-else>
+        <!-- 三大区 -->
+        <div class="dn-tabs">
+          <button v-for="sec in modeSections" :key="sec.id"
+            :class="{ active: sec.id === sectionId }"
+            @click="selectSection(sec.id)">
+            {{ sec.name }}<span class="dn-tab-count">{{ sectionCount(sec) }}</span>
+          </button>
+        </div>
 
-      <!-- 子分类筛选：全部呈现，不轮换 -->
-      <div class="dn-chips dn-chips-sub">
-        <button :class="{ active: subName === '全部' }" @click="subName = '全部'">全部子分类</button>
-        <button v-for="sub in visibleSubs" :key="sub.cat + '/' + sub.name"
-          :class="{ active: subName === sub.name && catName === sub.cat, short: sub.short }"
-          @click="selectSub(sub)">
-          {{ sub.name }} {{ sub.count }}/{{ sub.target }}{{ sub.short ? ' ·不足' : '' }}
-        </button>
-      </div>
+        <!-- 大类筛选 -->
+        <div class="dn-chips">
+          <button :class="{ active: catName === '全部' }" @click="selectCat('全部')">全部</button>
+          <button v-for="cat in section.categories" :key="cat.name"
+            :class="{ active: catName === cat.name }"
+            @click="selectCat(cat.name)">{{ cat.name }}</button>
+        </div>
 
-      <p v-if="selectedShortNote" class="dn-short-note">⚠️ {{ selectedShortNote }}，没拿编的内容凑数。</p>
+        <!-- 子分类筛选：全部呈现，不轮换（仅每日） -->
+        <div v-if="mode === 'daily'" class="dn-chips dn-chips-sub">
+          <button :class="{ active: subName === '全部' }" @click="subName = '全部'">全部子分类</button>
+          <button v-for="sub in visibleSubs" :key="sub.cat + '/' + sub.name"
+            :class="{ active: subName === sub.name && catName === sub.cat, short: sub.short }"
+            @click="selectSub(sub)">
+            {{ sub.name }} {{ sub.count }}/{{ sub.target }}{{ sub.short ? ' ·不足' : '' }}
+          </button>
+        </div>
 
-      <div v-if="!items.length" class="dn-state">这个分类今天没有抓到条目，已标注来源不足。</div>
-
-      <div class="dn-grid">
-        <article v-for="it in items" :key="it.id" class="dn-card"
-          :class="{ flipped: flipped.has(it.id) }"
-          role="button" tabindex="0"
-          @click="toggle(it.id)" @keyup.enter="toggle(it.id)">
-          <div class="dn-card-inner">
-            <!-- 正面：总结 -->
-            <div class="dn-face dn-front">
-              <div v-if="sectionId === 'fashion'" class="dn-imgwrap">
-                <img v-if="it.imageUrl && !imgErr.has(it.id)" :src="it.imageUrl"
-                  :alt="it.title" loading="lazy" referrerpolicy="no-referrer"
-                  @error="imgErr.add(it.id)" />
-                <div v-else class="dn-imgfallback">{{ it.sub }}</div>
-              </div>
-              <div class="dn-body">
-                <div class="dn-tags">
-                  <span class="dn-tag">{{ it.cat }} · {{ it.sub }}</span>
-                  <span class="dn-fresh">{{ freshness(it) }}</span>
-                </div>
-                <h3>{{ it.title }}</h3>
-                <p class="dn-summary">{{ it.summary }}</p>
-                <div class="dn-foot">
-                  <span>{{ it.sourceName }} · {{ it.publishedAt }}</span>
-                  <span class="dn-flip-hint">点卡片看原文 ↻</span>
-                </div>
-              </div>
-            </div>
-            <!-- 背面：原文 -->
-            <div class="dn-face dn-back">
-              <div class="dn-back-head">
-                <strong>{{ it.excerptOnly ? '原文节选' : '原文' }}</strong>
-                <span>{{ it.sourceName }} · {{ it.publishedAt }} · {{ freshness(it) }}</span>
-              </div>
-              <div class="dn-original" @click.stop @touchmove.stop>
-                <p v-for="(para, i) in it.original.split('\n\n')" :key="i">{{ para }}</p>
-              </div>
-              <div class="dn-foot">
-                <a :href="it.sourceUrl" target="_blank" rel="noopener noreferrer" @click.stop>
-                  出处原文链接
-                </a>
-                <span class="dn-flip-hint">点卡片翻回 ↻</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <p class="dn-generated">数据生成于 {{ data.generatedAt }}（{{ data.timezone }}），爬虫自动抓取，来源与日期见每张卡。</p>
+        <p v-if="mode === 'daily' && selectedShortNote" class="dn-short-note">
+          ⚠️ {{ selectedShortNote }}，没拿编的内容凑数。
+        </p>
+        <div v-if="!items.length" class="dn-state">这个分类没有条目。</div>
+        <div class="dn-grid">
+          <NewsCard v-for="it in items" :key="mode + it.id" :it="it" />
+        </div>
+      </template>
     </template>
+
+    <!-- 收藏 -->
+    <template v-if="mode === 'favorites'">
+      <p class="dn-meta dn-weekly-meta">
+        收藏存在本机浏览器，整卡保存，每日/每周刷新不会删；清浏览器数据会删。
+      </p>
+      <div class="dn-chips">
+        <button :class="{ active: favFilter === 'all' }" @click="favFilter = 'all'">
+          全部 {{ favorites.length }}
+        </button>
+        <button v-for="name in favCustomCats" :key="'c' + name"
+          :class="{ active: favFilter === 'custom:' + name }"
+          @click="favFilter = 'custom:' + name">
+          📁 {{ name }} {{ favCount('custom:' + name) }}
+        </button>
+        <button v-for="name in favOrigCats" :key="'o' + name"
+          :class="{ active: favFilter === 'orig:' + name }"
+          @click="favFilter = 'orig:' + name">
+          {{ name }} {{ favCount('orig:' + name) }}
+        </button>
+      </div>
+      <div class="dn-fav-newcat">
+        <input v-model.trim="newCatName" placeholder="新建收藏分类，如：想细看"
+          maxlength="20" @keyup.enter="addCustomCat" />
+        <button class="dn-retry" @click="addCustomCat">新建分类</button>
+      </div>
+      <div v-if="!favItems.length" class="dn-state">
+        还没有收藏。看到想留的卡片，点卡片右上角的 ☆ 就能收藏，刷新也不会没。
+      </div>
+      <div class="dn-grid">
+        <NewsCard v-for="it in favItems" :key="'fav' + it.id" :it="it" />
+      </div>
+    </template>
+
+    <p v-if="data && mode !== 'favorites'" class="dn-generated">
+      数据生成于 {{ data.generatedAt }}（{{ data.timezone }}），爬虫自动抓取，来源与日期见每张卡。
+    </p>
+
+    <!-- 图片放大 -->
+    <div v-if="lightbox" class="dn-lightbox" @click="lightbox = null">
+      <button class="dn-lightbox-close" @click.stop="lightbox = null">✕</button>
+      <img :src="lightbox.imageUrl" :alt="lightbox.title" referrerpolicy="no-referrer" @click.stop />
+      <p class="dn-lightbox-cap">{{ lightbox.title }} · {{ lightbox.sourceName }}</p>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({ tool: { type: Object, default: null } })
 
 const data = ref(null)
+const weekly = ref(null)
 const loading = ref(false)
 const error = ref('')
+const mode = ref('daily')
 const sectionId = ref(props.tool?.view || 'fashion')
 const catName = ref('全部')
 const subName = ref('全部')
 const flipped = ref(new Set())
 const imgErr = ref(new Set())
+const lightbox = ref(null)
+const favError = ref('')
 
+/* ---------- 收藏：localStorage 整卡快照，刷新/部署不删 ---------- */
+const FAV_KEY = 'treebox-daily-favorites-v1'
+const favorites = ref([])
+const favCustomCats = ref([])
+const favFilter = ref('all')
+const newCatName = ref('')
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY)
+    if (!raw) return
+    const parsed = JSON.parse(raw)
+    favorites.value = Array.isArray(parsed.items) ? parsed.items : []
+    favCustomCats.value = Array.isArray(parsed.categories) ? parsed.categories : []
+  } catch { /* 本地数据损坏时从空开始，不影响浏览 */ }
+}
+function saveFavorites() {
+  favError.value = ''
+  const payload = () => JSON.stringify({
+    items: favorites.value, categories: favCustomCats.value,
+  })
+  try {
+    localStorage.setItem(FAV_KEY, payload())
+  } catch {
+    // 容量不够：把收藏原文截短再存，不静默丢失
+    favorites.value = favorites.value.map(f => ({
+      ...f, original: (f.original || '').slice(0, 1500),
+    }))
+    try {
+      localStorage.setItem(FAV_KEY, payload())
+      favError.value = '浏览器存储空间紧张，已把收藏原文截短保存。'
+    } catch {
+      favError.value = '收藏没存上：浏览器存储已满，删几条旧收藏再试。'
+    }
+  }
+}
+const favIds = computed(() => new Set(favorites.value.map(f => f.id)))
+function toggleFav(it) {
+  if (favIds.value.has(it.id)) {
+    favorites.value = favorites.value.filter(f => f.id !== it.id)
+  } else {
+    favorites.value = [{
+      id: it.id, title: it.title, summary: it.summary,
+      original: it.original || '', excerptOnly: !!it.excerptOnly,
+      archiveOnly: !!it.archiveOnly,
+      sourceName: it.sourceName, sourceUrl: it.sourceUrl,
+      imageUrl: it.imageUrl || '', publishedAt: it.publishedAt,
+      dateKnown: it.dateKnown, secName: it.secName, cat: it.cat,
+      sub: it.sub, favCategory: '', savedAt: new Date().toISOString(),
+    }, ...favorites.value]
+  }
+  saveFavorites()
+}
+function addCustomCat() {
+  const name = newCatName.value
+  if (!name) return
+  if (!favCustomCats.value.includes(name)) {
+    favCustomCats.value = [...favCustomCats.value, name]
+    saveFavorites()
+  }
+  newCatName.value = ''
+  favFilter.value = 'custom:' + name
+}
+function moveFav(it, cat) {
+  favorites.value = favorites.value.map(f =>
+    f.id === it.id ? { ...f, favCategory: cat } : f)
+  saveFavorites()
+}
+const favOrigCats = computed(() =>
+  [...new Set(favorites.value.map(f => `${f.secName}·${f.cat}`))])
+function favCount(filter) {
+  return favorites.value.filter(f => matchFav(f, filter)).length
+}
+function matchFav(f, filter) {
+  if (filter === 'all') return true
+  if (filter.startsWith('custom:')) return f.favCategory === filter.slice(7)
+  if (filter.startsWith('orig:')) return `${f.secName}·${f.cat}` === filter.slice(5)
+  return true
+}
+const favItems = computed(() =>
+  favorites.value.filter(f => matchFav(f, favFilter.value)))
+
+/* ---------- 数据加载 ---------- */
 async function load() {
   loading.value = true
   error.value = ''
   try {
-    const url = `${import.meta.env.BASE_URL}data/daily.json?t=${Date.now()}`
-    const res = await fetch(url, { cache: 'no-store' })
+    const base = import.meta.env.BASE_URL
+    const res = await fetch(`${base}data/daily.json?t=${Date.now()}`, { cache: 'no-store' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     data.value = await res.json()
+    weekly.value = data.value.weekly || null
+    if (!weekly.value) {
+      try {
+        const w = await fetch(`${base}data/weekly.json?t=${Date.now()}`, { cache: 'no-store' })
+        if (w.ok) weekly.value = await w.json()
+      } catch { /* 本周整理还没生成时保持空 */ }
+    }
     if (!data.value.sections?.some(s => s.id === sectionId.value)) {
       sectionId.value = data.value.sections[0].id
     }
@@ -139,32 +257,66 @@ async function load() {
     loading.value = false
   }
 }
-onMounted(load)
+function onKey(e) { if (e.key === 'Escape') lightbox.value = null }
+onMounted(() => { loadFavorites(); load(); window.addEventListener('keydown', onKey) })
+onUnmounted(() => window.removeEventListener('keydown', onKey))
 
+/* ---------- 每日 / 本周列表 ---------- */
+const modeSections = computed(() =>
+  mode.value === 'weekly' ? (weekly.value?.sections || []) : (data.value?.sections || []))
 const section = computed(() =>
-  data.value?.sections.find(s => s.id === sectionId.value) || data.value?.sections[0])
+  modeSections.value.find(s => s.id === sectionId.value) || modeSections.value[0])
 
 function sectionCount(sec) {
   return sec.categories.reduce((n, c) =>
-    n + c.subcategories.reduce((m, s) => m + s.count, 0), 0)
+    n + (c.subcategories
+      ? c.subcategories.reduce((m, s) => m + s.count, 0)
+      : (c.items?.length || 0)), 0)
 }
 
 const visibleSubs = computed(() => {
-  if (!section.value) return []
+  if (!section.value?.categories[0]?.subcategories) return []
   const cats = catName.value === '全部'
     ? section.value.categories
     : section.value.categories.filter(c => c.name === catName.value)
   return cats.flatMap(c => c.subcategories.map(s => ({ ...s, cat: c.name })))
 })
 
+// 今日条目原文索引：本周归档条目若还是今日的，背面可读全文
+const todayOriginal = computed(() => {
+  const map = new Map()
+  for (const sec of data.value?.sections || [])
+    for (const cat of sec.categories)
+      for (const sub of cat.subcategories)
+        for (const it of sub.items) map.set(it.id, it)
+  return map
+})
+
 const items = computed(() => {
   if (!section.value) return []
   const out = []
+  if (mode.value === 'weekly') {
+    for (const cat of section.value.categories) {
+      if (catName.value !== '全部' && cat.name !== catName.value) continue
+      for (const it of cat.items) {
+        const today = todayOriginal.value.get(it.id)
+        out.push({
+          ...it, secName: section.value.name, cat: cat.name, sub: it.subcategory,
+          original: today?.original || '',
+          excerptOnly: today ? today.excerptOnly : true,
+          archiveOnly: !today,
+        })
+      }
+    }
+    return out
+  }
   for (const cat of section.value.categories) {
     if (catName.value !== '全部' && cat.name !== catName.value) continue
     for (const sub of cat.subcategories) {
       if (subName.value !== '全部' && sub.name !== subName.value) continue
-      for (const it of sub.items) out.push({ ...it, cat: cat.name, sub: sub.name })
+      for (const it of sub.items) {
+        out.push({ ...it, secName: section.value.name, cat: cat.name, sub: sub.name })
+      }
     }
   }
   return out
@@ -206,9 +358,95 @@ function freshness(it) {
   if (days < 365) return `${Math.floor(days / 30)} 个月前`
   return `${Math.floor(days / 365)} 年前`
 }
+
+/* ---------- 卡片组件（三处共用） ---------- */
+const NewsCard = defineComponent({
+  props: { it: { type: Object, required: true } },
+  setup(p) {
+    return () => {
+      const it = p.it
+      const hasImg = it.imageUrl && !imgErr.value.has(it.id)
+      const backText = it.original || it.summary || ''
+      const backLabel = it.archiveOnly
+        ? '归档条目 · 总结（全文见出处）'
+        : (it.excerptOnly ? '原文节选' : '原文')
+      return h('article', {
+        class: ['dn-card', { flipped: flipped.value.has(it.id) }],
+        role: 'button', tabindex: 0,
+        onClick: () => toggle(it.id),
+        onKeyup: e => { if (e.key === 'Enter') toggle(it.id) },
+      }, [
+        h('div', { class: 'dn-card-inner' }, [
+          h('div', { class: 'dn-face dn-front' }, [
+            hasImg
+              ? h('div', { class: 'dn-imgwrap' }, [
+                  h('img', {
+                    src: it.imageUrl, alt: it.title, loading: 'lazy',
+                    referrerpolicy: 'no-referrer', title: '点击放大',
+                    onError: () => imgErr.value.add(it.id),
+                    onClick: e => { e.stopPropagation(); lightbox.value = it },
+                  }),
+                ])
+              : (it.secName === '时尚'
+                  ? h('div', { class: 'dn-imgwrap' }, [
+                      h('div', { class: 'dn-imgfallback' }, it.sub),
+                    ])
+                  : null),
+            h('button', {
+              class: ['dn-fav-btn', { on: favIds.value.has(it.id) }],
+              title: favIds.value.has(it.id) ? '取消收藏' : '收藏，刷新不删',
+              onClick: e => { e.stopPropagation(); toggleFav(it) },
+            }, favIds.value.has(it.id) ? '★' : '☆'),
+            h('div', { class: 'dn-body' }, [
+              h('div', { class: 'dn-tags' }, [
+                h('span', { class: 'dn-tag' },
+                  `${it.cat} · ${it.sub}${it.favCategory ? ' · 📁' + it.favCategory : ''}`),
+                h('span', { class: 'dn-fresh' }, freshness(it)),
+              ]),
+              h('h3', it.title),
+              h('p', { class: 'dn-summary' }, it.summary),
+              h('div', { class: 'dn-foot' }, [
+                h('span', `${it.sourceName} · ${it.publishedAt}`),
+                mode.value === 'favorites'
+                  ? h('select', {
+                      class: 'dn-fav-move', value: it.favCategory || '',
+                      onClick: e => e.stopPropagation(),
+                      onChange: e => moveFav(it, e.target.value),
+                    }, [
+                      h('option', { value: '' }, '移到分类…'),
+                      ...favCustomCats.value.map(name =>
+                        h('option', { value: name }, '📁 ' + name)),
+                    ])
+                  : h('span', { class: 'dn-flip-hint' }, '点卡片看原文 ↻'),
+              ]),
+            ]),
+          ]),
+          h('div', { class: 'dn-face dn-back' }, [
+            h('div', { class: 'dn-back-head' }, [
+              h('strong', backLabel),
+              h('span', `${it.sourceName} · ${it.publishedAt} · ${freshness(it)}`),
+            ]),
+            h('div', {
+              class: 'dn-original',
+              onClick: e => e.stopPropagation(),
+              onTouchmove: e => e.stopPropagation(),
+            }, backText.split('\n\n').map((para, i) => h('p', { key: i }, para))),
+            h('div', { class: 'dn-foot' }, [
+              h('a', {
+                href: it.sourceUrl, target: '_blank', rel: 'noopener noreferrer',
+                onClick: e => e.stopPropagation(),
+              }, '出处原文链接'),
+              h('span', { class: 'dn-flip-hint' }, '点卡片翻回 ↻'),
+            ]),
+          ]),
+        ]),
+      ])
+    }
+  },
+})
 </script>
 
-<style scoped>
+<style>
 .daily-news { max-width: 960px; margin: 0 auto; }
 .dn-head {
   display: flex; align-items: flex-start; justify-content: space-between;
@@ -216,6 +454,7 @@ function freshness(it) {
 }
 .dn-head h2 { font-size: 1.25rem; color: var(--text-primary); }
 .dn-meta { font-size: 0.8125rem; color: var(--text-tertiary); margin-top: 4px; }
+.dn-weekly-meta { margin: 0 2px 10px; line-height: 1.6; }
 .dn-retry {
   flex: none; padding: 7px 14px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--border); background: var(--bg-raised);
@@ -229,6 +468,14 @@ function freshness(it) {
 }
 .dn-error { color: var(--text-secondary); }
 .dn-error .dn-retry { margin-top: 10px; }
+
+.dn-modes { display: flex; gap: 8px; margin-bottom: 12px; }
+.dn-modes button {
+  flex: 1; padding: 9px 6px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--accent, #356B57); background: transparent;
+  color: var(--accent, #356B57); font-size: 0.9rem; font-weight: 600;
+}
+.dn-modes button.active { background: var(--accent, #356B57); color: #FAFBF7; }
 
 .dn-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .dn-tabs button {
@@ -257,13 +504,16 @@ function freshness(it) {
   font-weight: 600;
 }
 .dn-chips button.short { color: #B4652A; }
-.dn-short-note {
-  font-size: 0.8125rem; color: #B4652A; margin: 6px 2px 10px;
+.dn-short-note { font-size: 0.8125rem; color: #B4652A; margin: 6px 2px 10px; }
+
+.dn-fav-newcat { display: flex; gap: 8px; margin: 6px 0 4px; }
+.dn-fav-newcat input {
+  flex: 1; min-width: 0; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg-raised);
+  color: var(--text-primary); font-size: 0.85rem;
 }
 
-.dn-grid {
-  display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px;
-}
+.dn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
 @media (min-width: 640px) { .dn-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .dn-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -283,17 +533,32 @@ function freshness(it) {
 }
 .dn-back { transform: rotateY(180deg); padding: 14px; }
 
-.dn-imgwrap { flex: none; height: 150px; background: var(--bg-muted, #EEF3EC); }
-.dn-imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dn-imgwrap { flex: none; height: 140px; background: var(--bg-muted, #EEF3EC); }
+.dn-imgwrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  cursor: zoom-in;
+}
 .dn-imgfallback {
   height: 100%; display: flex; align-items: center; justify-content: center;
   color: var(--accent, #356B57); font-size: 1.05rem; letter-spacing: 0.35em;
   background: linear-gradient(150deg, var(--bg-muted, #EEF3EC), var(--bg-raised, #FAFBF7));
 }
+.dn-fav-btn {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--border); background: rgba(250, 251, 247, 0.92);
+  color: #B4652A; font-size: 1.05rem; line-height: 1;
+}
+.dn-fav-btn.on { color: #D97706; border-color: #D97706; }
+.dn-fav-move {
+  max-width: 46%; font-size: 0.75rem; color: var(--accent, #356B57);
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg-raised); padding: 2px 6px;
+}
 .dn-body { flex: 1; display: flex; flex-direction: column; padding: 12px 14px; min-height: 0; }
 .dn-tags {
   display: flex; justify-content: space-between; gap: 8px;
-  font-size: 0.75rem; margin-bottom: 6px;
+  font-size: 0.75rem; margin-bottom: 6px; padding-right: 36px;
 }
 .dn-tag { color: var(--accent, #356B57); font-weight: 600; }
 .dn-fresh { color: var(--text-tertiary); flex: none; }
@@ -310,7 +575,7 @@ function freshness(it) {
 }
 .dn-foot {
   margin-top: auto; padding-top: 9px;
-  display: flex; justify-content: space-between; gap: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
   font-size: 0.75rem; color: var(--text-tertiary);
 }
 .dn-foot a { color: var(--accent, #356B57); text-decoration: none; }
@@ -331,5 +596,26 @@ function freshness(it) {
 .dn-generated {
   text-align: center; font-size: 0.75rem; color: var(--text-tertiary);
   margin: 16px 0 4px;
+}
+
+.dn-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(20, 28, 23, 0.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; cursor: zoom-out;
+}
+.dn-lightbox img {
+  max-width: 96vw; max-height: 84vh; object-fit: contain;
+  border-radius: 8px; cursor: default;
+}
+.dn-lightbox-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35);
+  color: #fff; font-size: 1rem;
+}
+.dn-lightbox-cap {
+  color: #EEF3EC; font-size: 0.85rem; margin-top: 12px;
+  max-width: 92vw; text-align: center; line-height: 1.5;
 }
 </style>

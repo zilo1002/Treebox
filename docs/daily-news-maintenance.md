@@ -169,3 +169,9 @@ VPS 推送需要配好 GitHub 凭据（SSH key 或 token），且注意：
   `log.rounds` 是每子分类用了几轮。页面顶部也会显示数据日期和不足数量。
 - 页面打不开资讯时先看数据日期：日期是旧的说明定时没跑或额度用完，
   去 Actions 页看 `Daily News Crawl` 最近一次运行记录。
+
+## 本周整理、收藏与图片（1.1.7 起）
+
+- 本周整理由爬虫每次运行后自动生成（最近 7 天轻量归档选条，规则见规则文档第 9 节）。归档内嵌在 `public/data/daily.json` 的 `archive`/`weekly` 字段里，所以现有 workflow 只提交 daily.json 也能跨天积累，不用改 workflow；`archive.json`/`weekly.json` 是同内容独立文件，Actions 里生成后随构建部署，但不单独提交回仓库。
+- 收藏存在用户自己浏览器的 localStorage（键 `treebox-daily-favorites-v1`），不在仓库里；换浏览器/清数据会没，属正常。收藏可自建分类。
+- 图片提取顺序 og:image → twitter:image → image_src → 正文首图 → RSS 媒体图。只补今日无图条目的图：`python3 scripts/crawl_daily.py --backfill-images`（不重抓内容）。

@@ -16,7 +16,9 @@ Treebox 每日资讯爬虫（无付费 API，Python 标准库）。
   python3 scripts/crawl_daily.py            # 今天没跑完才跑
   python3 scripts/crawl_daily.py --force    # 强制重跑今天全部子分类
   python3 scripts/crawl_daily.py --only 绘画,秀场   # 只跑指定大类（调试）
-输出：public/data/daily.json
+输出：public/data/daily.json（内嵌最近7天轻量归档 archive 与本周整理 weekly，
+因为 Actions 只提交 daily.json，内嵌才能跨天积累；同时生成独立的
+public/data/archive.json 与 public/data/weekly.json 供查看）。
 """
 import argparse
 import concurrent.futures as cf
@@ -35,6 +37,9 @@ from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "public", "data", "daily.json")
+ARCHIVE_PATH = os.path.join(ROOT, "public", "data", "archive.json")
+WEEKLY_PATH = os.path.join(ROOT, "public", "data", "weekly.json")
+ARCHIVE_DAYS = 7
 TZ = dt.timezone(dt.timedelta(hours=8))  # Asia/Shanghai
 TARGET = 3
 MAX_ROUNDS = 3
@@ -216,6 +221,14 @@ def parse_rss(query):
         real_url = urllib.parse.unquote(m.group(1)) if m else link
         source = it.findtext("News:Source", default="", namespaces=ns) or ""
         image = it.findtext("News:Image", default="", namespaces=ns) or ""
+        if not image:
+            for tag in ("{http://search.yahoo.com/mrss/}content",
+                        "{http://search.yahoo.com/mrss/}thumbnail",
+                        "enclosure"):
+                el = it.find(tag)
+                if el is not None and el.get("url"):
+                    image = el.get("url")
+                    break
         if image.startswith("http://"):
             image = "https://" + image[7:]
         pub = None
@@ -235,6 +248,55 @@ def parse_rss(query):
     return items
 
 
+def _abs_image(src, base_url):
+    src = html.unescape((src or "").strip())
+    if not src or src.startswith("data:"):
+        return ""
+    if src.startswith("//"):
+        src = "https:" + src
+    src = urllib.parse.urljoin(base_url, src)
+    if not src.startswith("http"):
+        return ""
+    low = src.lower()
+    if any(x in low for x in ("logo", "icon", "avatar", "sprite",
+                              "qrcode", "qr_code", "placeholder",
+                              "blank.", "loading", "favicon")):
+        return ""
+    return src
+
+
+def extract_page_image(page, base_url):
+    """依次找 og:image / twitter:image / image_src / 正文首图。"""
+    patterns = [
+        r'property=["\']og:image(?::url)?["\'][^>]*content=["\']([^"\']+)',
+        r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image(?::url)?["\']',
+        r'name=["\']twitter:image(?::src)?["\'][^>]*content=["\']([^"\']+)',
+        r'content=["\']([^"\']+)["\'][^>]*name=["\']twitter:image(?::src)?["\']',
+        r'rel=["\']image_src["\'][^>]*href=["\']([^"\']+)',
+        r'itemprop=["\']image["\'][^>]*content=["\']([^"\']+)',
+    ]
+    for pat in patterns:
+        m = re.search(pat, page, re.I)
+        if m:
+            img = _abs_image(m.group(1), base_url)
+            if img:
+                return img
+    # 正文首图：跳过小图（宽高属性都小于 200 的）和装饰图
+    for tag in re.findall(r"<img\b[^>]*>", page, re.I):
+        src_m = (re.search(r'\bdata-(?:src|original|lazy-src)=["\']([^"\']+)', tag, re.I)
+                 or re.search(r'\bsrc=["\']([^"\']+)', tag, re.I))
+        if not src_m:
+            continue
+        w = re.search(r'\bwidth=["\']?(\d+)', tag, re.I)
+        h = re.search(r'\bheight=["\']?(\d+)', tag, re.I)
+        if w and h and int(w.group(1)) < 200 and int(h.group(1)) < 200:
+            continue
+        img = _abs_image(src_m.group(1), base_url)
+        if img and re.search(r"\.(jpe?g|png|webp|gif)(\?|$)", img, re.I):
+            return img
+    return ""
+
+
 def extract_article(url):
     """抓出版社原文页，提取正文段落与 og:image。失败返回 ('', '')。"""
     try:
@@ -243,14 +305,7 @@ def extract_article(url):
         return "", ""
     page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page,
                   flags=re.S | re.I)
-    og = ""
-    m = re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', page, re.I)
-    if not m:
-        m = re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', page, re.I)
-    if m:
-        og = html.unescape(m.group(1))
-        if og.startswith("//"):
-            og = "https:" + og
+    og = extract_page_image(page, url)
     paras, seen = [], set()
     for p in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S | re.I):
         t = clean_text(p)
@@ -386,6 +441,192 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
     return accepted, rounds_used
 
 
+# ---------------------------------------------------------------- 归档与本周整理
+def light_item(sec_id, sec_name, cat_name, sub_name, it):
+    """归档轻量条目：不存全文，避免仓库膨胀。"""
+    return {
+        "id": it["id"], "title": it["title"], "summary": it["summary"],
+        "sourceName": it["sourceName"], "sourceUrl": it["sourceUrl"],
+        "imageUrl": it.get("imageUrl", ""), "publishedAt": it["publishedAt"],
+        "dateKnown": it.get("dateKnown", False),
+        "excerptOnly": it.get("excerptOnly", False),
+        "sectionId": sec_id, "section": sec_name,
+        "category": cat_name, "subcategory": sub_name,
+    }
+
+
+def payload_light_items(payload):
+    out = []
+    for sec in payload.get("sections", []):
+        for cat in sec.get("categories", []):
+            for sub in cat.get("subcategories", []):
+                for it in sub.get("items", []):
+                    out.append(light_item(sec["id"], sec["name"],
+                                          cat["name"], sub["name"], it))
+    return out
+
+
+def load_archive(existing):
+    """优先独立 archive.json，其次 daily.json 内嵌归档（Actions 只提交后者）。"""
+    try:
+        with open(ARCHIVE_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list) and data:
+            return data
+    except Exception:
+        pass
+    if existing and isinstance(existing.get("archive"), list):
+        return existing["archive"]
+    return []
+
+
+def update_archive(existing, payload):
+    """把今日条目并入最近7天归档，超期自动清。返回归档列表。"""
+    today = dt.date.fromisoformat(payload["date"])
+    by_date = {}
+    for entry in load_archive(existing):
+        try:
+            d = dt.date.fromisoformat(entry["date"])
+        except Exception:
+            continue
+        if today - dt.timedelta(days=ARCHIVE_DAYS - 1) <= d <= today:
+            by_date[entry["date"]] = entry
+    by_date[payload["date"]] = {
+        "date": payload["date"],
+        "items": payload_light_items(payload),
+    }
+    return [by_date[d] for d in sorted(by_date)]
+
+
+def weekly_score(it, today):
+    """本周整理选条打分：新鲜度 > 有图 > 原文完整 > 总结充实。"""
+    score = 0
+    try:
+        age = (today - dt.date.fromisoformat(it["publishedAt"])).days
+    except Exception:
+        age = 999
+    if not it.get("dateKnown"):
+        score -= 10
+    elif age <= 3:
+        score += 50
+    elif age <= 7:
+        score += 35
+    elif age <= 14:
+        score += 20
+    elif age <= 90:
+        score += 8
+    elif age > 365:
+        score -= 20
+    if it.get("imageUrl"):
+        score += 15
+    if not it.get("excerptOnly"):
+        score += 10
+    score += min(len(it.get("summary", "")) // 30, 5)
+    return score
+
+
+def build_weekly(archive, payload, now):
+    """基于最近7天归档生成本周整理：每子分类最多1条，每大类设上限，去重。"""
+    today = dt.date.fromisoformat(payload["date"])
+    dates = [e["date"] for e in archive]
+    # 同 URL 多天出现只留最新一天的
+    seen, pool = set(), []
+    for entry in sorted(archive, key=lambda e: e["date"], reverse=True):
+        for it in entry["items"]:
+            if it["sourceUrl"] in seen:
+                continue
+            seen.add(it["sourceUrl"])
+            pool.append({**it, "archivedDate": entry["date"],
+                         "_score": weekly_score(it, today)})
+    pool.sort(key=lambda x: -x["_score"])
+    caps = {"时尚": 4, "AI": 3, "健康": 3}  # 每大类上限
+    picked, used_sub, cat_count = [], set(), {}
+    for it in pool:
+        sub_key = (it["section"], it["category"], it["subcategory"])
+        cat_key = (it["section"], it["category"])
+        if sub_key in used_sub:
+            continue
+        if cat_count.get(cat_key, 0) >= caps.get(it["section"], 3):
+            continue
+        used_sub.add(sub_key)
+        cat_count[cat_key] = cat_count.get(cat_key, 0) + 1
+        picked.append(it)
+    sections = []
+    by_section = {}
+    for sec_id, sec_name, cats in TAXONOMY:
+        cats_out = []
+        for cat_name, _subs in cats:
+            items = [{k: v for k, v in it.items() if not k.startswith("_")}
+                     for it in picked
+                     if it["section"] == sec_name and it["category"] == cat_name]
+            items.sort(key=lambda x: x["publishedAt"], reverse=True)
+            if items:
+                cats_out.append({"name": cat_name, "items": items})
+                by_section[sec_name] = by_section.get(sec_name, 0) + len(items)
+        if cats_out:
+            sections.append({"id": sec_id, "name": sec_name,
+                             "categories": cats_out})
+    return {
+        "generatedAt": now.strftime("%Y-%m-%d %H:%M:%S"),
+        "timezone": "Asia/Shanghai",
+        "range": {
+            "from": dates[0] if dates else payload["date"],
+            "to": dates[-1] if dates else payload["date"],
+            "days": len(dates),
+            "accumulating": len(dates) < ARCHIVE_DAYS,
+        },
+        "totals": {"items": len(picked), "bySection": by_section},
+        "sections": sections,
+    }
+
+
+def attach_archive_weekly(existing, payload, now):
+    """生成归档+本周整理：内嵌进 payload 并写独立文件。"""
+    archive = update_archive(existing, payload)
+    weekly = build_weekly(archive, payload, now)
+    payload["archive"] = archive
+    payload["weekly"] = weekly
+    for path, data in ((ARCHIVE_PATH, archive), (WEEKLY_PATH, weekly)):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+    return weekly
+
+
+def backfill_images(existing, now):
+    """只给今日无图条目补图（抓原文页提取图片），不重抓内容。"""
+    targets = []
+    for sec in existing.get("sections", []):
+        for cat in sec.get("categories", []):
+            for sub in cat.get("subcategories", []):
+                for it in sub.get("items", []):
+                    if not it.get("imageUrl"):
+                        targets.append(it)
+    print(f"无图条目 {len(targets)} 条，开始补图…")
+
+    def fetch(it):
+        _text, img = extract_article(it["sourceUrl"])
+        return it, img
+
+    filled = 0
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        for it, img in ex.map(fetch, targets):
+            if img:
+                it["imageUrl"] = img
+                filled += 1
+    total = sum(len(sub["items"]) for sec in existing["sections"]
+                for cat in sec["categories"] for sub in cat["subcategories"])
+    with_img = sum(1 for sec in existing["sections"] for cat in sec["categories"]
+                   for sub in cat["subcategories"] for it in sub["items"]
+                   if it.get("imageUrl"))
+    weekly = attach_archive_weekly(existing, existing, now)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(existing, f, ensure_ascii=False, indent=1)
+    print(f"补图完成：新增 {filled} 条，有图 {with_img}/{total}；"
+          f"本周整理 {weekly['totals']['items']} 条"
+          f"（{weekly['range']['from']} ~ {weekly['range']['to']}）。")
+    return 0
+
+
 def load_existing():
     try:
         with open(OUT_PATH, encoding="utf-8") as f:
@@ -398,11 +639,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="强制重跑今天全部子分类")
     ap.add_argument("--only", default="", help="只跑指定大类，逗号分隔（调试）")
+    ap.add_argument("--backfill-images", action="store_true",
+                    help="只给今日无图条目补图并生成归档/本周整理")
     args = ap.parse_args()
 
     now = dt.datetime.now(TZ)
     today = now.date()
     existing = load_existing()
+    if args.backfill_images:
+        if not existing or existing.get("date") != today.isoformat():
+            print("今日数据不存在，先正常跑一遍爬虫。")
+            return 1
+        return backfill_images(existing, now)
     only = {s.strip() for s in args.only.split(",") if s.strip()}
 
     # 当天已完成不重复抓；未完成只补不足子分类
@@ -411,7 +659,11 @@ def main():
     if existing and existing.get("date") == today.isoformat() and not args.force and not only:
         short = existing.get("log", {}).get("shortList", [])
         if not short:
-            print(f"{today} 已完成（{existing.get('totals', {}).get('items', '?')} 条），跳过不重复抓。")
+            weekly = attach_archive_weekly(existing, existing, now)
+            with open(OUT_PATH, "w", encoding="utf-8") as f:
+                json.dump(existing, f, ensure_ascii=False, indent=1)
+            print(f"{today} 已完成（{existing.get('totals', {}).get('items', '?')} 条），"
+                  f"跳过不重复抓；本周整理 {weekly['totals']['items']} 条已更新。")
             return 0
         for sec in existing.get("sections", []):
             for cat in sec.get("categories", []):
@@ -528,8 +780,12 @@ def main():
         "log": log,
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    weekly = attach_archive_weekly(existing, payload, now)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
+    print(f"本周整理：{weekly['totals']['items']} 条"
+          f"（{weekly['range']['from']} ~ {weekly['range']['to']}，"
+          f"归档 {weekly['range']['days']} 天）。")
     print(f"\n完成：{today} 共 {total_items} 条，子分类 {full_subs}/{total_subs} 满 {TARGET} 条，"
           f"不足 {total_subs - full_subs} 个。各区：{section_totals}")
     if log["shortList"]:
