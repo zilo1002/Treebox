@@ -1,11 +1,11 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.3.9-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.0-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
-> 一个像书架一样的个人工具箱：文字、图片、日常、代码与格式转换工具都在网页里，界面支持中英双语和自定义主题，每日资讯每天早上自动更新。
+> 一个像书架一样的个人工具箱：文字、图片、日常、代码与格式转换工具都在网页里，界面支持中英双语和自定义主题，每日资讯每天零点自动更新。
 
 ## 📑 目录
 
@@ -334,7 +334,7 @@ Banyanbaum/
 
 # 🌳 Banyanbaum
 
-> A personal toolbox that looks like a bookshelf: text, image, everyday, code and format-conversion tools in the browser, with a bilingual interface, custom themes, and daily news refreshed every morning.
+> A personal toolbox that looks like a bookshelf: text, image, everyday, code and format-conversion tools in the browser, with a bilingual interface, custom themes, and daily news refreshed at midnight.
 
 ### Table of Contents
 
