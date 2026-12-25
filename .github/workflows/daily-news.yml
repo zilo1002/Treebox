@@ -2,8 +2,8 @@ name: Daily News Crawl
 
 on:
   schedule:
-    # 北京时间 09:43 / 11:43 / 15:43 / 18:43（UTC 01:43 / 03:43 / 07:43 / 10:43）
-    - cron: '43 1,3,7,10 * * *'
+    # 北京时间每天 06:00（UTC 前一天 22:00）
+    - cron: '0 22 * * *'
   workflow_dispatch:
     inputs:
       force:

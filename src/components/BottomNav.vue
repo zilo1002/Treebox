@@ -34,7 +34,7 @@ function isActive(path) {
   justify-content: space-around;
   padding: 6px 0 8px;
   border-top: 1px solid var(--border);
-  background: var(--glass);
+  background: var(--nav-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   position: sticky;

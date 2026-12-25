@@ -58,7 +58,7 @@ function showSettings() { document.getElementById('settings-modal')?.dispatchEve
   justify-content: space-between;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
-  background: var(--glass);
+  background: var(--nav-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   position: sticky;

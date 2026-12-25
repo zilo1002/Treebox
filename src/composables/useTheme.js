@@ -35,9 +35,12 @@ export function useTheme() {
     root.style.setProperty('--shadow', dark ? 'rgba(0,0,0,0.4)' : 'rgba(53,107,87,0.10)')
     root.style.setProperty('--meta', dark ? '#5C6E60' : '#B9C8B4')
 
-    // 导航栏颜色
+    // 导航栏颜色：自定义优先；未自定义时毛玻璃开用半透明玻璃色（保留模糊），关时用实色 raised
+    const glassColor = dark ? 'rgba(35,47,39,0.65)' : 'rgba(250,251,247,0.68)'
     if (store.navColor) {
       root.style.setProperty('--nav-bg', store.navColor)
+    } else if (store.enableGlass) {
+      root.style.setProperty('--nav-bg', glassColor)
     } else {
       root.style.setProperty('--nav-bg', bgRaised)
     }
@@ -46,7 +49,7 @@ export function useTheme() {
 
     // 毛玻璃
     if (store.enableGlass) {
-      root.style.setProperty('--glass', dark ? 'rgba(35,47,39,0.65)' : 'rgba(250,251,247,0.68)')
+      root.style.setProperty('--glass', glassColor)
       root.style.setProperty('--glass-blur', '14px')
       root.style.setProperty('--glass-border', dark ? 'rgba(255,255,255,0.06)' : 'rgba(53,107,87,0.08)')
     } else {
