@@ -45,13 +45,16 @@ jobs:
         run: npx cap sync android
 
       - name: Prepare release signing (only when secrets are set)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No Android signing secrets set; CI will produce an unsigned APK artifact."
+            exit 0
+          fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$GITHUB_WORKSPACE/banyanbaum-release.keystore"
           {
             echo "storeFile=$GITHUB_WORKSPACE/banyanbaum-release.keystore"
