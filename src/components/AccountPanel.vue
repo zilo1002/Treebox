@@ -8,7 +8,7 @@
       <p v-if="accountBusy" class="account-hint">{{ $t('settings.accountBusyHint') }}</p>
       <template v-if="isLoggedIn && mode !== 'reset'">
         <section class="profile-hero" :style="heroStyle">
-          <div class="avatar" :style="{ background: avatarBg }">{{ avatarText }}</div>
+          <div class="avatar" :style="{ background: avatarBg }"><img v-if="profileForm.avatarUrl" :src="profileForm.avatarUrl" alt="" class="avatar-img" /><span v-else>{{ avatarText }}</span></div>
           <div class="profile-head-text">
             <div class="profile-name">{{ profileForm.displayName || authUser.email }}</div>
             <div class="profile-sub">{{ authUser.email }}</div>
@@ -37,10 +37,6 @@
           <button class="shortcut" @click="go('/all')"><span class="shortcut-icon">🧰</span><span>{{ $t('settings.shortcutAll') }}</span></button>
           <button class="shortcut" @click="go('/cat/dailynews')"><span class="shortcut-icon">🗞️</span><span>{{ $t('settings.shortcutNews') }}</span></button>
         </div>
-        <div class="account-actions">
-          <button class="account-btn primary-btn" :disabled="accountBusy" @click="manualSync">{{ $t('settings.syncFavorites') }}</button>
-        </div>
-
         <section class="account-card">
           <div class="section-head">
             <div class="section-title">{{ $t('settings.profileTitle') }}</div>
@@ -52,10 +48,16 @@
           <input v-model.trim="profileForm.displayName" class="account-input" :placeholder="$t('settings.displayNamePlaceholder')" maxlength="30" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
           <label class="field-label">{{ $t('settings.quickAvatar') }}</label>
           <div class="choice-row">
-            <button v-for="emoji in avatarChoices" :key="emoji" class="emoji-choice" :class="{ active: profileForm.avatarEmoji === emoji }" @click="profileForm.avatarEmoji = emoji; profileEditing = true">{{ emoji }}</button>
+            <button v-for="emoji in avatarChoices" :key="emoji" class="emoji-choice" :class="{ active: profileForm.avatarEmoji === emoji }" @click="profileForm.avatarEmoji = emoji; profileForm.avatarUrl = ''; profileEditing = true">{{ emoji }}</button>
           </div>
           <label class="field-label">{{ $t('settings.avatarEmoji') }}</label>
           <input v-model.trim="profileForm.avatarEmoji" class="account-input" :placeholder="$t('settings.avatarEmojiPlaceholder')" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
+          <div class="account-actions upload-row">
+            <button class="account-btn" :disabled="accountBusy" @click="avatarInput?.click()">{{ $t('settings.uploadAvatar') }}</button>
+            <button v-if="profileForm.avatarUrl" class="account-btn" :disabled="accountBusy" @click="removeAvatar">{{ $t('settings.removeAvatar') }}</button>
+            <input ref="avatarInput" type="file" accept="image/*" class="hidden-file" @change="onAvatarFile" />
+          </div>
+          <p class="account-hint">{{ $t('settings.avatarUploadHint') }}</p>
           <label class="field-label">{{ $t('settings.avatarColor') }}</label>
           <div class="choice-row">
             <button v-for="color in colorChoices" :key="color" class="color-choice" :class="{ active: profileForm.avatarColor === color }" :style="{ background: color }" :aria-label="color" @click="profileForm.avatarColor = color; profileEditing = true"></button>
@@ -72,28 +74,54 @@
           </div>
         </section>
 
-        <section class="account-card">
-          <div class="section-title">{{ $t('settings.securityTitle') }}</div>
-          <label class="field-label">{{ $t('settings.changePassword') }}</label>
-          <input v-model="changeForm.current" type="password" class="account-input" :placeholder="$t('settings.currentPasswordPlaceholder')" autocomplete="current-password" />
-          <input v-model="changeForm.next" type="password" class="account-input" :placeholder="$t('settings.newPasswordPlaceholder')" autocomplete="new-password" />
-          <input v-model="changeForm.confirm" type="password" class="account-input" :placeholder="$t('settings.confirmPasswordPlaceholder')" autocomplete="new-password" @keyup.enter="doChangePassword" />
-          <div class="account-actions">
-            <button class="account-btn" :disabled="accountBusy" @click="doChangePassword">{{ $t('settings.changePasswordBtn') }}</button>
-          </div>
-        </section>
+        <section class="account-card account-info">
+          <div class="section-title">{{ $t('settings.accountInfo') }}</div>
+          <div class="menu-list">
+            <button class="menu-row" @click="toggleSection('sync')">
+              <span class="menu-icon">☁️</span>
+              <span class="menu-label">{{ $t('settings.syncFavorites') }}</span>
+              <span class="menu-meta">{{ favoritesUpdatedAt ? fmtDateShort(favoritesUpdatedAt) : $t('settings.neverSynced') }}</span>
+              <span class="menu-chevron" :class="{ open: openSection === 'sync' }">›</span>
+            </button>
+            <div v-if="openSection === 'sync'" class="menu-panel">
+              <p class="account-hint">{{ $t('settings.syncPanelHint') }}</p>
+              <p class="account-hint">{{ $t('settings.lastSyncedLabel') }}：{{ favoritesUpdatedAt ? fmtDate(favoritesUpdatedAt) : $t('settings.neverSynced') }}</p>
+              <div class="account-actions">
+                <button class="account-btn primary-btn" :disabled="accountBusy" @click="manualSync">{{ $t('settings.syncFavorites') }}</button>
+              </div>
+            </div>
 
-        <section class="account-card danger-zone">
-          <div class="section-title danger-title">{{ $t('settings.deleteAccount') }}</div>
-          <p class="account-hint">{{ $t('settings.deleteAccountWarning') }}</p>
-          <input v-model="deleteForm.password" type="password" class="account-input" :placeholder="$t('settings.deletePasswordPlaceholder')" autocomplete="current-password" />
-          <p v-if="confirmDelete" class="account-error">{{ $t('settings.deleteConfirmAgain') }}</p>
-          <div class="account-actions">
-            <button v-if="!confirmDelete" class="account-btn danger-btn" :disabled="accountBusy" @click="doDeleteAccount">{{ $t('settings.deleteAccountBtn') }}</button>
-            <template v-else>
-              <button class="account-btn danger-btn" :disabled="accountBusy" @click="doDeleteAccount">{{ $t('settings.deleteAccountBtn') }}</button>
-              <button class="account-btn" :disabled="accountBusy" @click="confirmDelete = false">{{ $t('cancel') }}</button>
-            </template>
+            <button class="menu-row" @click="toggleSection('password')">
+              <span class="menu-icon">🔐</span>
+              <span class="menu-label">{{ $t('settings.changePassword') }}</span>
+              <span class="menu-chevron" :class="{ open: openSection === 'password' }">›</span>
+            </button>
+            <div v-if="openSection === 'password'" class="menu-panel">
+              <input v-model="changeForm.current" type="password" class="account-input" :placeholder="$t('settings.currentPasswordPlaceholder')" autocomplete="current-password" />
+              <input v-model="changeForm.next" type="password" class="account-input" :placeholder="$t('settings.newPasswordPlaceholder')" autocomplete="new-password" />
+              <input v-model="changeForm.confirm" type="password" class="account-input" :placeholder="$t('settings.confirmPasswordPlaceholder')" autocomplete="new-password" @keyup.enter="doChangePassword" />
+              <div class="account-actions">
+                <button class="account-btn" :disabled="accountBusy" @click="doChangePassword">{{ $t('settings.changePasswordBtn') }}</button>
+              </div>
+            </div>
+
+            <button class="menu-row" @click="toggleSection('delete')">
+              <span class="menu-icon">🗑️</span>
+              <span class="menu-label danger-title">{{ $t('settings.deleteAccount') }}</span>
+              <span class="menu-chevron" :class="{ open: openSection === 'delete' }">›</span>
+            </button>
+            <div v-if="openSection === 'delete'" class="menu-panel">
+              <p class="account-hint">{{ $t('settings.deleteAccountWarning') }}</p>
+              <input v-model="deleteForm.password" type="password" class="account-input" :placeholder="$t('settings.deletePasswordPlaceholder')" autocomplete="current-password" />
+              <p v-if="confirmDelete" class="account-error">{{ $t('settings.deleteConfirmAgain') }}</p>
+              <div class="account-actions">
+                <button v-if="!confirmDelete" class="account-btn danger-btn" :disabled="accountBusy" @click="doDeleteAccount">{{ $t('settings.deleteAccountBtn') }}</button>
+                <template v-else>
+                  <button class="account-btn danger-btn" :disabled="accountBusy" @click="doDeleteAccount">{{ $t('settings.deleteAccountBtn') }}</button>
+                  <button class="account-btn" :disabled="accountBusy" @click="confirmDelete = false">{{ $t('cancel') }}</button>
+                </template>
+              </div>
+            </div>
           </div>
         </section>
       </template>
@@ -183,7 +211,10 @@ const resetToken = ref('')
 const cloudFavCount = ref(0)
 const favoritesUpdatedAt = ref(null)
 const favVersion = ref(0)
-const profileForm = ref({ displayName: '', avatarEmoji: '', avatarColor: '#356B57' })
+const profileForm = ref({ displayName: '', avatarEmoji: '', avatarColor: '#356B57', avatarUrl: '' })
+const openSection = ref('')
+const avatarInput = ref(null)
+function toggleSection(name) { openSection.value = openSection.value === name ? '' : name }
 const profileEditing = ref(false)
 const profileDirty = computed(() => {
   const u = authUser.value
@@ -191,6 +222,7 @@ const profileDirty = computed(() => {
   return profileForm.value.displayName !== (u.displayName || '')
     || profileForm.value.avatarEmoji !== (u.avatarEmoji || '')
     || (profileForm.value.avatarColor || '#356B57') !== (u.avatarColor || '#356B57')
+    || (profileForm.value.avatarUrl || '') !== (u.avatarUrl || '')
 })
 const changeForm = ref({ current: '', next: '', confirm: '' })
 const resetForm = ref({ next: '', confirm: '' })
@@ -228,7 +260,7 @@ const profileCompletion = computed(() => {
   let score = 0
   if (authUser.value?.emailVerified !== false) score += 40
   if (profileForm.value.displayName) score += 30
-  if (profileForm.value.avatarEmoji) score += 30
+  if (profileForm.value.avatarEmoji || profileForm.value.avatarUrl) score += 30
   return score
 })
 function go(path) { router.push(path) }
@@ -261,6 +293,7 @@ function syncProfileForm(userChanged = false) {
     displayName: u.displayName || '',
     avatarEmoji: u.avatarEmoji || '',
     avatarColor: u.avatarColor || '#356B57',
+    avatarUrl: u.avatarUrl || '',
   }
 }
 let profileRefreshPromise = null
@@ -414,6 +447,33 @@ async function doReset() {
   finally { accountBusy.value = false }
 }
 
+function removeAvatar() {
+  profileForm.value.avatarUrl = ''
+  profileEditing.value = true
+}
+async function onAvatarFile(event) {
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  if (!file) return
+  accountError.value = ''
+  try {
+    if (!file.type.startsWith('image/')) throw new Error('not image')
+    const bitmap = await createImageBitmap(file)
+    const size = 256
+    const canvas = document.createElement('canvas')
+    canvas.width = size; canvas.height = size
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = avatarBg.value
+    ctx.fillRect(0, 0, size, size)
+    const side = Math.min(bitmap.width, bitmap.height)
+    ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size)
+    bitmap.close?.()
+    profileForm.value.avatarUrl = canvas.toDataURL('image/jpeg', 0.85)
+    profileEditing.value = true
+  } catch {
+    accountError.value = t('settings.avatarUploadFailed')
+  }
+}
 async function saveProfile() {
   accountBusy.value = true; accountMsg.value = ''; accountError.value = ''
   try {
@@ -421,6 +481,7 @@ async function saveProfile() {
       displayName: profileForm.value.displayName,
       avatarEmoji: profileForm.value.avatarEmoji,
       avatarColor: profileForm.value.avatarColor,
+      avatarUrl: profileForm.value.avatarUrl,
     })
     if (u) { authUser.value = { ...(authUser.value || {}), ...u } }
     profileEditing.value = false
@@ -516,7 +577,19 @@ onUnmounted(() => {
 /* 个人主页头图 */
 .profile-hero { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); padding: 20px 18px 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; box-shadow: 0 12px 28px -18px var(--shadow); }
 .profile-hero::after { content: ''; position: absolute; width: 190px; height: 190px; right: -70px; top: -95px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, transparent); pointer-events: none; }
-.avatar { position: relative; z-index: 1; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; color: #fff; border: 3px solid color-mix(in srgb, var(--card-bg, #FAFBF7) 85%, transparent); box-shadow: 0 8px 18px -8px rgba(0,0,0,0.35); }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.hidden-file { display: none; }
+.upload-row { margin-top: 12px; }
+.menu-list { margin-top: 10px; border-top: 1px solid var(--border); }
+.menu-row { width: 100%; display: flex; align-items: center; gap: 11px; padding: 13px 2px; border: none; border-bottom: 1px solid var(--border); background: transparent; color: var(--text-primary); font-size: 0.875rem; font-weight: 500; cursor: pointer; font-family: inherit; text-align: left; }
+.menu-row:active { opacity: 0.75; }
+.menu-icon { width: 34px; height: 34px; flex: none; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1rem; background: var(--accent-soft, rgba(53,107,87,0.14)); }
+.menu-label { flex: 1; min-width: 0; }
+.menu-meta { font-size: 0.6875rem; color: var(--text-tertiary); flex: none; }
+.menu-chevron { color: var(--text-tertiary); font-size: 1.125rem; line-height: 1; flex: none; transition: transform 0.18s ease; }
+.menu-chevron.open { transform: rotate(90deg); }
+.menu-panel { padding: 4px 2px 16px; border-bottom: 1px solid var(--border); }
+.avatar { position: relative; overflow: hidden; z-index: 1; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; color: #fff; border: 3px solid color-mix(in srgb, var(--card-bg, #FAFBF7) 85%, transparent); box-shadow: 0 8px 18px -8px rgba(0,0,0,0.35); }
 .profile-head-text { position: relative; z-index: 1; min-width: 0; flex: 1; }
 .profile-name { font-size: 1.125rem; font-weight: 700; color: var(--text-primary); overflow-wrap: anywhere; letter-spacing: 0.01em; }
 .profile-sub { font-size: 0.75rem; color: var(--text-tertiary); overflow-wrap: anywhere; margin-top: 2px; }

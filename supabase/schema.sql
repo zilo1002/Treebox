@@ -9,6 +9,7 @@ create table if not exists public.profiles (
   display_name text not null default '',
   avatar_emoji text not null default '',
   avatar_color text not null default '#356B57',
+  avatar_url text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -116,3 +117,6 @@ $$;
 revoke all on function public.delete_current_user() from public;
 revoke all on function public.delete_current_user() from anon;
 grant execute on function public.delete_current_user() to authenticated;
+
+-- 已有项目补头像图片列（新项目上面的建表已包含）：
+-- alter table public.profiles add column if not exists avatar_url text not null default '';

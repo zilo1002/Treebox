@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.4-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.5-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.5] - 2026-12-25
+
+- 优化：个人主页的同步收藏、修改密码、注销账号收进一个「账号信息」设置菜单，三行点开各自展开，不再占三张卡；头像可以上传自己的图片（自动裁正方形、压缩到 256px，保存后存 Supabase profiles.avatar_url 同步云端，可移除回到表情头像，点快捷表情也会切回表情）
 
 ### [1.5.4] - 2026-12-25
 
@@ -498,6 +502,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.5] - 2026-12-25
+
+- Improved: Sync favorites, Change password and Delete account on the profile page now live in one Account info menu, each row expanding in place instead of taking three cards; the avatar can be your own uploaded image (auto-cropped square, compressed to 256px, saved to Supabase profiles.avatar_url and synced; removable back to the emoji avatar, and picking a quick emoji switches back too)
 
 #### [1.5.4] - 2026-12-25
 

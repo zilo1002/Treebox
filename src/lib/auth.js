@@ -111,17 +111,29 @@ function throwIfError(error, fallback) {
   if (error) throw normalizeError(error, fallback)
 }
 
+const PROFILE_COLUMNS = 'id,email,display_name,avatar_emoji,avatar_color,avatar_url,created_at,updated_at'
+const PROFILE_COLUMNS_LEGACY = 'id,email,display_name,avatar_emoji,avatar_color,created_at,updated_at'
+
+function isMissingAvatarUrlColumn(error) {
+  const text = `${error?.code || ''} ${error?.message || ''}`
+  return /42703|PGRST204/.test(text) && /avatar_url/.test(text)
+}
+
 function mapUser(authUser, profile = null, favorites = null) {
   if (!authUser) return null
   const meta = authUser.user_metadata || {}
   const previous = getAuthUser() || {}
   const sameUser = previous.id === authUser.id ? previous : {}
+  const rawEmoji = profile?.avatar_emoji ?? meta.avatar_emoji ?? sameUser.avatarEmoji ?? ''
+  const emojiIsImage = typeof rawEmoji === 'string' && rawEmoji.startsWith('data:image')
   return {
     ...sameUser,
     id: authUser.id,
     email: authUser.email || profile?.email || sameUser.email || '',
     displayName: profile?.display_name ?? meta.display_name ?? sameUser.displayName ?? '',
-    avatarEmoji: profile?.avatar_emoji ?? meta.avatar_emoji ?? sameUser.avatarEmoji ?? '',
+    // 上传的头像图片存 profiles.avatar_url（压缩后的 data URL）；老项目还没加这一列时回退存在 avatar_emoji 里，这里两种都认。
+    avatarUrl: profile ? (profile.avatar_url ?? (emojiIsImage ? rawEmoji : '')) : (meta.avatar_url ?? sameUser.avatarUrl ?? ''),
+    avatarEmoji: emojiIsImage ? '' : rawEmoji,
     avatarColor: profile?.avatar_color ?? meta.avatar_color ?? sameUser.avatarColor ?? '#356B57',
     emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
     createdAt: authUser.created_at || profile?.created_at || sameUser.createdAt || null,
@@ -132,11 +144,18 @@ function mapUser(authUser, profile = null, favorites = null) {
 
 async function fetchProfileRow(userId) {
   const client = requireSupabase()
-  const { data, error } = await client
+  let { data, error } = await client
     .from('profiles')
-    .select('id,email,display_name,avatar_emoji,avatar_color,created_at,updated_at')
+    .select(PROFILE_COLUMNS)
     .eq('id', userId)
     .maybeSingle()
+  if (error && isMissingAvatarUrlColumn(error)) {
+    ;({ data, error } = await client
+      .from('profiles')
+      .select(PROFILE_COLUMNS_LEGACY)
+      .eq('id', userId)
+      .maybeSingle())
+  }
   throwIfError(error, '读取个人信息失败。')
   return data
 }
@@ -379,19 +398,33 @@ export async function fetchProfile() {
 export async function updateProfile(patch) {
   const client = requireSupabase()
   const session = await requireSession()
+  const avatarUrl = String(patch.avatarUrl || '').slice(0, 300000)
   const row = {
     id: session.user.id,
     email: session.user.email || '',
     display_name: String(patch.displayName || '').slice(0, 30),
     avatar_emoji: String(patch.avatarEmoji || '').slice(0, 16),
     avatar_color: String(patch.avatarColor || '#356B57').slice(0, 32),
+    avatar_url: avatarUrl,
     updated_at: new Date().toISOString(),
   }
-  const { data, error } = await client
+  let { data, error } = await client
     .from('profiles')
     .upsert(row, { onConflict: 'id' })
-    .select('id,email,display_name,avatar_emoji,avatar_color,created_at,updated_at')
+    .select(PROFILE_COLUMNS)
     .single()
+  if (error && isMissingAvatarUrlColumn(error)) {
+    // 项目还没加 avatar_url 列：图片先存进 avatar_emoji（读取时认 data:image），加列后下次保存自动迁过去。
+    const legacyRow = { ...row }
+    delete legacyRow.avatar_url
+    if (avatarUrl.startsWith('data:image')) legacyRow.avatar_emoji = avatarUrl
+    ;({ data, error } = await client
+      .from('profiles')
+      .upsert(legacyRow, { onConflict: 'id' })
+      .select(PROFILE_COLUMNS_LEGACY)
+      .single())
+    if (!error) data = { ...data, avatar_url: avatarUrl }
+  }
   throwIfError(error, '保存个人信息失败。')
 
   // 同步一份到 Auth metadata，换设备刚登录、profile 还没拉下来时也能先显示。
