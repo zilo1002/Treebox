@@ -2,8 +2,8 @@ name: Daily News Crawl
 
 on:
   schedule:
-    # 北京时间每天 06:00（UTC 前一天 22:00）
-    - cron: '0 22 * * *'
+    # 北京时间每天 00:00（UTC 前一天 16:00）
+    - cron: '0 16 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -53,7 +53,7 @@ jobs:
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
         run: |
           # 爬完直接写 Turso 主通道；未在本仓库配密钥时脚本自动跳过（exit 0）。
-          # 真失败只给 warning，不阻断后面的提交/部署——静态 daily.json 和后端 06:40/07:00 定时同步兜底。
+          # 真失败只给 warning，不阻断后面的提交/部署——静态 daily.json 兜底（后端定时同步已停用）。
           if ! npm install --no-audit --no-fund; then
             echo "::warning::直写 Turso 前置 npm install 失败：靠静态文件与后端定时同步兜底，不阻断部署。"
             exit 0

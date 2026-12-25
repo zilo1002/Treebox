@@ -1,5 +1,5 @@
 // 爬虫直写 Turso：抓完当天 daily.json 后直接导入后端数据库。
-// 没配 TURSO_DATABASE_URL 时跳过（exit 0），靠后端仓库每天 06:40/07:00 定时同步 + 静态文件兜底。
+// 没配 TURSO_DATABASE_URL 时跳过（exit 0），靠静态文件兜底（后端定时同步已停用、仅保留手动导入）。
 // 配好密钥（Banyanbaum 仓库 Actions Secrets，值只填一次、永不写进代码）后这一步就是主通道。
 import { readFile } from "node:fs/promises";
 import { createClient } from "@libsql/client";

@@ -61,7 +61,7 @@
 
 ### 🗞️ 每日资讯
 
-- 时尚 / AI / 健康 / 综合四大区、95 个子分类，只收近一个月内、能取到全文的文章，爬虫每天北京时间 06:00 自动抓取；卡片可翻面看原文、可放大图片、可收藏到本机（含自建分类）与「本周整理」
+- 时尚 / AI / 健康 / 综合四大区、95 个子分类，只收近一个月内、能取到全文的文章，爬虫每天北京时间 00:00 自动抓取；卡片可翻面看原文、可放大图片、可收藏到本机（含自建分类）与「本周整理」
 
 ---
 
@@ -171,7 +171,7 @@
 | 网页版 | vite-plugin-pwa 0.19（PWA 与 Service Worker 离线缓存） |
 | 文档与媒体库 | docx 8.5、mammoth 1.7、qrcode-generator 2.0、gifenc 1.0、@gltf-transform 4.5.1、draco3dgltf 1.5.7 |
 | 构建与运行环境 | Node.js 22（CI 使用版本） |
-| 定时任务 | GitHub Actions 每日抓取每日资讯（北京时间 06:00） |
+| 定时任务 | GitHub Actions 每日抓取每日资讯（北京时间 00:00） |
 
 ---
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.3.10] - 2026-12-25
+
+- 变更：每日资讯抓取时间由北京时间 06:00 改到 00:00，后端定时同步停用、仅保留手动触发；数据规则不变
 
 ### [1.3.9] - 2026-12-25
 
@@ -330,7 +334,7 @@ Banyanbaum/
 - **Everyday tools**: calculator (scientific mode, live exchange rates, base and color-code conversion), countdown, random number/password/lottery, handheld danmaku
 - **Code tools**: code formatting with automatic long-line splitting, JS URL conversion, batch code replacement by line number or content
 - **FormatHub**: document/office conversion (Word/Excel/TXT/MD), image conversion (JPG/PNG/WebP/GIF/SVG), ebooks (EPUB/MOBI/AZW3/PDF), data & archives (including Draco 3D compression), PDF toolbox (split/merge/watermark/encrypt), GitHub/Gitee downloads
-- **Daily News**: fashion / AI / health / general, 95 subcategories, keeping only articles from the last month with full text extracted; crawled daily at 06:00 Beijing time. Tap a card to flip to the original, zoom images, save favorites locally (with custom categories), plus a weekly digest
+- **Daily News**: fashion / AI / health / general, 95 subcategories, keeping only articles from the last month with full text extracted; crawled daily at 00:00 Beijing time. Tap a card to flip to the original, zoom images, save favorites locally (with custom categories), plus a weekly digest
 
 ### Download & Installation
 
@@ -412,7 +416,7 @@ Banyanbaum/
 | Web build | vite-plugin-pwa 0.19 (PWA and service-worker offline cache) |
 | Document & media libraries | docx 8.5, mammoth 1.7, qrcode-generator 2.0, gifenc 1.0, @gltf-transform 4.5.1, draco3dgltf 1.5.7 |
 | Build environment | Node.js 22 (CI) |
-| Scheduled jobs | GitHub Actions daily news crawl at 06:00 Beijing time |
+| Scheduled jobs | GitHub Actions daily news crawl at 00:00 Beijing time |
 
 ### Local Development
 

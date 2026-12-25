@@ -2,12 +2,12 @@
 
 「每日资讯」是 Banyanbaum 的第 6 个分类：时尚 / AI / 健康三大区、67 个子分类，
 数据由自写爬虫 `scripts/crawl_daily.py` 抓取（不走付费 API），
-输出到 `public/data/daily.json`；GitHub Actions 抓完后经 `scripts/turso/import-daily.mjs` 直接写 Turso（本仓库 Actions Secrets 配好 `TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN` 后生效，未配自动跳过、不阻断部署），静态文件与后端仓库每天 06:40 / 07:00 定时同步保留兜底。前端 `src/tools/DailyNews.vue` 优先读后端只读接口（`https://banyanbaum-backend.vercel.app/api/daily`），接口不可达或数据比静态文件旧时自动改用静态 `daily.json` 兜底。
+输出到 `public/data/daily.json`；GitHub Actions 抓完后经 `scripts/turso/import-daily.mjs` 直接写 Turso（本仓库 Actions Secrets 配好 `TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN` 后生效，未配自动跳过、不阻断部署），静态文件保留兜底，后端仓库定时同步已停用、仅保留手动导入。前端 `src/tools/DailyNews.vue` 优先读后端只读接口（`https://banyanbaum-backend.vercel.app/api/daily`），接口不可达或数据比静态文件旧时自动改用静态 `daily.json` 兜底。
 内容规则见 `docs/daily-news-rules.md`。
 
 ## 日常不用管的部分
 
-- 爬虫每天自动跑（开启下面的定时 workflow 后），06:00（北京时间）抓当天数据；
+- 爬虫每天自动跑（开启下面的定时 workflow 后），00:00（北京时间）抓当天数据；
   当天已完成时自动跳过，不重复抓。
 - 每子分类目标 3 条；抓取失败、原文为空、重复就丢掉换源，最多换源 3 轮；
   仍不足会在页面和数据里标注「来源不足（换源试了 3 轮）」，不编造凑数。
@@ -29,8 +29,8 @@ name: Daily News Crawl
 
 on:
   schedule:
-    # 北京时间每天 06:00（UTC 前一天 22:00）
-    - cron: '0 22 * * *'
+    # 北京时间每天 00:00（UTC 前一天 16:00）
+    - cron: '0 16 * * *'
   workflow_dispatch:
     inputs:
       force:
