@@ -160,32 +160,51 @@ class TestFreshnessGate(unittest.TestCase):
                 {"failed_sources": []}, target=target)
         return accepted, rounds, calls
 
-    def test_old_deferred_fresh_wins_and_old_not_fetched(self):
+    def test_old_skipped_not_fetched_fresh_wins(self):
         old = candidate("油画技法与创作讨论内容", "https://example.com/old", aware(2020, 1, 1))
         fresh = candidate("油画展览新作发布讨论", "https://example.com/fresh", aware(2026, 12, 23))
         accepted, rounds, calls = self.run_crawl([[old], [fresh]])
         self.assertEqual(rounds, 2)
-        self.assertEqual([c for c in calls], ["https://example.com/fresh"])
+        self.assertEqual(calls, ["https://example.com/fresh"])
         self.assertEqual(accepted[0]["sourceUrl"], "https://example.com/fresh")
         self.assertFalse(accepted[0]["stale"])
         self.assertEqual(accepted[0]["ageDays"], 1)
 
-    def test_old_fills_only_after_all_rounds_least_old_first(self):
+    def test_old_never_fills_after_all_rounds(self):
         c2020 = candidate("油画技法与创作讨论内容", "https://example.com/y2020", aware(2020, 1, 1))
         c2022 = candidate("油画展览作品赏析讨论内容", "https://example.com/y2022", aware(2022, 6, 1))
         c2021 = candidate("油画创作风格分析讨论内容", "https://example.com/y2021", aware(2021, 1, 1))
         accepted, rounds, calls = self.run_crawl([[c2020], [c2022], [c2021]])
         self.assertEqual(rounds, 3)
-        self.assertEqual(accepted[0]["sourceUrl"], "https://example.com/y2022")
-        self.assertTrue(accepted[0]["stale"])
-        self.assertEqual(accepted[0]["publishedAt"], "2022-06-01")
+        self.assertEqual(accepted, [])
+        self.assertEqual(calls, [])
 
-    def test_unknown_date_not_disguised_as_today(self):
+    def test_month_boundary_30_ok_31_rejected(self):
+        on_edge = candidate("油画技法与创作讨论内容", "https://example.com/d30",
+                            aware(2026, 11, 24))
+        accepted, _rounds, calls = self.run_crawl([[on_edge]])
+        self.assertEqual(len(accepted), 1)
+        self.assertEqual(accepted[0]["ageDays"], 30)
+        self.assertEqual(calls, ["https://example.com/d30"])
+        just_out = candidate("油画技法与创作讨论内容", "https://example.com/d31",
+                             aware(2026, 11, 23))
+        accepted2, _r2, calls2 = self.run_crawl([[just_out]])
+        self.assertEqual(accepted2, [])
+        self.assertEqual(calls2, [])
+
+    def test_future_rss_date_rejected_not_fetched(self):
+        future = candidate("油画展览新作发布讨论", "https://example.com/future",
+                           aware(2027, 1, 1))
+        accepted, _rounds, calls = self.run_crawl([[future]])
+        self.assertEqual(accepted, [])
+        self.assertEqual(calls, [])
+
+    def test_unknown_date_rejected_after_page_recheck(self):
         unk = candidate("油画技法与创作讨论内容", "https://example.com/unk", None)
-        accepted, rounds, calls = self.run_crawl([[unk]])
-        self.assertEqual(accepted[0]["publishedAt"], "")
-        self.assertFalse(accepted[0]["dateKnown"])
-        self.assertIsNone(accepted[0]["ageDays"])
+        accepted, _rounds, calls = self.run_crawl([[unk]])
+        self.assertEqual(accepted, [])
+        # 单一检索词时 3 轮都重复同一候选，每轮抓一次页面复检日期
+        self.assertEqual(calls, ["https://example.com/unk"] * 3)
 
     def test_unknown_rss_date_filled_from_page(self):
         unk = candidate("油画技法与创作讨论内容", "https://example.com/unk2", None)
@@ -200,8 +219,18 @@ class TestFreshnessGate(unittest.TestCase):
         self.assertEqual(accepted[0]["ageDays"], 4)
         self.assertFalse(accepted[0]["stale"])
 
-    def test_long_article_truncated_not_excerpt(self):
-        long_text = "正文内容用于测试。" * 400  # 3600 字，超 3000 存截断
+    def test_unknown_rss_date_old_page_rejected(self):
+        unk = candidate("油画技法与创作讨论内容", "https://example.com/unk3", None)
+        with mock.patch.object(mod, "parse_rss", return_value=[unk]), \
+             mock.patch.object(mod, "extract_article",
+                               return_value=(LONG_TEXT, "", "", "2026-01-01")), \
+             mock.patch.object(mod.time, "sleep", lambda *_a: None):
+            accepted, rounds = mod.crawl_subcategory(
+                ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
+        self.assertEqual(accepted, [])
+
+    def test_long_article_stored_full_not_truncated(self):
+        long_text = "正文内容用于测试。" * 400  # 3600 字
         cand = candidate("油画技法与创作讨论内容", "https://example.com/long",
                          aware(2026, 12, 23))
         with mock.patch.object(mod, "parse_rss", return_value=[cand]), \
@@ -211,9 +240,70 @@ class TestFreshnessGate(unittest.TestCase):
             accepted, rounds = mod.crawl_subcategory(
                 ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
         self.assertEqual(len(accepted), 1)
-        self.assertTrue(accepted[0]["truncated"])
+        self.assertEqual(accepted[0]["original"], long_text)
+        self.assertFalse(accepted[0]["truncated"])
         self.assertFalse(accepted[0]["excerptOnly"])
-        self.assertTrue(accepted[0]["original"].endswith("…"))
+
+    def test_failed_extraction_retried_then_recovers(self):
+        cand = candidate("油画技法与创作讨论内容", "https://example.com/flaky",
+                         aware(2026, 12, 23))
+        results = [("", "", "", ""), (LONG_TEXT, "", "", "")]
+        calls = []
+        def fake(url):
+            calls.append(url)
+            return results.pop(0)
+        with mock.patch.object(mod, "parse_rss", return_value=[cand]), \
+             mock.patch.object(mod, "extract_article", side_effect=fake), \
+             mock.patch.object(mod.time, "sleep", lambda *_a: None):
+            accepted, rounds = mod.crawl_subcategory(
+                ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
+        self.assertEqual(calls, ["https://example.com/flaky"] * 2)
+        self.assertEqual(len(accepted), 1)
+        self.assertEqual(accepted[0]["original"], LONG_TEXT)
+
+    def test_rss_desc_never_used_as_original(self):
+        cand = candidate("油画技法与创作讨论内容", "https://example.com/nobody",
+                         aware(2026, 12, 23))
+        cand["desc"] = "RSS摘要内容。" * 40  # 足够长，旧逻辑会拿它冒充正文
+        calls = []
+        def fake(url):
+            calls.append(url)
+            return "", "", "页面描述内容也很长。" * 10, ""
+        with mock.patch.object(mod, "parse_rss", return_value=[cand]), \
+             mock.patch.object(mod, "extract_article", side_effect=fake), \
+             mock.patch.object(mod.time, "sleep", lambda *_a: None):
+            accepted, rounds = mod.crawl_subcategory(
+                ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
+        self.assertEqual(accepted, [])
+        # 每轮重试一次共 2 次提取，3 轮全失败仍不收（真实检索词每轮不同即换源）
+        self.assertEqual(len(calls), 6)
+
+    def test_anti_crawl_and_footer_pages_rejected(self):
+        for body in ("系统正在检测当前网络环境，请稍候再试！",
+                     "违法和不良信息举报电话：010-12345678 内容正在升级改造中"):
+            cand = candidate("油画技法与创作讨论内容", "https://example.com/block",
+                             aware(2026, 12, 23))
+            with mock.patch.object(mod, "parse_rss", return_value=[cand]), \
+                 mock.patch.object(mod, "extract_article",
+                                   return_value=(body, "", "", "")), \
+                 mock.patch.object(mod.time, "sleep", lambda *_a: None):
+                accepted, rounds = mod.crawl_subcategory(
+                    ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
+            self.assertEqual(accepted, [], body)
+
+    def test_short_genuine_page_text_accepted_as_excerpt(self):
+        short = "这是原文页本身的短文正文，内容虽短但完整可读。" * 3  # >=60 且 <180
+        cand = candidate("油画技法与创作讨论内容", "https://example.com/short",
+                         aware(2026, 12, 23))
+        with mock.patch.object(mod, "parse_rss", return_value=[cand]), \
+             mock.patch.object(mod, "extract_article",
+                               return_value=(short, "", "", "")), \
+             mock.patch.object(mod.time, "sleep", lambda *_a: None):
+            accepted, rounds = mod.crawl_subcategory(
+                ["q"], ["油画"], TODAY, set(), set(), {"failed_sources": []}, target=1)
+        self.assertEqual(len(accepted), 1)
+        self.assertTrue(accepted[0]["excerptOnly"])
+        self.assertEqual(accepted[0]["original"], short)
 
     def test_future_date_penalized(self):
         kw = ["油画"]
@@ -278,6 +368,26 @@ class TestCrossDayAndNormalize(unittest.TestCase):
         rich = dict(base, palette=[{"name": "#111111", "hex": "#111111"}] * 3)
         self.assertGreater(mod.weekly_score(rich, TODAY),
                            mod.weekly_score(base, TODAY))
+
+
+    def test_weekly_excludes_over_month_future_and_unknown(self):
+        def witem(url, pub, known=True):
+            return {"id": url, "title": "油画技法讨论内容", "summary": "摘要内容。",
+                    "sourceName": "测试源", "sourceUrl": url, "imageUrl": "",
+                    "palette": [], "publishedAt": pub, "dateKnown": known,
+                    "excerptOnly": False, "truncated": False, "ageDays": None,
+                    "stale": False, "sectionId": "fashion", "section": "时尚",
+                    "category": "服装", "subcategory": "日常穿搭"}
+        archive = [{"date": "2026-12-24", "items": [
+            witem("https://e/fresh", "2026-12-23"),
+            witem("https://e/old", "2025-01-01"),
+            witem("https://e/future", "2027-01-01"),
+            witem("https://e/unknown", "", known=False),
+        ]}]
+        weekly = mod.build_weekly(archive, {"date": "2026-12-24"}, aware(2026, 12, 24))
+        urls = [it["sourceUrl"] for sec in weekly["sections"]
+                for cat in sec["categories"] for it in cat["items"]]
+        self.assertEqual(urls, ["https://e/fresh"])
 
 
 if __name__ == "__main__":

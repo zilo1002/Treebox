@@ -8,12 +8,13 @@ Banyanbaum 每日资讯爬虫（无付费 API，Python 标准库）。
 - 每子分类每天目标 3 条；抓取失败/原文为空/重复就丢掉换源，最多换源 3 轮，
   仍不足标注「来源不足（换源试了 3 轮）」，不编造、不拿旧内容充数；
 - 来源路线：公开资讯检索 RSS（Bing News RSS）发现中文来源，再抓出版社原文页
-  提取正文段落；提取不到正文时用 RSS 摘要作原文节选并标注；
-- 新鲜度：超过 90 天的候选延后到 3 轮检索都试过仍不足才补，并标 stale 与真实日期；
-  日期未知不伪装成今天（dateKnown=False、publishedAt 为空）；正文不足时依次试页面正文、
-  JSON-LD articleBody、页面/RSS 描述作节选；图片候选增加 srcset 大图与 JSON-LD 图，
+  提取正文段落；正文提取失败（空/过短/反爬拦截页/页脚废话）先重试一次，
+  仍失败就丢掉换源，绝不拿 RSS 摘要冒充原文；原文页本身确实短的正文才标节选；
+- 新鲜度：硬门槛近一个月——日期未知（RSS 与原文页都读不到）、未来日期或
+  超过 30 天的候选一律不收，3 轮换源试完仍不足就如实标来源不足，不拿旧文补位；
+  图片候选增加 srcset 大图与 JSON-LD 图，
   AVIF/HEIC 可解析尺寸，仍只显示合格图；配色候选按标题/摘要的颜色信号加分，
-跨日去重带上最近 7 天归档，长文截断与真节选分开标注（truncated/excerptOnly）。
+跨日去重带上最近 7 天归档；长文存提取到的全文不再截断（存量旧截断才标 truncated）。
 - 外文条目无法可靠翻译时不入库，换中文源（中文占比过滤）；
 - 当天已完成直接跳过不重复抓；当天未完成时只补不足的子分类。
 
@@ -49,7 +50,7 @@ ARCHIVE_DAYS = 7
 TZ = dt.timezone(dt.timedelta(hours=8))  # Asia/Shanghai
 TARGET = 3
 MAX_ROUNDS = 3
-FRESH_MAX_AGE_DAYS = 90  # 超过此天数的候选延后到换源轮次试完才补位
+FRESH_MAX_AGE_DAYS = 30  # 近一个月硬门槛：超期、未来、日期未知一律不收
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 
@@ -178,7 +179,51 @@ SOURCE_NAMES = {
 }
 BOILERPLATE = ("责任编辑", "版权所有", "扫码关注", "关注公众号", "点击查看",
                "原标题", "本文来源", "转载请", "免责声明", "广告", "下载APP",
-               "打开APP", "查看更多", "相关阅读", "推荐阅读")
+               "打开APP", "查看更多", "相关阅读", "推荐阅读",
+               "违法和不良信息", "不良信息举报", "举报电话", "ICP备",
+               "信息网络传播视听节目许可证", "广播电视节目制作",
+               "内容正在升级", "升级改造中", "网站升级", "页面升级中",
+               "系统正在检测", "当前网络环境", "访问过于频繁", "请求过于频繁",
+               "安全验证", "人机验证", "滑动验证", "完成验证", "请稍后重试")
+# 反爬拦截/升级改造页的强特征：真实正文里极少出现，命中直接判废换源。
+BLOCK_PAGE_MARKERS = ("系统正在检测当前网络环境", "正在检测当前网络环境",
+                      "内容正在升级改造", "网站升级改造", "页面升级中",
+                      "访问过于频繁", "请求过于频繁", "触发访问限制",
+                      "人机验证", "滑动验证码", "安全验证",
+                      "完成验证后继续", "访问被拒绝", "Access Denied",
+                      "403 Forbidden")
+# 页脚废话特征：只在短文本（<180 字）时据此判废，长文里出现备案号等不整段误杀。
+FOOTER_MARKERS = ("违法和不良信息", "不良信息举报", "举报电话", "ICP备",
+                  "信息网络传播视听节目许可证", "广播电视节目制作",
+                  "版权所有", "责任编辑")
+
+
+def is_block_page(text):
+    """反爬拦截页/升级改造页/纯页脚废话判废；真实长文不受页脚词影响。"""
+    t = text or ""
+    # 强特征只判短拦截页：长文里提到「安全验证/403」可能是正文话题，不误杀。
+    if len(t) < 500 and any(m in t for m in BLOCK_PAGE_MARKERS):
+        return True
+    return len(t) < 180 and any(m in t for m in FOOTER_MARKERS)
+
+
+def fresh_window_ok(pub_date, today):
+    """近一个月硬门槛：日期可核实、非未来、距今 ≤30 天才算过。"""
+    if pub_date is None or today is None:
+        return False
+    age = (today - pub_date).days
+    return 0 <= age <= FRESH_MAX_AGE_DAYS
+
+
+def stored_item_fresh(it, today):
+    """存量条目（已入库 dict）是否仍在近一个月窗口内且日期可核实。"""
+    if not it.get("dateKnown"):
+        return False
+    try:
+        d = dt.date.fromisoformat((it.get("publishedAt") or "")[:10])
+    except ValueError:
+        return False
+    return fresh_window_ok(d, today)
 
 
 def http_get(url, timeout=12):
@@ -549,7 +594,7 @@ def _jsonld_data(page):
 
 
 def _page_meta_description(page):
-    """页面自身的 description/og:description，作正文不足时的节选兜底。"""
+    """页面自身的 description/og:description（仅作参考，不作正文兜底）。"""
     patterns = [
         r'(?:name|property)=["\'](?:description|og:description)["\'][^>]*content=(["\'])(.*?)\1',
         r'content=(["\'])(.*?)\1[^>]*?(?:name|property)=["\'](?:description|og:description)["\']',
@@ -663,9 +708,9 @@ def extract_article(url):
     """抓出版社原文页，提取正文、图片与页面描述。
 
     返回 (正文, 图片, 页面描述, 发布日期)。正文主路径是 <p> 段落；不足时依次试
-    JSON-LD articleBody、article/div 的文本行。页面描述供上层在正文
-    太短时作节选兜底；发布日期取 JSON-LD/meta，取不到返回空字符串。
-    正文与兜底都提取不到时正文为空字符串，上层视为该条失败换源。
+    JSON-LD articleBody、article/div 的文本行。页面描述只是参考，不再作
+    正文兜底；发布日期取 JSON-LD/meta，取不到返回空字符串。
+    正文提取不到时正文为空字符串，上层重试后仍失败就换源。
     """
     try:
         page = http_get(url, timeout=10)
@@ -737,10 +782,8 @@ def score_candidate(c, keywords, today, is_color=False):
             score += 50
         elif age <= 14:
             score += 35
-        elif age <= 90:
+        elif age <= FRESH_MAX_AGE_DAYS:
             score += 20
-        elif age <= 365:
-            score += 6
         else:
             score -= 60
     score += min(len(desc) // 60, 8)
@@ -770,65 +813,65 @@ def make_summary(text, limit=150):
 def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, target=TARGET, is_color=False):
     """单子分类：最多换源 3 轮，凑满 TARGET 条真实条目。
 
-    新鲜度门槛：超过 FRESH_MAX_AGE_DAYS 天的候选先延后（连原文页都不抓，
-    省请求），等 3 轮检索词都试过仍不足时，才按最不旧的顺序补进来，
-    并标注 stale 与真实日期。日期未知按普通候选验收（dateKnown=False、
-    publishedAt 为空），不再伪装成今天。
+    新鲜度硬门槛（近一个月）：RSS 日期已知且超期/未来的一律跳过，
+    连原文页都不抓；RSS 无日期时抓原文页读日期复检；复检后仍未知、
+    未来或超 30 天的候选不收。3 轮试完仍不足如实返回已收条目由上层
+    标注来源不足，绝不拿旧文补位。
     """
     accepted = []
     rounds_used = 0
-    deferred, deferred_urls = [], set()
-
     def try_accept(c):
-        """抓原文页并尝试入库；正文/节选都不合格返回 False（换源）。"""
-        original, og_image, page_desc, page_date = extract_article(c["url"])
-        excerpt_only = False
-        truncated = False
-        if len(original) < 180:
-            if len(original) >= 60:
-                excerpt_only = True  # 页面真实正文太短，如实作节选，不换摘要冒充
-            else:
-                best_desc = ""
-                for d in (c["desc"], page_desc):
-                    if d and len(d) > len(best_desc):
-                        best_desc = d
-                if len(best_desc) >= 120:
-                    original, excerpt_only = best_desc, True
-                else:
-                    return False  # 原文为空，丢掉换源
-        if len(original) > 3000:
-            # 长文截断只存前 3000 字，单独标 truncated，不再混进节选标签。
-            original = original[:3000].rstrip() + "…"
-            truncated = True
+        """抓原文页并尝试入库；正文或日期不合格返回 False（换源）。
+
+        正文只认原文页提取结果：空、不足 60 字、反爬拦截页或页脚废话
+        时先重试一次，仍不合格就丢弃换源，绝不拿 RSS 摘要当正文。
+        原文页本身 60-179 字的短正文如实标 excerptOnly；长文存提取到
+        的全文，不再截断。日期按近一个月硬门槛复检，见函数外文档。
+        """
+        best, og_image, page_date = None, "", ""
+        for attempt in range(2):
+            result = extract_article(c["url"])
+            if not page_date and result[3]:
+                page_date = result[3]
+            if best is None or len(result[0]) > len(best[0]):
+                best, og_image = result, result[1]
+            if len(result[0]) >= 60 and not is_block_page(result[0]):
+                break
+            if attempt == 0:
+                time.sleep(0.5)
+        original = best[0] if best else ""
+        if len(original) < 60 or is_block_page(original):
+            return False
+        excerpt_only = len(original) < 180
         pub = c["published"]
         pub_date = pub.date() if pub else None
         if pub_date is None and page_date:
-            # RSS 没日期时读原文页发布日期（JSON-LD/meta），如实采用不再留空；
-            # 未来日期不可信，仍按未知处理。
             try:
                 cand_d = dt.date.fromisoformat(page_date)
             except ValueError:
                 cand_d = None
             if cand_d is not None and cand_d <= today:
                 pub_date = cand_d
-        age = (today - pub_date).days if pub_date else None
+        if not fresh_window_ok(pub_date, today):
+            return False
+        age = (today - pub_date).days
         accepted.append({
             "id": hashlib.md5(c["url"].encode()).hexdigest()[:12],
             "title": redact_secrets(c["title"]),
             "summary": redact_secrets(make_summary(c["desc"] or original)),
             "original": redact_secrets(original),
             "excerptOnly": excerpt_only,
-            "truncated": truncated,
+            "truncated": False,
             "sourceName": c["source"] or next(
                 (v for k, v in SOURCE_NAMES.items()
                  if urllib.parse.urlparse(c["url"]).netloc.endswith(k)),
                 urllib.parse.urlparse(c["url"]).netloc),
             "sourceUrl": c["url"],
             "imageUrl": og_image or pick_best_image([c["image"]]),
-            "publishedAt": pub_date.isoformat() if pub_date else "",
-            "dateKnown": pub_date is not None,
+            "publishedAt": pub_date.isoformat(),
+            "dateKnown": True,
             "ageDays": age,
-            "stale": age is not None and age > FRESH_MAX_AGE_DAYS,
+            "stale": age > FRESH_MAX_AGE_DAYS,
         })
         used_urls.add(c["url"])
         used_titles.add(c["_norm_title"])
@@ -871,30 +914,17 @@ def crawl_subcategory(queries, keywords, today, used_urls, used_titles, log, tar
             c["_norm_title"] = norm_title
             pool.append(c)
         pool.sort(key=lambda c: -c["_score"])
-        # 逐条抓原文页，凑满为止；太旧的先延后补位，不急着抓
+        # 逐条抓原文页凑满为止：RSS 日期已知且超期/未来直接跳过（不抓不补），
+        # RSS 无日期才抓原文页复检日期，见 try_accept。绝不延后旧文补位。
         for c in pool:
             if len(accepted) >= target:
                 break
             if c["url"] in used_urls or c["_norm_title"] in used_titles:
                 continue
             age = age_days(c, today)
-            if age is not None and age > FRESH_MAX_AGE_DAYS:
-                if c["url"] not in deferred_urls:
-                    deferred.append(c)
-                    deferred_urls.add(c["url"])
+            if age is not None and (age < 0 or age > FRESH_MAX_AGE_DAYS):
                 continue
             try_accept(c)
-        # 3 轮都试过仍不足：延后的旧候选按最不旧优先补进来（卡上标日期/stale）
-        if len(accepted) < target and rnd == MAX_ROUNDS - 1 and deferred:
-            def _defer_key(c):
-                a = age_days(c, today)
-                return (a if a is not None else 10 ** 9, -c.get("_score", 0))
-            for c in sorted(deferred, key=_defer_key):
-                if len(accepted) >= target:
-                    break
-                if c["url"] in used_urls or c["_norm_title"] in used_titles:
-                    continue
-                try_accept(c)
         time.sleep(0.3)
     return accepted, rounds_used
 
@@ -905,7 +935,8 @@ def normalize_stored_item(it, today):
     truncated/ageDays/stale，http 图片升级 https。就地修改并返回该条。"""
     orig = it.get("original", "") or ""
     if it.get("excerptOnly") and len(orig) >= 3000:
-        # 旧逻辑把超 3000 字的长文截断后也标成节选；存量里这类原文长 3001。
+        # 存量迁移：旧逻辑把超 3000 字的长文截断后也标成节选（原文长 3001）；
+        # 新条目已存全文、不会再产生这类标记，此处仅拆存量旧标签。
         it["truncated"] = True
         it["excerptOnly"] = False
     elif "truncated" not in it:
@@ -998,10 +1029,15 @@ def update_archive(existing, payload):
         except Exception:
             continue
         if today - dt.timedelta(days=ARCHIVE_DAYS - 1) <= d <= today:
-            by_date[entry["date"]] = entry
+            # 归档按抓取日留 7 天，但条目须仍在近一个月发表窗口内，
+            # 超期/未知日期的存量旧文并入新归档时清掉，不进本周整理。
+            kept = [it for it in entry.get("items", [])
+                    if stored_item_fresh(it, today)]
+            by_date[entry["date"]] = {**entry, "items": kept}
     by_date[payload["date"]] = {
         "date": payload["date"],
-        "items": payload_light_items(payload),
+        "items": [it for it in payload_light_items(payload)
+                  if stored_item_fresh(it, today)],
     }
     return [by_date[d] for d in sorted(by_date)]
 
@@ -1021,10 +1057,8 @@ def weekly_score(it, today):
         score += 35
     elif age <= 14:
         score += 20
-    elif age <= 90:
+    elif age <= FRESH_MAX_AGE_DAYS:
         score += 8
-    elif age <= 365:
-        score -= 12
     else:
         score -= 40
     if it.get("imageUrl"):
@@ -1045,6 +1079,10 @@ def build_weekly(archive, payload, now):
     seen, pool = set(), []
     for entry in sorted(archive, key=lambda e: e["date"], reverse=True):
         for it in entry["items"]:
+            # 本周整理按发表日期过滤：未知/未来/超近一个月窗口的不选，
+            # 不再靠归档抓取日把旧文躺进本周。
+            if not stored_item_fresh(it, today):
+                continue
             if it["sourceUrl"] in seen:
                 continue
             seen.add(it["sourceUrl"])
@@ -1192,13 +1230,26 @@ def main():
             print(f"{today} 已完成（{existing.get('totals', {}).get('items', '?')} 条），"
                   f"跳过不重复抓；本周整理 {weekly['totals']['items']} 条已更新。")
             return 0
+        def _today_usable(it):
+            # 当天续跑只沿用仍合规的条目：窗口内、日期可核实、正文是原文页
+            # 提取结果（旧逻辑拿摘要冒充的节选、超期与未知日期的一律重抓）。
+            normalize_stored_item(it, today)
+            if not stored_item_fresh(it, today):
+                return False
+            orig = (it.get("original") or "").strip()
+            if len(orig) < 60 or is_block_page(orig):
+                return False
+            return not (it.get("excerptOnly")
+                        and orig == (it.get("summary") or "").strip())
+
         for sec in existing.get("sections", []):
             for cat in sec.get("categories", []):
                 for sub in cat.get("subcategories", []):
-                    if sub.get("count", 0) >= TARGET:
-                        keep[(sec["name"], cat["name"], sub["name"])] = sub["items"]
-                    elif sub.get("items"):
-                        partial[(sec["name"], cat["name"], sub["name"])] = sub["items"]
+                    usable = [it for it in sub.get("items", []) if _today_usable(it)]
+                    if len(usable) >= TARGET:
+                        keep[(sec["name"], cat["name"], sub["name"])] = usable[:TARGET]
+                    elif usable:
+                        partial[(sec["name"], cat["name"], sub["name"])] = usable
         print(f"{today} 未完成，只补 {len(short)} 个不足子分类。")
 
     used_urls, used_titles = set(), set()
@@ -1272,8 +1323,10 @@ def main():
                     seen_titles.add(nt)
                     deduped.append(it)
                 items = deduped[:TARGET]
-                for it in items:
-                    normalize_stored_item(it, today)
+                # 落库前最后一道硬门槛：任何路径进来的条目（续跑沿用/新抓）
+                # 日期未知、未来或超近一个月的一律不写进今日 sections。
+                items = [it for it in items
+                         if stored_item_fresh(normalize_stored_item(it, today), today)]
                 if cat_name == "配色":
                     for it in items:
                         it["palette"] = extract_palette(
