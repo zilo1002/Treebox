@@ -1,6 +1,5 @@
 <template>
   <div class="fav-view">
-    <AccountPanel note="登录注册是全站通用的同一个账号；云端已同步的收藏，换设备登录同一账号能拉回来。不登录照样能看资讯、用全部工具。" />
     <div v-if="store.favTools.length" class="tool-grid" :class="gridClass">
       <ToolCard v-for="tool in store.favTools" :key="tool.id" :tool="tool" :layout="layoutMode" />
     </div>
@@ -18,7 +17,6 @@
 import { computed } from 'vue'
 import { useAppStore } from '../stores/app'
 import ToolCard from '../components/ToolCard.vue'
-import AccountPanel from '../components/AccountPanel.vue'
 
 const store = useAppStore()
 const layoutMode = computed(() => {

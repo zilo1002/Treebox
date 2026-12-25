@@ -35,6 +35,7 @@ const title = computed(() => {
   if (route.name === 'home') return t('home.title')
   if (route.name === 'all') return t('all.title')
   if (route.name === 'fav') return t('fav.title')
+  if (route.name === 'account') return t('settings.account')
   if (route.name === 'category') {
     const cat = store.findCategory(route.params.id)
     return cat?.name || t('category.title')

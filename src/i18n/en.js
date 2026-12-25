@@ -17,6 +17,8 @@ export default {
     home: 'Home',
     all: 'All',
     fav: 'Favorites',
+    account: 'Sign in',
+    me: 'Me',
     back: 'Back',
   },
 

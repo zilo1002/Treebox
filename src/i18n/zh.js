@@ -19,6 +19,8 @@ export default {
     home: '首页',
     all: '全部',
     fav: '收藏',
+    account: '登录注册',
+    me: '我',
     back: '返回',
   },
 

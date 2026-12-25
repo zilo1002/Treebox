@@ -222,6 +222,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.4.5] - 2026-12-25
+
+- 变更：登录/注册成为底部导航第 4 个图标（「收藏」右边），未登录显示「登录注册」、登录后显示「我」，点开为全站通用账号页；「我的收藏」页顶部面板移除，设置里不放账号区
+
 ### [1.4.4] - 2026-12-25
 
 - 修复：全局「我的收藏」页账号面板未登录状态的通用说明显示旧文案
@@ -474,6 +478,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.4.5] - 2026-12-25
+
+- Changed: sign-in/registration is now the 4th bottom-navigation icon (right of Favorites): shows “Sign in” when signed out and “Me” once signed in, opening the site-wide account page; the Favorites-page top panel is removed and Settings still has no account section
 
 #### [1.4.4] - 2026-12-25
 
