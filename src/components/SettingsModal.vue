@@ -70,6 +70,11 @@
               <input v-model="store.navColor" type="color" />
               <button class="reset-btn" @click="store.navColor = ''">{{ $t('settings.reset') }}</button>
             </div>
+            <div class="custom-color-row">
+              <span>{{ $t('settings.cardColor') }}</span>
+              <input v-model="store.cardColor" type="color" />
+              <button class="reset-btn" @click="store.cardColor = ''">{{ $t('settings.reset') }}</button>
+            </div>
           </div>
 
           <!-- 护眼色推荐 -->

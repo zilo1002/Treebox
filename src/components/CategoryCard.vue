@@ -17,7 +17,7 @@ const cardStyle = computed(() => props.layout === 'list' ? {} : { borderTopColor
 .cat-card {
   padding: 16px;
   border-radius: var(--radius);
-  background: var(--bg-raised);
+  background: var(--card-bg);
   border: 1px solid var(--border);
   border-top-width: 3px;
   cursor: pointer;

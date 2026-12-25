@@ -16,7 +16,7 @@ const layoutClass = computed(() => 'tool-card--' + props.layout)
 
 <style scoped>
 .tool-card {
-  background: var(--bg-raised);
+  background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 8px;

@@ -45,6 +45,9 @@ export function useTheme() {
       root.style.setProperty('--nav-bg', bgRaised)
     }
 
+    // 卡片颜色：自定义优先，未选时保持实色 raised（与改动前卡片底色一致）
+    root.style.setProperty('--card-bg', store.cardColor || bgRaised)
+
     document.body.classList.toggle('glass-on', !!store.enableGlass)
 
     // 毛玻璃
@@ -102,7 +105,7 @@ export function useTheme() {
   watch(
     () => [
       store.theme, store.accent, store.radius,
-      store.bgColor, store.textColor, store.navColor,
+      store.bgColor, store.textColor, store.navColor, store.cardColor,
       store.fontSize, store.enableGlass, store.reduceMotion, store.bgAnimation
     ],
     apply,

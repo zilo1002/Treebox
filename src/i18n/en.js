@@ -53,6 +53,7 @@ export default {
     bgColor: 'Background',
     textColor: 'Text',
     navColor: 'Navbar',
+    cardColor: 'Cards',
     eyeCare: 'Eye Care Colors',
     bgAnimation: 'Background Animation',
     uploadAnimation: 'Upload',

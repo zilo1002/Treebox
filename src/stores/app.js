@@ -1,4 +1,4 @@
-﻿import { defineStore } from 'pinia'
+import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { defaultCategories } from '../data/tools'
 
@@ -69,6 +69,7 @@ export const useAppStore = defineStore('app', () => {
   const bgColor = ref(saved?.bgColor || '')
   const textColor = ref(saved?.textColor || '')
   const navColor = ref(saved?.navColor || '')
+  const cardColor = ref(saved?.cardColor || '')
   const locale = ref(saved?.locale || 'auto')
   const bgAnimation = ref(saved?.bgAnimation || '')
   const fontSize = ref(saved?.fontSize ?? 16)
@@ -144,6 +145,7 @@ export const useAppStore = defineStore('app', () => {
       bgColor: bgColor.value,
       textColor: textColor.value,
       navColor: navColor.value,
+      cardColor: cardColor.value,
       locale: locale.value,
       bgAnimation: bgAnimation.value,
       fontSize: fontSize.value,
@@ -155,12 +157,12 @@ export const useAppStore = defineStore('app', () => {
 
   watch([
     categories, favorites, theme, accent, grid, navGrid, radius,
-    bgColor, textColor, navColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion
+    bgColor, textColor, navColor, cardColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion
   ], persist, { deep: true })
 
   return {
     categories, favorites, theme, accent, grid, navGrid, radius, opened,
-    bgColor, textColor, navColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion,
+    bgColor, textColor, navColor, cardColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion,
     isDark, allTools, favTools,
     toggleFav, isFav, addCategory, addTool,
     findTool, findCategory, persist,

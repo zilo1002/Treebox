@@ -666,7 +666,7 @@ const NewsCard = defineComponent({
 .dn-face {
   position: absolute; inset: 0; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: var(--bg-raised, #FAFBF7);
+  background: var(--card-bg, #FAFBF7);
   border: 1px solid var(--border); border-radius: var(--radius);
   display: flex; flex-direction: column;
 }

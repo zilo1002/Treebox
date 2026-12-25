@@ -61,6 +61,7 @@ export default {
     bgColor: '背景色',
     textColor: '文字色',
     navColor: '导航栏色',
+    cardColor: '卡片色',
     eyeCare: '护眼色推荐',
     bgAnimation: '背景动画',
     uploadAnimation: '上传动画',
