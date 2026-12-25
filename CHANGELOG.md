@@ -2,6 +2,12 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.5.1] - 2026-12-25
+
+### 变更
+
+- 登录注册切到 Supabase Auth：注册、登录、邮箱验证与重发、忘记密码、改密码、注销账号都走 Supabase；个人信息（昵称/头像）与每日资讯收藏存 Supabase 的 profiles/favorites 表，两表都开 RLS、只能读写自己的行，前端只带公开的 Publishable Key。旧 Turso 账号的密码哈希不能迁移，旧用户用同邮箱重新注册即可，本机收藏登录后合并同步到 Supabase；只存在旧云端的收藏不自动迁。每日资讯数据仍读原后端/静态 daily.json，不受账号迁移影响
+
 ## [1.5.0] - 2026-12-25
 
 ### 新增

@@ -5,7 +5,7 @@
       <span v-else>登录 / 注册 · 同步到云端，换设备能拉回来 {{ open ? '▴' : '▾' }}</span>
     </button>
     <div v-if="open" class="account-body">
-      <template v-if="isLoggedIn">
+      <template v-if="isLoggedIn && mode !== 'reset'">
         <div class="profile-head">
           <div class="avatar" :style="{ background: avatarBg }">{{ avatarText }}</div>
           <div class="profile-head-text">
@@ -112,10 +112,11 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  getAuthUser, registerAccount, loginAccount, logoutAccount, clearAuthSession,
-  verifyEmailToken, resendVerification, forgotPassword, resetPassword,
+  getAuthUser, initializeAuth, isPasswordRecoveryPending, registerAccount, loginAccount, logoutAccount, clearAuthSession,
+  resendVerification, forgotPassword, resetPassword,
   fetchProfile, updateProfile, changePassword, deleteAccount,
 } from '../lib/auth.js'
+import { authCallbackType, authCallbackHadCode } from '../lib/supabase.js'
 import { syncFavoritesMerge, readLocalFavorites } from '../lib/favoritesSync.js'
 
 const { t } = useI18n()
@@ -204,22 +205,46 @@ function readHashParams() {
   if (i < 0) return {}
   try { return Object.fromEntries(new URLSearchParams(h.slice(i + 1))) } catch { return {} }
 }
-function cleanHash() {
-  try { window.history.replaceState(null, '', window.location.href.split('#')[0] + '#/account') } catch { /* ignore */ }
+function cleanAuthUrl() {
+  try {
+    const url = new URL(window.location.href)
+    for (const key of ['code', 'type', 'token_hash', 'error', 'error_code', 'error_description']) {
+      url.searchParams.delete(key)
+    }
+    url.hash = '#/account'
+    window.history.replaceState(null, '', url.toString())
+  } catch { /* ignore */ }
 }
 async function handleLinkParams() {
   const params = readHashParams()
-  if (params.verify) {
-    open.value = true; accountBusy.value = true
-    try {
-      const data = await verifyEmailToken(params.verify)
-      if (data.user) accountEmail.value = data.user.email || accountEmail.value
+  const callbackType = authCallbackType || params.type || ''
+  accountBusy.value = true
+  try {
+    // Supabase 邮件链接会先换成 session；recovery session 也算已登录，
+    // 所以要靠 callback type 把界面切到重置密码，而不是个人信息页。
+    await initializeAuth()
+    authUser.value = getAuthUser()
+    if (callbackType === 'recovery' || isPasswordRecoveryPending()) {
+      resetToken.value = 'supabase-recovery'; mode.value = 'reset'; open.value = true
+      accountError.value = ''
+    } else if ((callbackType === 'signup' || callbackType === 'email_change' || authCallbackHadCode) && authUser.value) {
+      open.value = true
+      accountEmail.value = authUser.value.email || accountEmail.value
       accountMsg.value = t('settings.verifySuccess'); accountError.value = ''
-    } catch (e) { accountError.value = errText(e) }
-    finally { accountBusy.value = false; cleanHash() }
-  } else if (params.reset) {
-    resetToken.value = params.reset; mode.value = 'reset'; open.value = true
-    cleanHash()
+      syncProfileForm()
+    } else if (params.verify || params.reset) {
+      // 旧 Turso 邮件链接在切到 Supabase 后不再有效，明确提示重新申请。
+      open.value = true
+      accountError.value = t('settings.tokenInvalid')
+    }
+  } catch (e) {
+    if (callbackType || params.verify || params.reset) {
+      open.value = true
+      accountError.value = errText(e)
+    }
+  } finally {
+    accountBusy.value = false
+    if (callbackType || authCallbackHadCode || params.verify || params.reset) cleanAuthUrl()
   }
 }
 
@@ -281,6 +306,7 @@ async function doReset() {
   accountBusy.value = true
   try {
     await resetPassword(resetToken.value, resetForm.value.next)
+    authUser.value = null
     accountMsg.value = t('settings.resetSuccess')
     mode.value = 'login'; resetToken.value = ''
     resetForm.value = { next: '', confirm: '' }

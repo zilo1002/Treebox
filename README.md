@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.0-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.1-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -126,9 +126,9 @@
 ### 本地存储
 
 - 设置与自定义分类：浏览器 `localStorage`（键名 `toolbox_v1`、`toolbox_locale`）
-- 每日资讯收藏：本机存储（键名 `treebox-daily-favorites-v1`），整卡保存，刷新不删；登录后同一份收藏还会同步到后端数据库
+- 每日资讯收藏：本机存储（键名 `treebox-daily-favorites-v1`），整卡保存，刷新不删；登录后同一份收藏还会同步到 Supabase
 - 计算器历史与汇率缓存：本机存储（键名 `treebox-calc-history`、`treebox-live-rates`）
-- 设置与分类只存设备本地；登录后只有每日资讯收藏会同步到后端（密码只存哈希，登录 token 只存在本机）；为兼容已有网页版数据，内部存储键名保持不变
+- 设置与分类只存设备本地；登录后个人信息与每日资讯收藏会同步到 Supabase（账号密码由 Supabase Auth 管理，数据表开了 RLS、只能读写自己的行；登录 session 只存在本机）；为兼容已有网页版数据，内部存储键名保持不变
 
 ### 数据删除
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.1] - 2026-12-25
+
+- 变更：登录注册切到 Supabase Auth（邮箱验证、找回密码、改密码、注销都走 Supabase），个人信息与每日资讯收藏存 Supabase 并开 RLS 只读写自己的行；旧 Turso 账号密码不能迁移，旧用户用同邮箱重新注册后，本机收藏会合并同步。每日资讯数据仍走原后端/静态文件，不受影响
 
 ### [1.5.0] - 2026-12-25
 
@@ -409,7 +413,7 @@ Banyanbaum/
 - Settings and custom categories: browser `localStorage` (`toolbox_v1`, `toolbox_locale`)
 - Daily news favorites: on-device storage (`treebox-daily-favorites-v1`), whole cards, surviving refreshes
 - Calculator history and exchange-rate cache: on-device storage (`treebox-calc-history`, `treebox-live-rates`)
-- Settings and categories stay on the device; after signing in with an email account, Daily News favorites also sync to the backend (passwords are stored hashed only); internal storage keys are kept unchanged for compatibility with existing web data
+- Settings and categories stay on the device; after signing in with an email account, the profile and Daily News favorites also sync to Supabase (passwords are managed by Supabase Auth and the tables use row-level security so each account can only access its own rows); internal storage keys are kept unchanged for compatibility with existing web data
 
 **Data deletion**
 
@@ -482,6 +486,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.1] - 2026-12-25
+
+- Changed: sign-in/registration now runs on Supabase Auth (email verification, password recovery, password change and account deletion included); the profile and Daily News favorites live in Supabase behind row-level security. Old Turso account passwords cannot be migrated, so existing users re-register with the same email and their local favorites merge-sync on sign-in. Daily News data still comes from the original backend/static file
 
 #### [1.5.0] - 2026-12-25
 

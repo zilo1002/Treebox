@@ -1,12 +1,24 @@
-// 账号登录：邮箱密码注册/登录走后端接口（Turso 里的 users 表，密码只存哈希）。
-// token 存在本机 localStorage，请求时用 Authorization 头带上；没登录不影响看资讯。
-// 收藏同步在 favoritesSync.js 里，这里只管登录态本身。
+// 账号登录：注册/登录/邮箱验证/找回密码走 Supabase Auth；
+// 个人信息与每日资讯收藏分别存 Supabase 的 profiles / favorites 表，并由 RLS 限制为本人读写。
+// 没登录不影响看资讯和用工具；本机收藏仍是兜底，登录后才跟云端合并。
 import { storageGet, storageSet, storageRemove } from './storage.js'
+import { supabase, isSupabaseConfigured, requireSupabase, getAuthRedirectUrl } from './supabase.js'
 
-export const API_BASE = (import.meta.env.VITE_DAILY_API_BASE || 'https://banyanbaum-backend.vercel.app').replace(/\/+$/, '')
+// 换到 Supabase 后旧 Turso token 不再有效，所以缓存键也换新，避免把旧登录态误显示成已登录。
+const TOKEN_KEY = 'banyanbaum-supabase-token'
+const USER_KEY = 'banyanbaum-supabase-user'
 
-const TOKEN_KEY = 'banyanbaum-auth-token'
-const USER_KEY = 'banyanbaum-auth-user'
+let initializePromise = null
+let authListenerStarted = false
+const RECOVERY_KEY = 'banyanbaum-password-recovery'
+
+export function isPasswordRecoveryPending() {
+  try { return sessionStorage.getItem(RECOVERY_KEY) === '1' } catch { return false }
+}
+
+export function clearPasswordRecoveryPending() {
+  try { sessionStorage.removeItem(RECOVERY_KEY) } catch { /* ignore */ }
+}
 
 export function getAuthToken() {
   return storageGet(TOKEN_KEY) || ''
@@ -30,8 +42,8 @@ function dispatchAuthChanged() {
 }
 
 export function saveAuthSession(token, user) {
-  storageSet(TOKEN_KEY, token)
-  storageSet(USER_KEY, JSON.stringify(user))
+  if (token) storageSet(TOKEN_KEY, token)
+  if (user) storageSet(USER_KEY, JSON.stringify(user))
   dispatchAuthChanged()
 }
 
@@ -41,145 +53,387 @@ export function clearAuthSession() {
   dispatchAuthChanged()
 }
 
-async function apiCall(path, { method = 'GET', body, auth = false, keepSession = false } = {}) {
-  const headers = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (auth) {
-    const token = getAuthToken()
-    if (token) headers.Authorization = `Bearer ${token}`
-  }
-  let res
-  try {
-    res = await fetch(`${API_BASE}${path}`, {
-      method,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    })
-  } catch {
-    const err = new Error('网络连不上后端，检查网络后再试。')
-    err.code = 'network_error'
-    throw err
-  }
-  let data = {}
-  try { data = await res.json() } catch { /* 非 JSON 响应按下面状态处理 */ }
-  if (!res.ok) {
-    const err = new Error(data?.error?.message || `请求失败（HTTP ${res.status}）`)
-    err.code = data?.error?.code || `http_${res.status}`
-    err.status = res.status
-    err.data = data
-    if (res.status === 401 && auth && !keepSession) clearAuthSession()
-    throw err
-  }
-  return data
-}
-
-export async function registerAccount(email, password) {
-  const data = await apiCall('/api/auth/register', {
-    method: 'POST',
-    body: { email, password },
-  })
-  // 新注册先验证邮箱，不直接发会话；仅老后端若回 token 才保存
-  if (data.token && data.user) saveAuthSession(data.token, data.user)
-  return data
-}
-
-export async function loginAccount(email, password) {
-  const data = await apiCall('/api/auth/login', {
-    method: 'POST',
-    body: { email, password },
-  })
-  saveAuthSession(data.token, data.user)
-  return data.user
-}
-
-export async function logoutAccount() {
-  try {
-    if (getAuthToken()) {
-      await apiCall('/api/auth/logout', { method: 'POST', body: {}, auth: true })
-    }
-  } catch { /* 注销接口失败也清本机登录态，不卡住用户 */ } finally {
-    clearAuthSession()
-  }
-}
-
-/** 启动时确认本地 token 还有效；过期自动清掉登录态（收藏仍在本地，不受影响）。 */
-export async function fetchCurrentUser() {
-  if (!getAuthToken()) return null
-  try {
-    const data = await apiCall('/api/auth/me', { auth: true })
-    if (data.user) {
-      const merged = { ...(getAuthUser() || {}), ...data.user }
-      storageSet(USER_KEY, JSON.stringify(merged))
-      dispatchAuthChanged()
-      return merged
-    }
-    return data.user || null
-  } catch {
-    return getAuthUser()
-  }
-}
-
-export async function fetchCloudFavorites() {
-  return apiCall('/api/favorites', { auth: true })
-}
-
-export async function pushCloudFavorites(items, categories) {
-  return apiCall('/api/favorites', {
-    method: 'PUT',
-    body: { items, categories },
-    auth: true,
-  })
-}
-
 export function saveAuthUser(user) {
   if (!user) return
   const merged = { ...(getAuthUser() || {}), ...user }
   storageSet(USER_KEY, JSON.stringify(merged))
   dispatchAuthChanged()
+  return merged
+}
+
+function normalizeError(error, fallback = '请求失败，请稍后再试。') {
+  if (!error) return new Error(fallback)
+  if (error.code === 'supabase_not_configured') return error
+
+  const raw = String(error.message || error.msg || fallback)
+  const lower = raw.toLowerCase()
+  let message = raw
+  let code = error.code || error.name || 'supabase_error'
+
+  if (lower.includes('email not confirmed') || lower.includes('email_not_confirmed')) {
+    message = '邮箱还没验证，请先去邮箱点验证链接，或重发验证邮件后再登录。'
+    code = 'email_not_verified'
+  } else if (lower.includes('invalid login credentials')) {
+    message = '邮箱或密码不对。'
+    code = 'invalid_credentials'
+  } else if (lower.includes('user already registered') || lower.includes('already been registered')) {
+    message = '这个邮箱已经注册过了，可以直接登录；忘了密码就走找回密码。'
+    code = 'user_already_registered'
+  } else if (lower.includes('password should be') || lower.includes('weak password')) {
+    message = '密码不符合要求，至少要 8 位。'
+    code = 'weak_password'
+  } else if (lower.includes('rate limit') || lower.includes('too many requests')) {
+    message = '操作太频繁了，等一会儿再试。'
+    code = 'rate_limited'
+  } else if (lower.includes('failed to fetch') || lower.includes('network')) {
+    message = '网络连不上 Supabase，检查网络后再试。'
+    code = 'network_error'
+  } else if (lower.includes('invalid') && (lower.includes('token') || lower.includes('otp') || lower.includes('code'))) {
+    message = '链接已过期或已被使用，请重新申请。'
+    code = 'invalid_token'
+  }
+
+  const err = new Error(message)
+  err.code = code
+  err.status = error.status
+  err.cause = error
+  return err
+}
+
+function throwIfError(error, fallback) {
+  if (error) throw normalizeError(error, fallback)
+}
+
+function mapUser(authUser, profile = null, favorites = null) {
+  if (!authUser) return null
+  const meta = authUser.user_metadata || {}
+  const previous = getAuthUser() || {}
+  const sameUser = previous.id === authUser.id ? previous : {}
+  return {
+    ...sameUser,
+    id: authUser.id,
+    email: authUser.email || profile?.email || sameUser.email || '',
+    displayName: profile?.display_name ?? meta.display_name ?? sameUser.displayName ?? '',
+    avatarEmoji: profile?.avatar_emoji ?? meta.avatar_emoji ?? sameUser.avatarEmoji ?? '',
+    avatarColor: profile?.avatar_color ?? meta.avatar_color ?? sameUser.avatarColor ?? '#356B57',
+    emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
+    createdAt: authUser.created_at || profile?.created_at || sameUser.createdAt || null,
+    favoritesCount: favorites ? (Array.isArray(favorites.items) ? favorites.items.length : 0) : sameUser.favoritesCount,
+    favoritesUpdatedAt: favorites ? (favorites.updated_at || null) : sameUser.favoritesUpdatedAt,
+  }
+}
+
+async function fetchProfileRow(userId) {
+  const client = requireSupabase()
+  const { data, error } = await client
+    .from('profiles')
+    .select('id,email,display_name,avatar_emoji,avatar_color,created_at,updated_at')
+    .eq('id', userId)
+    .maybeSingle()
+  throwIfError(error, '读取个人信息失败。')
+  return data
+}
+
+async function fetchFavoritesRow(userId) {
+  const client = requireSupabase()
+  const { data, error } = await client
+    .from('favorites')
+    .select('user_id,items,categories,updated_at')
+    .eq('user_id', userId)
+    .maybeSingle()
+  throwIfError(error, '读取云端收藏失败。')
+  return data
+}
+
+async function ensureProfile(authUser) {
+  if (!authUser) return null
+  const client = requireSupabase()
+  const meta = authUser.user_metadata || {}
+  const { error } = await client.from('profiles').upsert({
+    id: authUser.id,
+    email: authUser.email || '',
+    display_name: meta.display_name || '',
+    avatar_emoji: meta.avatar_emoji || '',
+    avatar_color: meta.avatar_color || '#356B57',
+  }, { onConflict: 'id', ignoreDuplicates: true })
+  throwIfError(error, '创建个人信息失败。')
+  return fetchProfileRow(authUser.id)
+}
+
+async function applySession(session, { enrich = true } = {}) {
+  if (!session?.user) {
+    clearAuthSession()
+    return null
+  }
+
+  // 先用 Auth 用户信息恢复登录态；profiles 表还没建好时，登录本身也不该被拖垮。
+  let user = mapUser(session.user)
+  saveAuthSession(session.access_token || '', user)
+
+  if (enrich) {
+    try {
+      const profile = await ensureProfile(session.user)
+      let favorites = null
+      try { favorites = await fetchFavoritesRow(session.user.id) } catch { /* 收藏表异常不影响登录态 */ }
+      user = mapUser(session.user, profile, favorites)
+      saveAuthSession(session.access_token || '', user)
+    } catch { /* 个人信息表未就绪时保留 Auth 基本信息，保存资料/同步时会明确报错 */ }
+  }
+  return user
+}
+
+function startAuthListener() {
+  if (!isSupabaseConfigured || authListenerStarted) return
+  authListenerStarted = true
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      try { sessionStorage.setItem(RECOVERY_KEY, '1') } catch { /* ignore */ }
+    }
+    if (event === 'SIGNED_OUT' || !session) {
+      clearAuthSession()
+      return
+    }
+    // Supabase 明确提醒不要在回调里直接 await 其它 Supabase 请求，放到下一轮事件循环。
+    setTimeout(() => { applySession(session).catch(() => {}) }, 0)
+  })
+}
+
+/** 启动时恢复 Supabase session，并处理邮箱验证/找回密码链接带回来的 code。 */
+export function initializeAuth() {
+  if (!isSupabaseConfigured) return Promise.resolve(null)
+  if (!initializePromise) {
+    startAuthListener()
+    initializePromise = (async () => {
+      const { data, error } = await supabase.auth.getSession()
+      throwIfError(error, '恢复登录状态失败。')
+      return applySession(data.session)
+    })().catch((error) => {
+      initializePromise = null
+      throw normalizeError(error, '恢复登录状态失败。')
+    })
+  }
+  return initializePromise
+}
+
+async function requireSession() {
+  const client = requireSupabase()
+  await initializeAuth().catch(() => null)
+  const { data, error } = await client.auth.getSession()
+  throwIfError(error, '读取登录状态失败。')
+  if (!data.session?.user) {
+    clearAuthSession()
+    const err = new Error('登录状态已失效，请重新登录。')
+    err.code = 'not_authenticated'
+    throw err
+  }
+  return data.session
+}
+
+export async function registerAccount(email, password) {
+  const client = requireSupabase()
+  const { data, error } = await client.auth.signUp({
+    email: email.trim(),
+    password,
+    options: { emailRedirectTo: getAuthRedirectUrl() },
+  })
+  throwIfError(error, '注册失败。')
+
+  if (data.session?.user) {
+    const user = await applySession(data.session)
+    return { token: data.session.access_token, user, mailConfigured: true }
+  }
+
+  // 开了邮箱验证时 signUp 不发 session；已注册邮箱也可能走这里，避免泄露账号是否存在。
+  return { user: data.user ? mapUser(data.user) : null, mailConfigured: true }
+}
+
+export async function loginAccount(email, password) {
+  const client = requireSupabase()
+  const { data, error } = await client.auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  })
+  throwIfError(error, '登录失败。')
+  return applySession(data.session)
+}
+
+export async function logoutAccount() {
+  try {
+    if (isSupabaseConfigured) await supabase.auth.signOut({ scope: 'local' })
+  } catch { /* 注销接口失败也清本机登录态，不卡住用户 */ } finally {
+    clearAuthSession()
+  }
+}
+
+/** 启动时确认本地 Supabase session 还有效；过期自动清掉登录态。 */
+export async function fetchCurrentUser() {
+  if (!isSupabaseConfigured) return null
+  const client = requireSupabase()
+  await initializeAuth().catch(() => null)
+  const { data, error } = await client.auth.getUser()
+  if (error || !data.user) {
+    clearAuthSession()
+    return null
+  }
+  const { data: sessionData } = await client.auth.getSession()
+  return applySession(sessionData.session)
+}
+
+export async function fetchCloudFavorites() {
+  const session = await requireSession()
+  const row = await fetchFavoritesRow(session.user.id)
+  return {
+    items: Array.isArray(row?.items) ? row.items : [],
+    categories: Array.isArray(row?.categories) ? row.categories : [],
+    updatedAt: row?.updated_at || null,
+  }
+}
+
+export async function pushCloudFavorites(items, categories) {
+  const client = requireSupabase()
+  const session = await requireSession()
+  const payload = {
+    user_id: session.user.id,
+    items: Array.isArray(items) ? items : [],
+    categories: Array.isArray(categories) ? categories : [],
+    updated_at: new Date().toISOString(),
+  }
+  const { data, error } = await client
+    .from('favorites')
+    .upsert(payload, { onConflict: 'user_id' })
+    .select('user_id,items,categories,updated_at')
+    .single()
+  throwIfError(error, '同步收藏到 Supabase 失败。')
+  saveAuthUser({
+    favoritesCount: Array.isArray(data.items) ? data.items.length : 0,
+    favoritesUpdatedAt: data.updated_at || payload.updated_at,
+  })
+  return {
+    items: Array.isArray(data.items) ? data.items : [],
+    categories: Array.isArray(data.categories) ? data.categories : [],
+    updatedAt: data.updated_at || payload.updated_at,
+  }
 }
 
 export async function verifyEmailToken(token) {
-  return apiCall('/api/auth/verify', { method: 'POST', body: { token } })
+  const client = requireSupabase()
+  const { data, error } = await client.auth.verifyOtp({
+    token_hash: token,
+    type: 'signup',
+  })
+  throwIfError(error, '邮箱验证失败。')
+  const user = data.session ? await applySession(data.session) : mapUser(data.user)
+  return { user }
 }
 
 export async function resendVerification(email) {
-  return apiCall('/api/auth/resend-verification', { method: 'POST', body: { email } })
+  const client = requireSupabase()
+  const { data, error } = await client.auth.resend({
+    type: 'signup',
+    email: email.trim(),
+    options: { emailRedirectTo: getAuthRedirectUrl() },
+  })
+  throwIfError(error, '重发验证邮件失败。')
+  return data
 }
 
 export async function forgotPassword(email) {
-  return apiCall('/api/auth/forgot-password', { method: 'POST', body: { email } })
+  const client = requireSupabase()
+  const { data, error } = await client.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: getAuthRedirectUrl(),
+  })
+  throwIfError(error, '发送重置邮件失败。')
+  return data
 }
 
-export async function resetPassword(token, password) {
-  return apiCall('/api/auth/reset-password', { method: 'POST', body: { token, password } })
+export async function resetPassword(_token, password) {
+  const client = requireSupabase()
+  // 找回密码链接回来后 Supabase 会建立 recovery session；新密码直接更新到当前账号。
+  await requireSession()
+  const { data, error } = await client.auth.updateUser({ password })
+  throwIfError(error, '重置密码失败。')
+  try { await client.auth.signOut({ scope: 'others' }) } catch { /* 其它设备下次刷新时失效 */ }
+  try { await client.auth.signOut({ scope: 'local' }) } catch { /* 下面统一清本机状态 */ }
+  clearPasswordRecoveryPending()
+  clearAuthSession()
+  return { user: mapUser(data.user) }
 }
 
 export async function fetchProfile() {
-  const data = await apiCall('/api/auth/profile', { auth: true })
-  if (data.user) saveAuthUser(data.user)
-  return data.user
+  const session = await requireSession()
+  const profile = await ensureProfile(session.user)
+  let favorites = null
+  try { favorites = await fetchFavoritesRow(session.user.id) } catch { /* 收藏概况读不到不挡个人信息 */ }
+  const user = mapUser(session.user, profile, favorites)
+  saveAuthSession(session.access_token || '', user)
+  return user
 }
 
 export async function updateProfile(patch) {
-  const data = await apiCall('/api/auth/profile', { method: 'PUT', body: patch, auth: true })
-  if (data.user) saveAuthUser(data.user)
-  return data.user
+  const client = requireSupabase()
+  const session = await requireSession()
+  const row = {
+    id: session.user.id,
+    email: session.user.email || '',
+    display_name: String(patch.displayName || '').slice(0, 30),
+    avatar_emoji: String(patch.avatarEmoji || '').slice(0, 16),
+    avatar_color: String(patch.avatarColor || '#356B57').slice(0, 32),
+    updated_at: new Date().toISOString(),
+  }
+  const { data, error } = await client
+    .from('profiles')
+    .upsert(row, { onConflict: 'id' })
+    .select('id,email,display_name,avatar_emoji,avatar_color,created_at,updated_at')
+    .single()
+  throwIfError(error, '保存个人信息失败。')
+
+  // 同步一份到 Auth metadata，换设备刚登录、profile 还没拉下来时也能先显示。
+  try {
+    await client.auth.updateUser({
+      data: {
+        display_name: row.display_name,
+        avatar_emoji: row.avatar_emoji,
+        avatar_color: row.avatar_color,
+      },
+    })
+  } catch { /* profiles 表已保存成功，metadata 失败不回滚 */ }
+
+  const user = mapUser(session.user, data)
+  saveAuthSession(session.access_token || '', user)
+  return user
+}
+
+async function verifyCurrentPassword(password) {
+  const client = requireSupabase()
+  const session = await requireSession()
+  const email = session.user.email
+  if (!email) {
+    const err = new Error('当前账号没有邮箱，无法校验密码。')
+    err.code = 'email_missing'
+    throw err
+  }
+  const { data, error } = await client.auth.signInWithPassword({ email, password })
+  throwIfError(error, '当前密码不对。')
+  if (data.session) await applySession(data.session, { enrich: false })
+  return data.session || session
 }
 
 export async function changePassword(currentPassword, newPassword) {
-  return apiCall('/api/auth/change-password', {
-    method: 'POST',
-    body: { currentPassword, newPassword },
-    auth: true,
-    keepSession: true,
-  })
+  const client = requireSupabase()
+  await verifyCurrentPassword(currentPassword)
+  const { data, error } = await client.auth.updateUser({ password: newPassword })
+  throwIfError(error, '修改密码失败。')
+  try { await client.auth.signOut({ scope: 'others' }) } catch { /* 其它设备下次刷新时失效 */ }
+  return { user: mapUser(data.user) }
 }
 
 export async function deleteAccount(password) {
-  return apiCall('/api/auth/delete-account', {
-    method: 'POST',
-    body: { password },
-    auth: true,
-    keepSession: true,
-  })
+  const client = requireSupabase()
+  await verifyCurrentPassword(password)
+  // 前端 publishable key 不能直接删 Auth 用户；数据库里预置了只能删自己的 RPC。
+  const { error } = await client.rpc('delete_current_user')
+  throwIfError(error, '注销账号失败。')
+  try { await client.auth.signOut({ scope: 'local' }) } catch { /* 账号已删，统一清本机状态 */ }
+  clearAuthSession()
+  return { ok: true }
 }
