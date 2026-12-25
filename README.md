@@ -222,6 +222,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.4.2] - 2026-12-25
+
+- 变更：全局「我的收藏」页顶部加全站通用登录/注册入口（与每日资讯收藏旁共用同一账号与同步逻辑），设置里不放账号区；工具收藏仍存本机
+
 ### [1.4.1] - 2026-12-25
 
 - 变更：登录/注册入口从设置顶部移到每日资讯「收藏」旁，设置里不再显示账号区；账号与收藏同步逻辑不变
@@ -462,6 +466,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.4.2] - 2026-12-25
+
+- Changed: added a site-wide sign-in/registration entry at the top of the global Favorites page, sharing the same account panel and sync logic as the one beside Daily News favorites; no account section in Settings. Tool favorites stay local
 
 #### [1.4.1] - 2026-12-25
 
