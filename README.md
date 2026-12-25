@@ -222,6 +222,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.5.0] - 2026-12-25
+
+- 新增：账号加邮箱验证与忘记密码找回（新注册验证后才可登录，存量账号保留可登录）；「我」页个人信息补全：昵称/头像表情与底色可改存后端、邮箱验证状态与注册时间、收藏概况与同步、改密码、输密码二次确认注销账号
+
 ### [1.4.5] - 2026-12-25
 
 - 变更：登录/注册成为底部导航第 4 个图标（「收藏」右边），未登录显示「登录注册」、登录后显示「我」，点开为全站通用账号页；「我的收藏」页顶部面板移除，设置里不放账号区
@@ -478,6 +482,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.0] - 2026-12-25
+
+- Added: email verification and forgot-password recovery (new accounts must verify before signing in; existing accounts keep working). The Me page is now complete: editable display name/avatar emoji & color stored on the server, read-only email with verification status and registration date, cloud/local favorite counts with last sync and manual sync, change password, and password-confirmed two-step account deletion
 
 #### [1.4.5] - 2026-12-25
 

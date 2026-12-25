@@ -41,7 +41,7 @@ export function clearAuthSession() {
   dispatchAuthChanged()
 }
 
-async function apiCall(path, { method = 'GET', body, auth = false } = {}) {
+async function apiCall(path, { method = 'GET', body, auth = false, keepSession = false } = {}) {
   const headers = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (auth) {
@@ -66,7 +66,8 @@ async function apiCall(path, { method = 'GET', body, auth = false } = {}) {
     const err = new Error(data?.error?.message || `请求失败（HTTP ${res.status}）`)
     err.code = data?.error?.code || `http_${res.status}`
     err.status = res.status
-    if (res.status === 401 && auth) clearAuthSession()
+    err.data = data
+    if (res.status === 401 && auth && !keepSession) clearAuthSession()
     throw err
   }
   return data
@@ -77,8 +78,9 @@ export async function registerAccount(email, password) {
     method: 'POST',
     body: { email, password },
   })
-  saveAuthSession(data.token, data.user)
-  return data.user
+  // 新注册先验证邮箱，不直接发会话；仅老后端若回 token 才保存
+  if (data.token && data.user) saveAuthSession(data.token, data.user)
+  return data
 }
 
 export async function loginAccount(email, password) {
@@ -105,6 +107,12 @@ export async function fetchCurrentUser() {
   if (!getAuthToken()) return null
   try {
     const data = await apiCall('/api/auth/me', { auth: true })
+    if (data.user) {
+      const merged = { ...(getAuthUser() || {}), ...data.user }
+      storageSet(USER_KEY, JSON.stringify(merged))
+      dispatchAuthChanged()
+      return merged
+    }
     return data.user || null
   } catch {
     return getAuthUser()
@@ -120,5 +128,58 @@ export async function pushCloudFavorites(items, categories) {
     method: 'PUT',
     body: { items, categories },
     auth: true,
+  })
+}
+
+export function saveAuthUser(user) {
+  if (!user) return
+  const merged = { ...(getAuthUser() || {}), ...user }
+  storageSet(USER_KEY, JSON.stringify(merged))
+  dispatchAuthChanged()
+}
+
+export async function verifyEmailToken(token) {
+  return apiCall('/api/auth/verify', { method: 'POST', body: { token } })
+}
+
+export async function resendVerification(email) {
+  return apiCall('/api/auth/resend-verification', { method: 'POST', body: { email } })
+}
+
+export async function forgotPassword(email) {
+  return apiCall('/api/auth/forgot-password', { method: 'POST', body: { email } })
+}
+
+export async function resetPassword(token, password) {
+  return apiCall('/api/auth/reset-password', { method: 'POST', body: { token, password } })
+}
+
+export async function fetchProfile() {
+  const data = await apiCall('/api/auth/profile', { auth: true })
+  if (data.user) saveAuthUser(data.user)
+  return data.user
+}
+
+export async function updateProfile(patch) {
+  const data = await apiCall('/api/auth/profile', { method: 'PUT', body: patch, auth: true })
+  if (data.user) saveAuthUser(data.user)
+  return data.user
+}
+
+export async function changePassword(currentPassword, newPassword) {
+  return apiCall('/api/auth/change-password', {
+    method: 'POST',
+    body: { currentPassword, newPassword },
+    auth: true,
+    keepSession: true,
+  })
+}
+
+export async function deleteAccount(password) {
+  return apiCall('/api/auth/delete-account', {
+    method: 'POST',
+    body: { password },
+    auth: true,
+    keepSession: true,
   })
 }
