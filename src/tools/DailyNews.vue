@@ -89,7 +89,9 @@
     <!-- 收藏 -->
     <template v-if="mode === 'favorites'">
       <p class="dn-meta dn-weekly-meta">
-        收藏存在本机浏览器，整卡保存，每日/每周刷新不会删；清浏览器数据会删。
+        收藏整卡保存在本机浏览器，每日/每周刷新不会删；清浏览器数据会删本机这份。
+        <template v-if="isLoggedIn">已登录（{{ authUser.email }}）：收藏还会同步到云端，本机仍保留一份兜底。</template>
+        <template v-else>登录后收藏可同步到云端，换设备也能拉回来；不登录也能正常看资讯。</template>
       </p>
       <div class="dn-chips">
         <button :class="{ active: favFilter === 'all' }" @click="favFilter = 'all'">
@@ -143,6 +145,8 @@
 <script setup>
 import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
 import { storageGet, storageSet } from '../lib/storage.js'
+import { getAuthToken, getAuthUser } from '../lib/auth.js'
+import { scheduleFavoritesPush, syncFavoritesMerge } from '../lib/favoritesSync.js'
 
 const props = defineProps({ tool: { type: Object, default: null } })
 
@@ -162,6 +166,18 @@ function openLightbox(it) { lightboxErr.value = false; lightbox.value = it }
 function closeLightbox() { lightbox.value = null; lightboxErr.value = false }
 function imgSrc(url) { return (url || '').replace(/^http:\/\//i, 'https://') }
 const favError = ref('')
+const authUser = ref(getAuthUser())
+const isLoggedIn = computed(() => !!authUser.value)
+function onAuthChanged() {
+  authUser.value = getAuthUser()
+  if (getAuthToken()) {
+    // 登录成功后把本机和云端合并（设置里登录时也做过一遍；这里兜住组件后打开的路径）
+    syncFavoritesMerge().then(() => loadFavorites()).catch(() => {})
+  }
+}
+function onFavoritesChanged() {
+  loadFavorites()
+}
 
 /* ---------- 收藏：localStorage 整卡快照，刷新/部署不删 ---------- */
 const FAV_KEY = 'treebox-daily-favorites-v1'
@@ -198,6 +214,8 @@ function saveFavorites() {
       favError.value = '收藏没存上：浏览器存储已满，删几条旧收藏再试。'
     }
   }
+  // 已登录时把当前整份收藏防抖推到云端；未登录或推送失败都只存本机，不打扰浏览
+  scheduleFavoritesPush(favorites.value, favCustomCats.value)
 }
 const favIds = computed(() => new Set(favorites.value.map(f => f.id)))
 function toggleFav(it) {
@@ -249,7 +267,7 @@ const favItems = computed(() =>
 
 /* ---------- 数据加载 ---------- */
 // 每日资讯数据源：后端（Turso 只读接口）优先，静态 daily.json 兜底。
-// 收藏、已读状态、自定义分类仍只存本机，不上后端。
+// 收藏主存本机，登录后额外同步到云端；已读状态、自定义分类仍只存本机。
 const DAILY_API_BASE = (import.meta.env.VITE_DAILY_API_BASE || 'https://banyanbaum-backend.vercel.app').replace(/\/+$/, '')
 function isValidDaily(d) {
   return !!d && /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') && Array.isArray(d.sections) && d.sections.length > 0 && Number(d.totals?.items) > 0
@@ -319,8 +337,20 @@ async function load() {
   }
 }
 function onKey(e) { if (e.key === 'Escape') closeLightbox() }
-onMounted(() => { loadFavorites(); load(); window.addEventListener('keydown', onKey) })
-onUnmounted(() => window.removeEventListener('keydown', onKey))
+onMounted(() => {
+  loadFavorites(); load()
+  window.addEventListener('keydown', onKey)
+  window.addEventListener('banyanbaum-auth-changed', onAuthChanged)
+  window.addEventListener('banyanbaum-favorites-changed', onFavoritesChanged)
+  if (getAuthToken()) {
+    syncFavoritesMerge().then(() => loadFavorites()).catch(() => { /* 云端连不上时只用本机收藏 */ })
+  }
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('banyanbaum-auth-changed', onAuthChanged)
+  window.removeEventListener('banyanbaum-favorites-changed', onFavoritesChanged)
+})
 
 /* ---------- 每日 / 本周列表 ---------- */
 const modeSections = computed(() =>

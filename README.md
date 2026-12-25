@@ -61,7 +61,7 @@
 
 ### 🗞️ 每日资讯
 
-- 时尚 / AI / 健康 / 综合四大区、95 个子分类，只收近一个月内、能取到全文的文章，爬虫每天北京时间 00:00 自动抓取；卡片可翻面看原文、可放大图片、可收藏到本机（含自建分类）与「本周整理」
+- 时尚 / AI / 健康 / 综合四大区、95 个子分类，只收近一个月内、能取到全文的文章，爬虫每天北京时间 00:00 自动抓取；卡片可翻面看原文、可放大图片、可收藏（本机整卡保存，登录后同步云端，含自建分类）与「本周整理」
 
 ---
 
@@ -89,8 +89,8 @@
 
 1. 打开 Banyanbaum 网页版，首页是工具书架，点击分类进入工具列表，再点具体工具开始使用
 2. 需要处理文件的工具按页面提示选择文件；大多数处理直接在设备本地完成，转换库已随网页打包，个别联网功能（汇率、GitHub/Gitee 下载）需要网络（见「隐私与权限」）
-3. 每日资讯：点卡片翻面看原文与来源链接，点图片放大；点收藏把整卡存到本机，可自建收藏分类。网页版每次打开都会拉取最新数据文件
-4. 设置：可切换中英文、深浅色与背景、导航栏色、卡片色与毛玻璃效果，各项颜色点重置即恢复默认；设置、分类与收藏都只存本机，不做账号同步
+3. 每日资讯：点卡片翻面看原文与来源链接，点图片放大；点收藏把整卡存到本机，可自建收藏分类。登录后收藏自动同步到云端，换设备登录同一账号可拉回。网页版每次打开都会拉取最新数据文件
+4. 设置：可切换中英文、深浅色与背景、导航栏色、卡片色与毛玻璃效果，各项颜色点重置即恢复默认；设置顶部可注册/登录账号，登录后每日资讯收藏同步到云端（本机仍保留兜底）
 5. 计算器汇率：打开工具时联网拉取当日汇率，拉到后存本机，离线时直接用上次拉到的汇率；从未拉到过时使用内置静态汇率
 
 ---
@@ -126,9 +126,9 @@
 ### 本地存储
 
 - 设置与自定义分类：浏览器 `localStorage`（键名 `toolbox_v1`、`toolbox_locale`）
-- 每日资讯收藏：本机存储（键名 `treebox-daily-favorites-v1`），整卡保存，刷新不删
+- 每日资讯收藏：本机存储（键名 `treebox-daily-favorites-v1`），整卡保存，刷新不删；登录后同一份收藏还会同步到后端数据库
 - 计算器历史与汇率缓存：本机存储（键名 `treebox-calc-history`、`treebox-live-rates`）
-- 上述数据只存设备本地，不做云同步、不上传账号；为兼容已有网页版数据，内部存储键名保持不变
+- 设置与分类只存设备本地；登录后只有每日资讯收藏会同步到后端（密码只存哈希，登录 token 只存在本机）；为兼容已有网页版数据，内部存储键名保持不变
 
 ### 数据删除
 
@@ -222,6 +222,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.4.0] - 2026-12-25
+
+- 新增：网页版新增邮箱密码账号登录/注册（设置面板顶部），不登录照样看资讯用工具；每日资讯收藏登录后同步到后端 Turso，本机整卡快照保留兜底，登录时本机与云端按文章合并，换设备登录同一账号可拉回
+
 ### [1.3.10] - 2026-12-25
 
 - 变更：每日资讯抓取时间由北京时间 06:00 改到 00:00，后端定时同步停用、仅保留手动触发；数据规则不变
@@ -269,7 +273,7 @@ Banyanbaum/
 ## ❓ 常见问题
 
 **我的收藏和设置会自动同步吗？**
-不会。设置、收藏、分类都只存在本机，不登录、无云同步；换设备或清除应用数据后需重新设置。
+设置和分类只在本机。每日资讯收藏默认存本机；用邮箱注册登录后，收藏会自动同步到云端（本机仍保留一份），换设备登录同一账号就能拉回来。清除浏览器数据会删本机的设置与收藏，云端那份登录后还能拉回。
 
 **断网还能用吗？**
 界面、已打包的转换库和已缓存的资讯数据可离线打开；汇率拉取和 GitHub/Gitee 下载等联网工具需要网络，汇率离线时使用上次拉到的值。
@@ -381,7 +385,7 @@ Banyanbaum/
 - Settings and custom categories: browser `localStorage` (`toolbox_v1`, `toolbox_locale`)
 - Daily news favorites: on-device storage (`treebox-daily-favorites-v1`), whole cards, surviving refreshes
 - Calculator history and exchange-rate cache: on-device storage (`treebox-calc-history`, `treebox-live-rates`)
-- All of the above stays on the device with no cloud sync; internal storage keys are kept unchanged for compatibility with existing web data
+- Settings and categories stay on the device; after signing in with an email account, Daily News favorites also sync to the backend (passwords are stored hashed only); internal storage keys are kept unchanged for compatibility with existing web data
 
 **Data deletion**
 
@@ -455,6 +459,10 @@ Banyanbaum/
 
 ### Version History
 
+#### [1.4.0] - 2026-12-25
+
+- Added: email/password sign-in and registration in Settings (reading news and using tools still works signed out). After signing in, Daily News favorites sync to the backend while this device keeps its own full-card copy as a fallback; local and cloud favorites merge by article on sign-in, so another device signed into the same account can pull them back
+
 #### [1.3.9] - 2026-12-25
 
 - Changed: the daily-news crawler now writes each batch straight into the Turso backend database (primary path); the static data file and the backend's daily scheduled sync remain fallbacks, and the direct write skips cleanly when no database secret is configured
@@ -490,7 +498,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 ### FAQ
 
 **Will my favorites and settings sync automatically?**
-No. Settings, favorites and categories live only on this device — no account and no cloud sync; switching devices or clearing app data means setting things up again.
+Settings and categories stay on this device. Daily News favorites live here by default; after you register/sign in with an email, they also sync to the cloud (this device keeps its own copy), so signing in on another device pulls them back. Clearing browser data removes local settings and favorites; the cloud copy comes back after sign-in.
 
 **Can I use it offline?**
 The interface, bundled converter libraries and cached news data open offline. Network tools such as exchange-rate fetching and GitHub/Gitee downloads need a connection; offline rates fall back to the last fetched values.

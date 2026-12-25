@@ -11,6 +11,44 @@
         </div>
         <div class="settings-body">
 
+          <!-- 账号：邮箱密码登录/注册；不登录不影响看资讯，登录后本机收藏合并同步到云端 -->
+          <div class="setting-group">
+            <label>{{ $t('settings.account') }}</label>
+            <template v-if="authUser">
+              <p class="account-email">{{ authUser.email }}</p>
+              <p class="layout-hint">{{ $t('settings.accountLoggedInHint') }}</p>
+              <p v-if="accountMsg" class="layout-hint">{{ accountMsg }}</p>
+              <p v-if="accountError" class="account-error">{{ accountError }}</p>
+              <div class="account-actions">
+                <button class="reset-btn" :disabled="accountBusy" @click="manualSync">{{ $t('settings.syncFavorites') }}</button>
+                <button class="reset-btn" :disabled="accountBusy" @click="doLogout">{{ $t('settings.logout') }}</button>
+              </div>
+            </template>
+            <template v-else>
+              <p class="layout-hint">{{ $t('settings.accountHint') }}</p>
+              <input
+                v-model.trim="accountEmail"
+                type="email"
+                class="account-input"
+                :placeholder="$t('settings.emailPlaceholder')"
+                autocomplete="username"
+              />
+              <input
+                v-model="accountPassword"
+                type="password"
+                class="account-input"
+                :placeholder="$t('settings.passwordPlaceholder')"
+                autocomplete="current-password"
+                @keyup.enter="doLogin"
+              />
+              <p v-if="accountError" class="account-error">{{ accountError }}</p>
+              <div class="account-actions">
+                <button class="reset-btn" :disabled="accountBusy" @click="doLogin">{{ $t('settings.login') }}</button>
+                <button class="reset-btn" :disabled="accountBusy" @click="doRegister">{{ $t('settings.register') }}</button>
+              </div>
+            </template>
+          </div>
+
           <!-- 语言 -->
           <div class="setting-group">
             <label>{{ $t('settings.language') }}</label>
@@ -188,15 +226,93 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { storageSet } from '../lib/storage.js'
+import { getAuthUser, registerAccount, loginAccount, logoutAccount } from '../lib/auth.js'
+import { syncFavoritesMerge } from '../lib/favoritesSync.js'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '../stores/app'
 import pkg from '../../package.json'
 
 const store = useAppStore()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const visible = ref(false)
 const fileInput = ref(null)
 const appVersion = pkg.version
+
+// === 账号登录 ===
+const authUser = ref(getAuthUser())
+const accountEmail = ref('')
+const accountPassword = ref('')
+const accountBusy = ref(false)
+const accountMsg = ref('')
+const accountError = ref('')
+
+function refreshAuthUser() {
+  authUser.value = getAuthUser()
+}
+function onAuthChanged() {
+  refreshAuthUser()
+}
+
+async function submitAuth(kind) {
+  accountMsg.value = ''
+  accountError.value = ''
+  if (!accountEmail.value || !accountPassword.value) {
+    accountError.value = t('settings.emailPasswordRequired')
+    return
+  }
+  if (accountPassword.value.length < 8) {
+    accountError.value = t('settings.passwordTooShort')
+    return
+  }
+  accountBusy.value = true
+  try {
+    if (kind === 'register') await registerAccount(accountEmail.value, accountPassword.value)
+    else await loginAccount(accountEmail.value, accountPassword.value)
+    refreshAuthUser()
+    accountPassword.value = ''
+    // 登录后把本机已有收藏和云端合并，写回两边；失败只提示本机仍保留，不清登录态
+    try {
+      await syncFavoritesMerge()
+      accountMsg.value = t(kind === 'register' ? 'settings.registerSuccess' : 'settings.loginSuccess')
+    } catch {
+      accountMsg.value = t(kind === 'register' ? 'settings.registerSuccess' : 'settings.loginSuccess')
+    }
+  } catch (e) {
+    accountError.value = e?.message || t('settings.login')
+  } finally {
+    accountBusy.value = false
+  }
+}
+function doLogin() { submitAuth('login') }
+function doRegister() { submitAuth('register') }
+
+async function doLogout() {
+  accountBusy.value = true
+  accountMsg.value = ''
+  accountError.value = ''
+  try {
+    await logoutAccount()
+    refreshAuthUser()
+    accountEmail.value = ''
+    accountPassword.value = ''
+  } finally {
+    accountBusy.value = false
+  }
+}
+
+async function manualSync() {
+  accountBusy.value = true
+  accountMsg.value = ''
+  accountError.value = ''
+  try {
+    await syncFavoritesMerge()
+    accountMsg.value = t('settings.syncSuccess')
+  } catch (e) {
+    accountError.value = e?.message || t('settings.syncFavorites')
+  } finally {
+    accountBusy.value = false
+  }
+}
 const colors = ['#356B57','#6B8F71','#C98A4B','#C1664A','#8A739E','#5A7D8A','#3b82f6','#ef4444']
 
 const eyeColors = [
@@ -269,9 +385,12 @@ function onBackdrop(e) { if (e.target === e.currentTarget) close() }
 
 onMounted(() => {
   document.getElementById('settings-modal').addEventListener('show', open)
+  window.addEventListener('banyanbaum-auth-changed', onAuthChanged)
+  refreshAuthUser()
 })
 onUnmounted(() => {
   document.getElementById('settings-modal')?.removeEventListener('show', open)
+  window.removeEventListener('banyanbaum-auth-changed', onAuthChanged)
 })
 </script>
 
@@ -343,6 +462,17 @@ onUnmounted(() => {
   text-decoration: none;
 }
 .about-links a:hover { background: var(--bg-muted); }
+.account-email { font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+.account-input {
+  display: block; width: 100%; box-sizing: border-box;
+  margin-top: 8px; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-raised); color: var(--text-primary);
+  font-size: 0.875rem; font-family: inherit;
+}
+.account-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.account-actions { display: flex; gap: 8px; margin-top: 10px; }
+.account-error { font-size: 0.75rem; color: #B3261E; margin-top: 8px; }
 
 @media (min-width: 640px) {
   .modal { justify-content: center; align-items: center; padding: 20px; }
