@@ -26,6 +26,7 @@
       <button :class="{ active: mode === 'favorites' }" @click="mode = 'favorites'">
         ★ 收藏<span class="dn-tab-count">{{ favorites.length }}</span>
       </button>
+      <button :class="{ active: accountOpen }" @click="openAccountPanel">{{ isLoggedIn ? '已登录' : '登录注册' }}</button>
     </div>
 
     <p v-if="favError" class="dn-short-note">⚠️ {{ favError }}</p>
@@ -88,6 +89,34 @@
 
     <!-- 收藏 -->
     <template v-if="mode === 'favorites'">
+      <!-- 账号：登录/注册入口在收藏旁（收藏页顶部），与收藏同步逻辑共用 -->
+      <div class="dn-account">
+        <button class="dn-account-head" @click="accountOpen = !accountOpen">
+          <span v-if="isLoggedIn">已登录（{{ authUser.email }}）· 收藏同步到云端，本机保留兜底 {{ accountOpen ? '▴' : '▾' }}</span>
+          <span v-else>登录 / 注册 · 同步收藏到云端，换设备能拉回来 {{ accountOpen ? '▴' : '▾' }}</span>
+        </button>
+        <div v-if="accountOpen" class="dn-account-body">
+          <template v-if="isLoggedIn">
+            <p class="dn-account-hint">{{ $t('settings.accountLoggedInHint') }}</p>
+            <p v-if="accountMsg" class="dn-account-hint">{{ accountMsg }}</p>
+            <p v-if="accountError" class="dn-account-error">{{ accountError }}</p>
+            <div class="dn-account-actions">
+              <button class="dn-retry" :disabled="accountBusy" @click="manualSync">{{ $t('settings.syncFavorites') }}</button>
+              <button class="dn-retry" :disabled="accountBusy" @click="doLogout">{{ $t('settings.logout') }}</button>
+            </div>
+          </template>
+          <template v-else>
+            <p class="dn-account-hint">{{ $t('settings.accountHint') }}</p>
+            <input v-model.trim="accountEmail" type="email" class="dn-account-input" :placeholder="$t('settings.emailPlaceholder')" autocomplete="username" />
+            <input v-model="accountPassword" type="password" class="dn-account-input" :placeholder="$t('settings.passwordPlaceholder')" autocomplete="current-password" @keyup.enter="doLogin" />
+            <p v-if="accountError" class="dn-account-error">{{ accountError }}</p>
+            <div class="dn-account-actions">
+              <button class="dn-retry" :disabled="accountBusy" @click="doLogin">{{ $t('settings.login') }}</button>
+              <button class="dn-retry" :disabled="accountBusy" @click="doRegister">{{ $t('settings.register') }}</button>
+            </div>
+          </template>
+        </div>
+      </div>
       <p class="dn-meta dn-weekly-meta">
         收藏整卡保存在本机浏览器，每日/每周刷新不会删；清浏览器数据会删本机这份。
         <template v-if="isLoggedIn">已登录（{{ authUser.email }}）：收藏还会同步到云端，本机仍保留一份兜底。</template>
@@ -145,9 +174,11 @@
 <script setup>
 import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
 import { storageGet, storageSet } from '../lib/storage.js'
-import { getAuthToken, getAuthUser } from '../lib/auth.js'
+import { getAuthToken, getAuthUser, registerAccount, loginAccount, logoutAccount } from '../lib/auth.js'
 import { scheduleFavoritesPush, syncFavoritesMerge } from '../lib/favoritesSync.js'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const props = defineProps({ tool: { type: Object, default: null } })
 
 const data = ref(null)
@@ -171,12 +202,82 @@ const isLoggedIn = computed(() => !!authUser.value)
 function onAuthChanged() {
   authUser.value = getAuthUser()
   if (getAuthToken()) {
-    // 登录成功后把本机和云端合并（设置里登录时也做过一遍；这里兜住组件后打开的路径）
+    // 登录成功后把本机和云端合并（收藏区账号面板登录时也做一遍；这里兜住登录态变化）
     syncFavoritesMerge().then(() => loadFavorites()).catch(() => {})
   }
 }
 function onFavoritesChanged() {
   loadFavorites()
+}
+
+/* ---------- 账号：收藏旁登录/注册入口（逻辑与原设置入口相同） ---------- */
+const accountOpen = ref(false)
+const accountEmail = ref('')
+const accountPassword = ref('')
+const accountBusy = ref(false)
+const accountMsg = ref('')
+const accountError = ref('')
+function openAccountPanel() {
+  mode.value = 'favorites'
+  accountOpen.value = true
+}
+async function submitAuth(kind) {
+  accountMsg.value = ''
+  accountError.value = ''
+  if (!accountEmail.value || !accountPassword.value) {
+    accountError.value = t('settings.emailPasswordRequired')
+    return
+  }
+  if (accountPassword.value.length < 8) {
+    accountError.value = t('settings.passwordTooShort')
+    return
+  }
+  accountBusy.value = true
+  try {
+    if (kind === 'register') await registerAccount(accountEmail.value, accountPassword.value)
+    else await loginAccount(accountEmail.value, accountPassword.value)
+    authUser.value = getAuthUser()
+    accountPassword.value = ''
+    // 登录后把本机已有收藏和云端合并，写回两边；失败只提示本机仍保留，不清登录态
+    try {
+      await syncFavoritesMerge()
+      accountMsg.value = t(kind === 'register' ? 'settings.registerSuccess' : 'settings.loginSuccess')
+    } catch {
+      accountMsg.value = t(kind === 'register' ? 'settings.registerSuccess' : 'settings.loginSuccess')
+    }
+  } catch (e) {
+    accountError.value = e?.message || t('settings.login')
+  } finally {
+    accountBusy.value = false
+  }
+}
+function doLogin() { submitAuth('login') }
+function doRegister() { submitAuth('register') }
+async function doLogout() {
+  accountBusy.value = true
+  accountMsg.value = ''
+  accountError.value = ''
+  try {
+    await logoutAccount()
+    authUser.value = getAuthUser()
+    accountEmail.value = ''
+    accountPassword.value = ''
+  } finally {
+    accountBusy.value = false
+  }
+}
+async function manualSync() {
+  accountBusy.value = true
+  accountMsg.value = ''
+  accountError.value = ''
+  try {
+    await syncFavoritesMerge()
+    accountMsg.value = t('settings.syncSuccess')
+  } catch (e) {
+    accountError.value = e?.message || t('settings.syncFavorites')
+  } finally {
+    accountBusy.value = false
+  }
 }
 
 /* ---------- 收藏：localStorage 整卡快照，刷新/部署不删 ---------- */
@@ -729,6 +830,14 @@ const NewsCard = defineComponent({
   color: var(--text-primary); font-size: 0.85rem;
 }
 
+.dn-account { margin: 0 0 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+.dn-account-head { width: 100%; padding: 10px 14px; border: none; background: transparent; color: var(--accent, #356B57); font-size: 0.875rem; font-weight: 600; cursor: pointer; text-align: left; font-family: inherit; line-height: 1.5; }
+.dn-account-body { padding: 0 14px 12px; }
+.dn-account-hint { font-size: 0.75rem; color: var(--text-tertiary); line-height: 1.6; margin-bottom: 6px; }
+.dn-account-input { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text-primary); font-size: 0.875rem; font-family: inherit; }
+.dn-account-input:focus { outline: 2px solid var(--accent, #356B57); outline-offset: 0; }
+.dn-account-actions { display: flex; gap: 8px; margin-top: 10px; }
+.dn-account-error { font-size: 0.75rem; color: #B3261E; margin-top: 8px; }
 .dn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
 @media (min-width: 640px) { .dn-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .dn-grid { grid-template-columns: repeat(3, 1fr); } }
