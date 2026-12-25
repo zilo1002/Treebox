@@ -179,7 +179,7 @@
             >{{ $t('settings.downloadClient') }}</a>
             <p v-else class="client-installed">{{ $t('settings.clientInstalled') }}</p>
             <p class="layout-hint">{{ isNativeClient ? $t('settings.clientNativeHint') : $t('settings.clientWebHint') }}</p>
-            <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
+            <p class="layout-hint">{{ $t('settings.currentVersion', { version: displayVersion }) }}</p>
           </div>
 
           <!-- 关于 Banyanbaum：只在 APK 里显示，用来查新版本并下载更新 -->
@@ -187,7 +187,7 @@
             <label>{{ $t('settings.about') }}</label>
             <p class="about-name">Banyanbaum</p>
             <p class="layout-hint">{{ $t('settings.aboutDesc') }}</p>
-            <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
+            <p class="layout-hint">{{ $t('settings.currentVersion', { version: displayVersion }) }}</p>
             <button
               class="client-download-btn check-update-btn"
               :disabled="updateState === 'checking'"
@@ -225,18 +225,21 @@ const { locale, t } = useI18n()
 const visible = ref(false)
 const fileInput = ref(null)
 const appVersion = pkg.version
+const apkVersion = __APK_VERSION__
 const isNativeClient = !!(
   window.Capacitor &&
   typeof window.Capacitor.isNativePlatform === 'function' &&
   window.Capacitor.isNativePlatform()
 )
+// APK 里显示 APK 自己的版本号（构建时由 vite.config 从 build.gradle 注入），网页版显示 package.json 版本
+const displayVersion = computed(() => (isNativeClient && apkVersion) ? apkVersion : appVersion)
 
 const updateState = ref('idle')
 const latestVersion = ref('')
 const updateUrl = ref('')
 const updateHint = computed(() => {
   if (updateState.value === 'checking') return t('settings.checkingUpdate')
-  if (updateState.value === 'uptodate') return t('settings.upToDate', { version: latestVersion.value || appVersion })
+  if (updateState.value === 'uptodate') return t('settings.upToDate', { version: latestVersion.value || displayVersion.value })
   if (updateState.value === 'available') return t('settings.updateAvailable', { version: latestVersion.value })
   if (updateState.value === 'error') return t('settings.updateFailed')
   return ''
@@ -270,7 +273,7 @@ async function checkForUpdate() {
     const tag = String(data.tag_name || '').replace(/^v/, '')
     if (!tag) throw new Error('no tag')
     latestVersion.value = tag
-    if (compareVersions(tag, appVersion) > 0) {
+    if (compareVersions(tag, displayVersion.value) > 0) {
       updateState.value = 'available'
       const apk = (data.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.apk'))
       updateUrl.value = (apk && apk.browser_download_url) || data.html_url || 'https://github.com/zilo1002/Banyanbaum/releases/latest'
