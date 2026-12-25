@@ -2,6 +2,16 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.3] - 2026-12-25
+
+### 新增
+
+- 设置面板在 APK 里新增「关于 Banyanbaum」分组：显示应用名与当前版本号，点「检查更新」去 GitHub 查最新 Release，版本较新时出现「下载新版」按钮直达 APK 下载；附 GitHub 仓库、发布页与更新日志入口。网页版设置保持不变（仍是「客户端」下载入口）
+
+### 变更
+
+- Android `versionCode` / `versionName` 同步升为 133 / 1.3.3，与 `package.json` 保持一致
+
 ## [1.3.2] - 2026-12-25
 
 ### 修复

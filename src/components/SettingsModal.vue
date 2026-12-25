@@ -182,6 +182,32 @@
             <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
           </div>
 
+          <!-- 关于 Banyanbaum：只在 APK 里显示，用来查新版本并下载更新 -->
+          <div v-if="isNativeClient" class="setting-group">
+            <label>{{ $t('settings.about') }}</label>
+            <p class="about-name">Banyanbaum</p>
+            <p class="layout-hint">{{ $t('settings.aboutDesc') }}</p>
+            <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
+            <button
+              class="client-download-btn check-update-btn"
+              :disabled="updateState === 'checking'"
+              @click="checkForUpdate"
+            >{{ updateState === 'checking' ? $t('settings.checkingUpdate') : $t('settings.checkUpdate') }}</button>
+            <p v-if="updateHint" class="layout-hint">{{ updateHint }}</p>
+            <a
+              v-if="updateState === 'available' && updateUrl"
+              class="client-download-btn update-download"
+              :href="updateUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('settings.downloadUpdate', { version: latestVersion }) }}</a>
+            <div class="about-links">
+              <a href="https://github.com/zilo1002/Banyanbaum" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewRepo') }}</a>
+              <a href="https://github.com/zilo1002/Banyanbaum/releases" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewReleases') }}</a>
+              <a href="https://github.com/zilo1002/Banyanbaum/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewChangelog') }}</a>
+            </div>
+          </div>
+
         </div>
       </div>
     </Transition>
@@ -195,7 +221,7 @@ import { useAppStore } from '../stores/app'
 import pkg from '../../package.json'
 
 const store = useAppStore()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const visible = ref(false)
 const fileInput = ref(null)
 const appVersion = pkg.version
@@ -204,6 +230,59 @@ const isNativeClient = !!(
   typeof window.Capacitor.isNativePlatform === 'function' &&
   window.Capacitor.isNativePlatform()
 )
+
+const updateState = ref('idle')
+const latestVersion = ref('')
+const updateUrl = ref('')
+const updateHint = computed(() => {
+  if (updateState.value === 'checking') return t('settings.checkingUpdate')
+  if (updateState.value === 'uptodate') return t('settings.upToDate', { version: latestVersion.value || appVersion })
+  if (updateState.value === 'available') return t('settings.updateAvailable', { version: latestVersion.value })
+  if (updateState.value === 'error') return t('settings.updateFailed')
+  return ''
+})
+
+function compareVersions(a, b) {
+  const pa = String(a).split('.').map((n) => parseInt(n, 10) || 0)
+  const pb = String(b).split('.').map((n) => parseInt(n, 10) || 0)
+  const len = Math.max(pa.length, pb.length)
+  for (let i = 0; i < len; i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0)
+    if (diff !== 0) return diff
+  }
+  return 0
+}
+
+async function checkForUpdate() {
+  if (updateState.value === 'checking') return
+  updateState.value = 'checking'
+  latestVersion.value = ''
+  updateUrl.value = ''
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 10000)
+  try {
+    const res = await fetch('https://api.github.com/repos/zilo1002/Banyanbaum/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: controller.signal
+    })
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const data = await res.json()
+    const tag = String(data.tag_name || '').replace(/^v/, '')
+    if (!tag) throw new Error('no tag')
+    latestVersion.value = tag
+    if (compareVersions(tag, appVersion) > 0) {
+      updateState.value = 'available'
+      const apk = (data.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.apk'))
+      updateUrl.value = (apk && apk.browser_download_url) || data.html_url || 'https://github.com/zilo1002/Banyanbaum/releases/latest'
+    } else {
+      updateState.value = 'uptodate'
+    }
+  } catch {
+    updateState.value = 'error'
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 const colors = ['#356B57','#6B8F71','#C98A4B','#C1664A','#8A739E','#5A7D8A','#3b82f6','#ef4444']
 
@@ -361,6 +440,22 @@ onUnmounted(() => {
   font-size: 0.875rem;
   text-align: center;
 }
+
+.about-name { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+.check-update-btn { width: 100%; font-family: inherit; margin-top: 8px; }
+.check-update-btn:disabled { opacity: 0.6; cursor: wait; }
+.update-download { margin-top: 8px; }
+.about-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.about-links a {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.about-links a:hover { background: var(--bg-muted); }
 
 .segmented {
   display: flex;
