@@ -15,6 +15,10 @@
             <div class="badge">{{ authUser.emailVerified === false ? $t('settings.unverified') : $t('settings.verified') }}</div>
           </div>
         </div>
+        <div class="logout-row">
+          <button class="account-btn logout-btn" :disabled="accountBusy" @click="doLogout">{{ $t('settings.logout') }}</button>
+          <span class="logout-hint">{{ $t('settings.logoutHint') }}</span>
+        </div>
         <p class="account-hint">{{ props.note || $t('settings.accountLoggedInHint') }}</p>
         <p v-if="accountMsg" class="account-hint account-ok">{{ accountMsg }}</p>
         <p v-if="accountError" class="account-error">{{ accountError }}</p>
@@ -42,7 +46,6 @@
         </div>
         <div class="account-actions">
           <button class="account-btn" :disabled="accountBusy" @click="manualSync">{{ $t('settings.syncFavorites') }}</button>
-          <button class="account-btn" :disabled="accountBusy" @click="doLogout">{{ $t('settings.logout') }}</button>
         </div>
 
         <div class="section-title">{{ $t('settings.changePassword') }}</div>
@@ -386,7 +389,19 @@ async function doDeleteAccount() {
 }
 async function doLogout() {
   accountBusy.value = true; accountMsg.value = ''; accountError.value = ''
-  try { await logoutAccount(); authUser.value = getAuthUser(); accountEmail.value = ''; accountPassword.value = ''; profileEditing.value = false }
+  try {
+    // logoutAccount 走 Supabase signOut({scope:'local'}) 并清本机登录态（TOKEN/USER），不碰本机收藏 key；退出后底部图标靠同一广播回到「登录注册」。
+    await logoutAccount()
+    authUser.value = getAuthUser()
+    accountEmail.value = ''; accountPassword.value = ''
+    changeForm.value = { current: '', next: '', confirm: '' }
+    deleteForm.password = ''; confirmDelete.value = false
+    resetForm.value = { next: '', confirm: '' }; resetToken.value = ''
+    mode.value = 'login'; showResend.value = false
+    profileEditing.value = false
+    favVersion.value++
+    accountMsg.value = t('settings.logoutSuccess')
+  } catch (e) { accountError.value = errText(e) }
   finally { accountBusy.value = false }
 }
 async function manualSync() {
@@ -438,6 +453,9 @@ onUnmounted(() => {
 .info-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.75rem; }
 .info-row span { color: var(--text-tertiary); flex: 0 0 auto; }
 .info-row strong { color: var(--text-primary); font-weight: 500; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.logout-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; }
+.logout-btn { border-color: var(--accent, #356B57); color: var(--accent, #356B57); font-weight: 600; }
+.logout-hint { font-size: 0.75rem; color: var(--text-tertiary); line-height: 1.6; }
 .danger-zone { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--border); }
 .danger-title { color: #B3261E; }
 .danger-btn { border-color: #B3261E; color: #B3261E; }

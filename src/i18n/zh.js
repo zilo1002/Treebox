@@ -84,6 +84,8 @@ export default {
     login: '登录',
     register: '注册',
     logout: '退出登录',
+    logoutHint: '退出后本机收藏还会保留，重新登录会再同步。',
+    logoutSuccess: '已退出登录，本机收藏还在本地。',
     syncFavorites: '同步收藏',
     loginSuccess: '登录成功，本机收藏已合并同步到云端。',
     registerSuccess: '注册成功，请先完成邮箱验证再登录。',

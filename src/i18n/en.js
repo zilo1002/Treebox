@@ -76,6 +76,8 @@ export default {
     login: 'Sign in',
     register: 'Register',
     logout: 'Sign out',
+    logoutHint: 'Your local favorites stay on this device after signing out; sign in again to sync.',
+    logoutSuccess: 'Signed out. Your local favorites are still on this device.',
     syncFavorites: 'Sync favorites',
     loginSuccess: 'Signed in. Local favorites have been merged and synced to the cloud.',
     registerSuccess: 'Registered. Verify your email, then sign in.',

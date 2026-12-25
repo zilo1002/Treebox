@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.2-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.3-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.3] - 2026-12-25
+
+- 修复：登录后「我的」页退出登录入口太靠下不好找，现把「退出登录」提到头像区正下方并加说明（退出后本机收藏保留、重新登录再同步），退出后清空敏感输入、回到登录表单并提示已退出，底部图标回到「登录注册」；退出不删本机收藏
 
 ### [1.5.2] - 2026-12-25
 
@@ -490,6 +494,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.3] - 2026-12-25
+
+- Fixed: Sign out on the Me page was buried mid-page and easy to miss; it now sits right under the profile header with a note that local favorites stay on this device, clears the password-change/deletion fields on sign-out, returns to the sign-in form with a confirmation, and switches the bottom icon back to "Sign in". Signing out does not delete local favorites
 
 #### [1.5.2] - 2026-12-25
 
