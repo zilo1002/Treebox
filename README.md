@@ -1,33 +1,35 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Android-blue)](android/)
-[![Version](https://img.shields.io/badge/Version-1.3.1-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.2-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Beta-orange)](#-版本历史)
+[![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
 > 一个像书架一样的个人工具箱：文字、图片、日常、代码与格式转换工具都在一个 Android 应用里，界面支持中英双语和自定义主题，每日资讯每天早上自动更新。
 
 ## 📑 目录
 
 - [English Version](#english-version)
-- [功能亮点](#-功能亮点)
-- [下载与安装](#-下载与安装)
-- [系统要求](#-系统要求)
-- [使用方式](#-使用方式)
-- [付费与广告](#-付费与广告)
-- [隐私与权限](#-隐私与权限)
-- [手势 / 快捷键](#-手势--快捷键)
-- [技术栈](#-技术栈)
-- [本地开发](#-本地开发)
-- [项目结构](#-项目结构)
-- [版本历史](#-版本历史)
-- [使用提示](#-使用提示)
-- [常见问题](#-常见问题)
-- [安全问题报告](#-安全问题报告)
-- [参与贡献](#-参与贡献)
-- [反馈](#-反馈)
+- [功能亮点](#readme-features)
+- [下载与安装](#readme-download)
+- [系统要求](#readme-requirements)
+- [使用方式](#readme-how-to-use)
+- [付费与广告](#readme-pricing)
+- [隐私与权限](#readme-privacy)
+- [手势 / 快捷键](#readme-gestures)
+- [技术栈](#readme-tech-stack)
+- [本地开发](#readme-local-dev)
+- [项目结构](#readme-project-structure)
+- [版本历史](#readme-version-history)
+- [使用提示](#readme-tips)
+- [常见问题](#readme-faq)
+- [安全问题报告](#readme-security)
+- [参与贡献](#readme-contributing)
+- [反馈](#readme-feedback)
 
 ---
+
+<a id="readme-features"></a>
 
 ## ✨ 功能亮点
 
@@ -63,12 +65,16 @@
 
 ---
 
+<a id="readme-download"></a>
+
 ## 📥 下载与安装
 
 - **Android 版**：从本仓库 [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/latest) 下载 APK 安装；首次安装未知来源应用时，请在系统设置中允许浏览器/文件管理器安装。已经打开网页版的话，也可以直接在应用内「设置 → 客户端」里点「下载 Android 客户端 (APK)」过去
 - **网页版**：直接访问 [https://zilo1002.github.io/Banyanbaum/](https://zilo1002.github.io/Banyanbaum/)，可添加到主屏幕以 PWA 方式使用
 
 ---
+
+<a id="readme-requirements"></a>
 
 ## 📱 系统要求
 
@@ -78,6 +84,8 @@
 | 网页版 | 支持现代浏览器的设备（PWA 形式安装到主屏幕） |
 
 ---
+
+<a id="readme-how-to-use"></a>
 
 ## 🧭 使用方式
 
@@ -89,6 +97,8 @@
 
 ---
 
+<a id="readme-pricing"></a>
+
 ## 💰 付费与广告
 
 - 价格：免费
@@ -96,6 +106,8 @@
 - 广告：无
 
 ---
+
+<a id="readme-privacy"></a>
 
 ## 🔒 隐私与权限
 
@@ -141,6 +153,8 @@
 
 ---
 
+<a id="readme-gestures"></a>
+
 ## 👆 手势 / 快捷键
 
 | 操作 | 效果 |
@@ -149,6 +163,8 @@
 | 点击每日资讯卡片 | 卡片翻面看原文，再点一次翻回 |
 
 ---
+
+<a id="readme-tech-stack"></a>
 
 ## 🛠️ 技术栈
 
@@ -163,6 +179,8 @@
 | 定时任务 | GitHub Actions 每日抓取每日资讯（北京时间 06:00） |
 
 ---
+
+<a id="readme-local-dev"></a>
 
 ## 💻 本地开发
 
@@ -179,6 +197,8 @@
 | `python3 -m unittest discover -s scripts -p "test_*.py"` | 运行每日资讯爬虫测试 |
 
 ---
+
+<a id="readme-project-structure"></a>
 
 ## 🗂 项目结构
 
@@ -208,7 +228,13 @@ Banyanbaum/
 
 ---
 
+<a id="readme-version-history"></a>
+
 ## 📜 版本历史
+
+### [1.3.2] - 2026-12-25
+
+- 修复：README 中文目录锚点在部分客户端跳不动，改为纯英文固定锚点，目录与状态徽章都指过去
 
 ### [1.3.1] - 2026-12-25
 
@@ -221,13 +247,11 @@ Banyanbaum/
 - 变更：网页版与 APK 版构建拆分（网页版保留 PWA，APK 版关闭 PWA 改相对路径）；网页访问路径改为 `/Banyanbaum/`；删除过期手写 `public/manifest.json`
 - 修复：无
 
-### [1.2.3] - 2026-12-25
-
-- 变更：菜单面板跟背景色同步——选了背景色，设置等弹窗面板与搜索栏背景就是同色，未选时保持原默认
-
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
+
+<a id="readme-tips"></a>
 
 ## 💡 使用提示
 
@@ -239,6 +263,8 @@ Banyanbaum/
 - **代码格式化大文件**：单行几万字节的文件直接渲染会卡死，工具会自动提示拆分，建议每行 500~1000 字节
 
 ---
+
+<a id="readme-faq"></a>
 
 ## ❓ 常见问题
 
@@ -253,17 +279,23 @@ Banyanbaum/
 
 ---
 
+<a id="readme-security"></a>
+
 ## 🛡 安全问题报告
 
 请通过 [GitHub 私密漏洞报告](https://github.com/zilo1002/Banyanbaum/security/advisories/new) 提交安全问题，不要发公开 Issue。
 
 ---
 
+<a id="readme-contributing"></a>
+
 ## 🤝 参与贡献
 
 欢迎通过 Fork 与 Pull Request 参与改进；提交前请先跑网页构建与爬虫测试（见「本地开发」）。新功能或较大改动建议先开 Issue 讨论。
 
 ---
+
+<a id="readme-feedback"></a>
 
 ## 📨 反馈
 
@@ -436,6 +468,10 @@ Banyanbaum/
 
 ### Version History
 
+#### [1.3.2] - 2026-12-25
+
+- Fixed: Chinese table-of-contents anchors did not jump in some clients; sections now use stable ASCII anchors and the contents list and status badge point to them
+
 #### [1.3.1] - 2026-12-25
 
 - Added: a Client section in Settings so the web version and the APK can coexist — the web version links to the latest Android APK, while inside the APK it shows the client-in-use state and the current version
@@ -446,10 +482,6 @@ Banyanbaum/
 - Added: Android app build (Capacitor APK), renamed to Banyanbaum, package `com.zilo1002.banyanbaum`; GitHub Actions APK build workflow
 - Changed: split web and APK builds (web keeps the PWA, APK disables it and uses relative paths); web path changed to `/Banyanbaum/`; removed the stale hand-written `public/manifest.json`
 - Fixed: none
-
-#### [1.2.3] - 2026-12-25
-
-- Changed: menu panels now follow the selected background color; previous defaults are kept when no background color is selected
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 

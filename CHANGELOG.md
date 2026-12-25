@@ -2,6 +2,16 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.2] - 2026-12-25
+
+### 修复
+
+- README 目录里的中文锚点在部分客户端跳转不了（只有英文版能跳）：中文各节标题前加纯英文固定锚点，目录链接与顶部状态徽章改指这些锚点，不再依赖 emoji 标题生成的中文锚点
+
+### 变更
+
+- Android `versionCode` / `versionName` 同步升为 132 / 1.3.2，与 `package.json` 保持一致（本次为文档修复，无功能代码变更）
+
 ## [1.3.1] - 2026-12-25
 
 ### 新增
