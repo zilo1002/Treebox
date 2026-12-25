@@ -2,6 +2,13 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.5.6] - 2026-12-25
+
+### 修复
+
+- FormatHub 电子书 MOBI/AZW3 转换是假的：目标只有 TXT，实现是遍历文件字节只留可打印 ASCII——AZW3 正文是压缩过的 HTML，中文全被丢掉，抠出来的全是标签和元数据乱码，大文件逐字拼字符串还会卡死失败。现在换成真解析（引入 foliate-js 的 MOBI 解析器，MIT 许可随文件附在 src/formathub/vendor/foliate-mobi.js）：PalmDOC、HUFF/CDIC 两种压缩都解，KF8 按骨架+片段拼回章节，MOBI6 按分页拆章；可转 TXT / HTML / EPUB / Word（.docx）/ PDF，文件预览和多文件合并也改走同一解析，不再抠字节。带 DRM 的书在解析前查加密标记并明确报错，不再产出乱码文件。转换保留书名、作者、章节标题层级与正文段落，图片不带（纯文本向转换）
+- EPUB 顺手补转 Word；电子书目标列表加「Word 文档」，支持矩阵与说明文案同步。已用真实样本验证：Gutenberg MOBI6《Pride and Prejudice》解出 66 章约 70 万字，Calibre 生成的 KF8 AZW3（含中文多语言样本）章节与中文正文完整，Word 生成包内含中文正文
+
 ## [1.5.5] - 2026-12-25
 
 ### 优化

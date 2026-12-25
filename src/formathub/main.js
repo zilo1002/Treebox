@@ -7,7 +7,7 @@ import { convImage } from './converters/image.js';
 import { convData } from './converters/data.js';
 import { convDoc, mergeDocs } from './converters/document.js';
 import { convArchive } from './converters/archive.js';
-import { convEbook } from './converters/ebook.js';
+import { convEbook, mobiPreviewText } from './converters/ebook.js';
 import { splitPDF, mergePDF, watermarkPDF, encryptPDF, decryptPDF } from './converters/pdf.js';
 import { formatJSON } from './converters/format.js';
 import { parseGitHubUrl, isGitHubUrl, checkRateLimit, downloadGitHubFile, downloadGitHubFolder, downloadGitHubFolderFlat, parseReleaseUrl, isReleaseUrl, fetchReleases, downloadReleaseAsset, getDefaultBranch } from './converters/github.js';
@@ -100,7 +100,7 @@ function loadScript(url) {
 const CAT_LIBS = {
   document: ['mammoth', 'html2canvas', 'jspdf', 'docx', 'xlsx'],
   data:     ['papaparse', 'jsyaml', 'xlsx'],
-  ebook:    ['jspdf', 'pdflib', 'fontkit', 'pdfjs', 'jszip'], // epub<->pdf 在主线程做，需要 jsPDF/PDFLib/pdf.js，JSZip 解 epub 包
+  ebook:    ['jspdf', 'pdflib', 'fontkit', 'pdfjs', 'jszip', 'docx'], // 电子书转换在主线程做：PDFLib/pdf.js/中文字体、JSZip 解 epub 包、docx 生成 Word
   image:    [], // 纯 Canvas，不需要额外库
   archive:  ['jszip'],
   pdf:      ['pdflib', 'fontkit'],
@@ -428,8 +428,8 @@ async function renderCategoryPage(catId) {
       { from: 'SVG 矢量图', to: 'PNG, JPG, WebP', icon: '✏️' }
     ],
     ebook: [
-      { from: 'EPUB', to: 'TXT, HTML, PDF', icon: '📖' },
-      { from: 'MOBI / AZW3', to: 'TXT', icon: '📱' },
+      { from: 'EPUB', to: 'TXT, HTML, PDF, Word', icon: '📖' },
+      { from: 'MOBI / AZW3', to: 'TXT, HTML, EPUB, Word, PDF（无 DRM）', icon: '📱' },
       { from: 'PDF', to: 'EPUB, TXT, HTML', icon: '📕' }
     ],
     data: [
@@ -829,14 +829,7 @@ async function generatePreview(item, catId) {
         }
         item.preview = { type: 'text', content: texts.join('\n\n').slice(0, 500) };
       } else if (['mobi','azw3'].includes(ext)) {
-        const ab = await readAB(item.file);
-        const u8 = new Uint8Array(ab);
-        let text = '';
-        for (let i = 0; i < u8.length; i++) {
-          const c = u8[i];
-          if ((c >= 32 && c < 127) || c === 10 || c === 13) text += String.fromCharCode(c);
-        }
-        item.preview = { type: 'text', content: text.replace(/\s{4,}/g, '\n\n').slice(0, 500) };
+        item.preview = { type: 'text', content: await mobiPreviewText(item.file, 500) };
       } else {
         item.preview = { type: 'none' };
       }
@@ -1198,17 +1191,13 @@ async function startConvert(catId) {
         }
       }
       else if (catId === 'ebook') {
-        if (ext === 'pdf' || target === 'pdf' || target === 'epub') {
-          // EPUB <-> PDF 互转在主线程做（需要 PDFLib/pdf.js 和中文字体）
+        if (ext === 'pdf' || ['mobi', 'azw3'].includes(ext) || ['pdf', 'epub', 'docx'].includes(target)) {
+          // MOBI/AZW3 真解析、EPUB/PDF/Word 生成都在主线程做（需要 PDFLib/pdf.js/docx 和中文字体）
           await ensureLibsReady('ebook');
           blob = await convEbook(item.file, target);
         } else if (ext === 'epub') {
           const ab = await readAB(item.file);
           blob = await workerConvert('ebook', 'convertEpub', { arrayBuffer: ab, target, fileName: item.file.name }, item.id);
-        } else if (['mobi', 'azw3'].includes(ext)) {
-          const ab = await readAB(item.file);
-          const u8 = new Uint8Array(ab);
-          blob = await workerConvert('ebook', 'convertMobi', { uint8Array: u8 }, item.id);
         }
       }
 
@@ -1958,14 +1947,7 @@ async function mergeFiles(selectedFiles, catId) {
         }
         contents.push(texts.join('\n\n'));
       } else if (['mobi','azw3'].includes(ext)) {
-        const ab = await readAB(item.file);
-        const u8 = new Uint8Array(ab);
-        let text = '';
-        for (let i = 0; i < u8.length; i++) {
-          const c = u8[i];
-          if ((c >= 32 && c < 127) || c === 10 || c === 13) text += String.fromCharCode(c);
-        }
-        contents.push(text.replace(/\s{4,}/g, '\n\n'));
+        contents.push(await mobiPreviewText(item.file, Infinity));
       } else {
         const text = await readText(item.file);
         contents.push(text);

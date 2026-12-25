@@ -56,20 +56,6 @@ self.onmessage = function(e) {
         self.postMessage({ id, type: 'error', message: err.message });
       });
     }
-    else if (type === 'convertMobi') {
-      const { uint8Array } = payload;
-      let text = '';
-      for (let i = 0; i < uint8Array.length; i++) {
-        const c = uint8Array[i];
-        if ((c >= 32 && c < 127) || c === 10 || c === 13) text += String.fromCharCode(c);
-      }
-      text = text.replace(/\s{4,}/g, '\n\n');
-      self.postMessage({
-        id,
-        type: 'complete',
-        result: { mode: 'text', text, mime: 'text/plain' }
-      });
-    }
   } catch (err) {
     self.postMessage({ id, type: 'error', message: err.message });
   }

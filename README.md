@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.5-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.6-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.6] - 2026-12-25
+
+- 修复：FormatHub 电子书的 MOBI/AZW3 以前只能转 TXT，且是把文件字节里的 ASCII 硬抠出来，中文全丢、满篇乱码，大文件还会失败。现在换真解析器（foliate-js 的 MOBI 解析，MIT，随仓附许可）：PalmDOC 与 HUFF/CDIC 压缩都解、KF8 按章节拼回，可转 TXT / HTML / EPUB / Word / PDF，预览和合并也走同一解析。带 DRM 的 Kindle 商店书会明确提示转不了（需要无 DRM 文件）；转换保留标题/作者/章节标题与正文，图片不带。EPUB 也补了转 Word
 
 ### [1.5.5] - 2026-12-25
 
@@ -502,6 +506,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.6] - 2026-12-25
+
+- Fixed: FormatHub MOBI/AZW3 used to convert to TXT only, by scraping printable ASCII bytes out of the file — all Chinese was dropped, the output was tag soup, and large files could fail. It now uses a real parser (foliate-js MOBI parser, MIT, license included): PalmDOC and HUFF/CDIC decompression, KF8 chapters reassembled in order, converting to TXT / HTML / EPUB / Word / PDF, with preview and merge on the same parser. DRM-protected Kindle store books get a clear error (a DRM-free file is required); title/author/chapter headings and body text are kept, images are not carried over. EPUB to Word added too
 
 #### [1.5.5] - 2026-12-25
 

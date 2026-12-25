@@ -420,7 +420,8 @@ export const CATEGORIES = {
       txt: { label: '纯文本', labelEn: 'Plain Text', ext: 'txt' },
       html: { label: 'HTML 网页', labelEn: 'HTML', ext: 'html' },
       pdf: { label: 'PDF 文档', labelEn: 'PDF', ext: 'pdf' },
-      epub: { label: 'EPUB 电子书', labelEn: 'EPUB', ext: 'epub' }
+      epub: { label: 'EPUB 电子书', labelEn: 'EPUB', ext: 'epub' },
+      docx: { label: 'Word 文档', labelEn: 'Word', ext: 'docx' }
     }
   },
   data: {
@@ -485,9 +486,9 @@ export const SUPPORTED_MATRIX = {
     svg:   ['png','jpg','webp']
   },
   ebook: {
-    epub:  ['txt','html','pdf'],
-    mobi:  ['txt'],
-    azw3:  ['txt'],
+    epub:  ['txt','html','pdf','docx'],
+    mobi:  ['txt','html','epub','docx','pdf'],
+    azw3:  ['txt','html','epub','docx','pdf'],
     pdf:   ['epub','txt','html']
   },
   data: {
