@@ -1,12 +1,31 @@
-# 🌳 Treebox
+# 🌳 Banyanbaum
 
-[![Vue 3](https://img.shields.io/badge/Vue-3-42b883?logo=vue.js)](https://vuejs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite)](https://vitejs.dev/)
-[![PWA](https://img.shields.io/badge/PWA-Supported-5A0FC8?logo=pwa)](https://web.dev/progressive-web-apps/)
-[![vue-i18n](https://img.shields.io/badge/i18n-9-2E7EE5?logo=vue.js)](https://vue-i18n.intlify.dev/)
+[![Platform](https://img.shields.io/badge/Platform-Android-blue)](android/)
+[![Version](https://img.shields.io/badge/Version-1.3.0-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Beta-orange)](#-版本历史)
 
-> 一个轻量、美观、可离线使用的在线工具箱。支持中英双语、自定义主题、PWA 离线访问，以及学术写作引用管理。
+> 一个像书架一样的个人工具箱：文字、图片、日常、代码与格式转换工具都在一个 Android 应用里，界面支持中英双语和自定义主题，每日资讯每天早上自动更新。
+
+## 📑 目录
+
+- [English Version](#english-version)
+- [功能亮点](#-功能亮点)
+- [下载与安装](#-下载与安装)
+- [系统要求](#-系统要求)
+- [使用方式](#-使用方式)
+- [付费与广告](#-付费与广告)
+- [隐私与权限](#-隐私与权限)
+- [手势 / 快捷键](#-手势--快捷键)
+- [技术栈](#-技术栈)
+- [本地开发](#-本地开发)
+- [项目结构](#-项目结构)
+- [版本历史](#-版本历史)
+- [使用提示](#-使用提示)
+- [常见问题](#-常见问题)
+- [安全问题报告](#-安全问题报告)
+- [参与贡献](#-参与贡献)
+- [反馈](#-反馈)
 
 ---
 
@@ -14,273 +33,456 @@
 
 ### 📝 文字工具
 
-| 工具 | 说明 |
-|------|------|
-| **📑 引用助手** | 参考文献管理、交叉引用、题注（图/表）、脚注/尾注，支持 GB/T 7714 / APA / MLA / Chicago 格式，一键导出标准 Word 文档（.docx） |
-| **📁 文件批量改名** | 批量重命名文件，支持序号、替换、插入等多种规则 |
-| **📋 中文排版检查** | 自动检查并修复中文排版常见问题（空格、标点、引号等） |
+- **引用助手**：参考文献管理、交叉引用、题注、脚注/尾注，支持 GB/T 7714 / APA / MLA / Chicago 格式，一键导出 Word 文档（.docx）
+- **文件批量改名**：按序号、替换、插入等规则批量重命名，支持文件、文件夹与压缩包
+- **中文排版检查**：检查并修复中文排版常见问题（空格、标点、引号等）
 
 ### 🖼️ 图片工具
 
-| 工具 | 说明 |
-|------|------|
-| **📱 二维码** | 生成 / 识别二维码，支持自定义颜色与 Logo |
-| **🎨 取色器** | 提取图片或屏幕任意位置颜色 |
-| **🗜️ 图片压缩** | 本地压缩图片，保护隐私不上传 |
+- **二维码**：生成 / 识别二维码，支持自定义颜色与 Logo
+- **取色器**：提取图片颜色
+- **图片压缩**：在本地压缩图片
 
 ### 🧰 日常工具
 
-| 工具 | 说明 |
-|------|------|
-| **🧮 计算器** | 标准模式 + 科学模式（仅 iPad / Mac / 电脑端显示），支持汇率换算、生日星座查询、进制转换、颜色编码转换（HEX / RGB / HSL 互转），带历史记录 |
-| **⏱️ 倒计时** | 计时器与倒计时 |
-| **🎲 随机数** | 生成随机数、随机密码、随机抽签 |
-| **📢 手持弹幕** | 全屏滚动弹幕，支持自定义颜色与速度 |
+- **计算器**：标准与科学模式、汇率换算、进制转换、颜色编码转换（HEX / RGB / HSL），带历史记录
+- **倒计时**、**随机数**（随机密码、抽签）、**手持弹幕**
 
 ### 💻 代码工具
 
-| 工具 | 说明 |
-|------|------|
-| **📄 代码格式化** | 上传大文件自动检测语言，超长行按字节拆分（可自定义每行字节数），防止浏览器渲染崩溃，支持复制 / 下载格式化后的文件 |
-| **🔗 JS 网址转换** | 输入 JS 文件 URL 获取内容预览，支持下载为 `.js` 或 `.txt`，CORS 受限时友好提示 |
-| **📝 代码批量替换** | 上传代码文件后按指令批量修改：① **行号替换** — 支持 `第 X~Y 行替换为：` 等多种格式，从后往前替换避免行号偏移；② **内容替换** — `xxx换成xxx` / `把这个代码xxx替换成xxx` 等，多处匹配时弹出面板提示用户选择替换位置；修改行自动红色高亮标记，支持一键复制 / 下载 |
+- **代码格式化**：自动检测语言，超长行按字节拆分，防止渲染崩溃
+- **JS 网址转换**、**代码批量替换**：按行号或内容批量修改代码
 
 ### 🔄 格式转换（FormatHub）
 
-| 工具 | 说明 |
-|------|------|
-| **📄 文档与办公文件** | Word/Excel/TXT/MD 互转 |
-| **🖼️ 图像与图片** | JPG/PNG/WebP/GIF/SVG 互转 |
-| **📚 电子书** | EPUB/MOBI/AZW3/PDF 转换 |
-| **💾 数据与压缩包** | 数据互转 + 任意文件压缩解压，支持文件夹上传、3D 模型压缩（Draco） |
-| **📕 PDF 工具箱** | 拆分/合并/水印/加解密 |
-| **🐙 GitHub 下载** | GitHub/Gitee 单文件与文件夹下载 |
+- 文档与办公文件（Word/Excel/TXT/MD）、图像互转（JPG/PNG/WebP/GIF/SVG）、电子书（EPUB/MOBI/AZW3/PDF）、数据与压缩包（含 3D 模型 Draco 压缩）、PDF 工具箱（拆分/合并/水印/加解密）、GitHub/Gitee 文件下载
 
 ### 🗞️ 每日资讯
 
-| 工具 | 说明 |
-|------|------|
-| **🗞️ 每日资讯** | 时尚 / AI / 健康三大区，67 个子分类每天自动抓取更新，卡片翻面看原文；爬虫脚本在 `scripts/crawl_daily.py`，规则与维护见 `docs/daily-news-rules.md`、`docs/daily-news-maintenance.md` |
+- 时尚 / AI / 健康三大区、67 个子分类，爬虫每天北京时间 06:00 自动抓取；卡片可翻面看原文、可放大图片、可收藏到本机（含自建分类）与「本周整理」
 
 ---
 
-## 📋 支持格式一览
+## 📥 下载与安装
 
-| 功能 | 输入格式 | 输出格式 | 说明 |
-|------|---------|---------|------|
-| 引用助手导入 | `.docx`, `.txt`, `.md`, 直接粘贴 | `.docx` | 自动提取正文并标注引用 |
-| 文件批量改名 | 任意文件、`.zip`、文件夹 | 重命名文件 / `.zip` | 支持规则批量替换；文件夹改名连带子文件 |
-| 中文排版检查 | 纯文本 | 修复后文本 | 自动修正标点、空格、引号 |
-| 二维码 | 文本 / URL | PNG 图片 | 生成与识别 |
-| 图片压缩 | JPG, PNG, WebP | 压缩后图片 | 前端本地处理 |
-| 颜色转换 | HEX / RGB / HSL | 互转 | 计算器内颜色编码转换，实时预览 |
-| 进制转换 | 二 / 八 / 十 / 十六进制 | 互转 | 即时计算 |
-| 汇率换算 | 数字输入 | 多币种结果 | 实时汇率（在线获取；离线时用上次拉到的汇率） |
-| 代码格式化 | `.js` `.ts` `.html` `.css` `.vue` `.py` `.java` `.json` `.xml` `.md` | 格式化文本 | 大文件超长行自动拆分 |
-| JS 网址转换 | URL | `.js` / `.txt` | 受 CORS 限制时需手动下载 |
-| 代码批量替换 | 上述代码格式 | 修改后代码 | 支持行号替换与内容查找替换 |
-| 文档与办公文件 | Word、Excel、TXT、MD | 互转后文件 | 常见办公格式互转 |
-| 图像与图片 | JPG、PNG、WebP、GIF、SVG | 互转后图片 | 常见图片格式互转 |
-| 电子书 | EPUB、MOBI、AZW3、PDF | 转换后文件 | PDF 需有文字层，扫描版转不了 |
-| 数据与压缩包 | 任意文件、文件夹 | `.zip` / 解压后文件 | 单文件上限 200MB；超过 10MB 显示打包进度；压缩级别 1–9 可选 |
-| 3D 模型压缩 | `.glb` / `.gltf` | `-draco.glb` | Draco 只压几何，有损量化；骨骼动画保留，贴图不压；对方需支持 Draco 扩展 |
-| PDF 工具箱 | PDF、图片 | 处理后 PDF | 拆分、合并、水印、加解密；加密首次使用需联网加载解密库 |
-| GitHub 下载 | GitHub / Gitee 仓库链接 | 文件 / 文件夹 `.zip` | Gitee 受 API 限额（每小时 60 次） |
+- **Android 版**：从本仓库 [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/tag/v1.3.0) 下载 APK 安装；首次安装未知来源应用时，请在系统设置中允许浏览器/文件管理器安装
+- **网页版**：直接访问 [https://zilo1002.github.io/Banyanbaum/](https://zilo1002.github.io/Banyanbaum/)，可添加到主屏幕以 PWA 方式使用
 
 ---
 
-## 🔒 隐私与安全
+## 📱 系统要求
 
-- **纯前端实现**：大部分处理在浏览器本地完成；GitHub / Gitee 下载需联网调用官方 API，PDF 加解密首次使用从 CDN 加载解密库
-- **引用助手**：文档解析使用 `mammoth.js`，Word 导出使用 `docx.js`，全程本地运行
-- **本地存储**：用户配置、收藏、分类数据仅存于 `localStorage`，可随时清除
-- **无追踪**：无第三方统计、无 Cookie、无用户行为收集
+| 平台 | 最低版本 |
+| --- | --- |
+| Android | Android 6.0（API 23）及以上 |
+| 网页版 | 支持现代浏览器的设备（PWA 形式安装到主屏幕） |
 
 ---
 
-## 📁 项目结构
+## 🧭 使用方式
 
-```
-treebox/
-├── public/                 # 静态资源
-├── src/
-│   ├── assets/
-│   │   └── style.css       # 全局样式与 CSS 变量
-│   ├── components/
-│   │   ├── AppHeader.vue   # 顶部标题栏
-│   │   ├── BottomNav.vue   # 底部导航
-│   │   ├── CategoryCard.vue# 分类卡片
-│   │   ├── EnvelopeScreen.vue # 信封启动页
-│   │   ├── SearchBar.vue   # 全局搜索
-│   │   ├── SettingsModal.vue  # 设置面板
-│   │   ├── ShelfGrid.vue   # 工具网格布局
-│   │   └── ...
-│   ├── composables/
-│   │   └── useTheme.js     # 主题/明暗模式逻辑
-│   ├── data/
-│   │   └── tools.js        # 分类与工具定义
-│   ├── formathub/
-│   │   ├── converters/     # 文档/图像/电子书/数据/PDF 转换器
-│   │   └── workers/        # 转换 worker（数据/文档/电子书）
-│   ├── i18n/
-│   │   ├── index.js        # vue-i18n 配置
-│   │   ├── zh.js           # 中文语言包
-│   │   └── en.js           # 英文语言包
-│   ├── router/
-│   │   └── index.js        # 路由配置
-│   ├── stores/
-│   │   └── app.js          # Pinia 全局状态（含缓存合并逻辑）
-│   ├── tools/
-│   │   ├── CitationTool.vue   # 引用助手
-│   │   ├── DailyToolbox.vue   # 计算器/汇率/生日/进制/颜色
-│   │   ├── CodeFormatTool.vue # 代码格式化
-│   │   ├── JsUrlTool.vue      # JS 网址转换
-│   │   ├── CodeReplaceTool.vue # 代码批量替换
-│   │   └── ...             # 其他工具组件
-│   ├── views/
-│   │   ├── HomeView.vue    # 首页
-│   │   ├── AllView.vue     # 全部工具
-│   │   └── CategoryView.vue # 分类详情
-│   ├── App.vue             # 根组件（含下拉刷新）
-│   └── main.js             # 入口文件
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
+1. 安装并打开 Banyanbaum，首页是工具书架，点击分类进入工具列表，再点具体工具开始使用
+2. 需要处理文件的工具按页面提示选择文件；大多数处理直接在设备本地完成，个别工具首次使用时需要联网加载运行库（见「隐私与权限」）
+3. 每日资讯：点卡片翻面看原文摘要与来源链接，点图片放大；点收藏把整卡存到本机，可自建收藏分类。APK 内置的是打包时刻的资讯快照，资讯更新后请安装新版 APK 或打开网页版看最新数据
+4. 设置：可切换中英文、深浅色与背景、导航栏色、卡片色与毛玻璃效果，各项颜色点重置即恢复默认；设置、分类与收藏都只存本机，不做账号同步
+5. 计算器汇率：打开工具时联网拉取当日汇率，拉到后存本机，离线时直接用上次拉到的汇率；从未拉到过时使用内置静态汇率
+
+---
+
+## 💰 付费与广告
+
+- 价格：免费
+- 内购项目：无
+- 广告：无
+
+---
+
+## 🔒 隐私与权限
+
+### 声明的权限
+
+- `android.permission.INTERNET`：用于按需从 CDN 加载运行库、拉取汇率、下载工具调用 GitHub/Gitee 接口，以及网页版加载每日资讯数据
+
+### 数据处理方式
+
+- 大部分工具在设备本地处理文件：文件内容不主动上传到任何服务器；但部分转换工具首次使用时会从 CDN 加载程序库，这类网络请求本身会产生常规请求元数据（如 IP 地址、User-Agent），「文件不上传」不等于「没有网络请求」
+- GitHub/Gitee 下载工具会把你输入的仓库链接发往对应平台接口以列出和下载文件；JS 网址转换会按你输入的网址发请求取内容
+- 每日资讯的抓取在 GitHub Actions 上定时运行，应用端只读取已生成的数据文件
+
+### 数据收集
+
+- 无统计分析 SDK、无广告 SDK、无崩溃上报 SDK；未接入任何第三方统计或追踪服务
+
+### 本地存储
+
+- 设置与自定义分类：WebView 的 `localStorage`（键名 `toolbox_v1`、`toolbox_locale`）
+- 每日资讯收藏：本机存储（键名 `treebox-daily-favorites-v1`），整卡保存，刷新不删
+- 计算器历史与汇率缓存：本机存储（键名 `treebox-calc-history`、`treebox-live-rates`）
+- 上述数据只存设备本地，不做云同步、不上传账号；为兼容已有网页版数据，内部存储键名保持不变
+
+### 数据删除
+
+- Android 版：在系统「设置 → 应用 → Banyanbaum → 存储」中清除数据，或直接卸载应用，本地收藏与设置会一并删除
+- 网页版：在浏览器设置中清除该站点的网站数据
+
+### 隐私政策
+
+- 无独立隐私政策网页；本节即为当前数据处理说明
+
+### 第三方服务与数据流向
+
+| 服务 | 用途 | 发送的数据 |
+| --- | --- | --- |
+| GitHub Pages | 网页版静态托管（基础设施） | 普通网页资源请求与请求元数据（IP、User-Agent） |
+| jsDelivr / cdnjs CDN | 按需加载转换器、PDF、文档处理等运行库；汇率数据 | 普通脚本/资源请求与请求元数据；不发送你处理的文件内容 |
+| 汇率接口（jsDelivr 托管数据） | 计算器实时汇率 | 普通资源请求与请求元数据 |
+| GitHub / Gitee 接口 | 仓库文件与文件夹下载工具 | 你输入的仓库链接、请求头元数据 |
+| GitHub Actions | 每日资讯定时抓取与网页部署（构建时） | 抓取所需的公开来源请求；不在应用运行时收集你的数据 |
+
+---
+
+## 👆 手势 / 快捷键
+
+| 操作 | 效果 |
+| --- | --- |
+| 在页面顶部下拉 | 触发下拉刷新（仅页面已滚动到顶部时） |
+| 点击每日资讯卡片 | 卡片翻面看原文，再点一次翻回 |
 
 ---
 
 ## 🛠️ 技术栈
 
-| 技术 | 用途 |
-|------|------|
-| [Vue 3](https://vuejs.org/) | 前端框架（Composition API） |
-| [Vite 5](https://vitejs.dev/) | 构建工具 |
-| [Vue Router 4](https://router.vuejs.org/) | 单页路由 |
-| [Pinia](https://pinia.vuejs.org/) | 状态管理 |
-| [vue-i18n 9](https://vue-i18n.intlify.dev/) | 国际化 |
-| [docx](https://github.com/dolanmiu/docx) | 原生生成 Word 文档 |
-| [mammoth](https://github.com/mwilliamson/mammoth.js) | 提取 Word 文档纯文本 |
-| [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) | PWA 支持 |
-| [@gltf-transform](https://gltf-transform.dev/) + draco3dgltf | 3D 模型几何压缩（4.5.1 / 1.5.7） |
+| 类别 | 实际使用 |
+| --- | --- |
+| 前端框架 | Vue 3.4、Vite 5.2、Vue Router 4.3、Pinia 2.1、vue-i18n 9.14 |
+| Android 封装 | Capacitor 7.6（Android WebView）、Android Gradle Plugin 8.7.2、Gradle 8.11.1 |
+| Android SDK | compileSdk / targetSdk 35，最低 API 23 |
+| 网页版 | vite-plugin-pwa 0.19（仅网页构建；APK 构建关闭 PWA 与 Service Worker） |
+| 文档与媒体库 | docx 8.5、mammoth 1.7、qrcode-generator 2.0、gifenc 1.0、@gltf-transform 4.5.1、draco3dgltf 1.5.7 |
+| 构建与运行环境 | Node.js 22（CI 使用版本）、JDK 21（Capacitor 7 构建要求，CI 使用 Temurin 21） |
+| 定时任务 | GitHub Actions 每日抓取每日资讯（北京时间 06:00） |
+
+---
+
+## 💻 本地开发
+
+前置要求：Node.js 22、构建 Android 版还需要 JDK 21 与 Android SDK（platforms;android-35、build-tools;35.0.0）。
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm ci` | 按锁文件安装依赖 |
+| `npm run dev` | 启动网页版开发服务器 |
+| `npm run build` | 构建网页版（PWA，`dist/`） |
+| `npm run build:apk` | 构建 APK 用网页资源（相对路径、无 PWA，`dist-apk/`） |
+| `npm run cap:sync` | 构建 APK 资源并同步到 Android 工程 |
+| `cd android && ./gradlew assembleRelease` | 构建 release APK；签名通过根目录未入库的 `banyanbaum-keystore.properties` 读取，缺文件时产出未签名包 |
+| `python3 -m unittest discover -s scripts -p "test_*.py"` | 运行每日资讯爬虫测试 |
+
+---
+
+## 🗂 项目结构
+
+```
+Banyanbaum/
+├── .github/workflows/      # 每日抓取、网页部署、APK 构建
+├── android/                # Capacitor Android 工程（应用名 Banyanbaum）
+├── capacitor.config.json   # Capacitor 配置（appId com.zilo1002.banyanbaum）
+├── docs/                   # 每日资讯规则与维护文档
+├── public/                 # 静态资源与每日资讯数据（data/daily.json 等）
+├── scripts/                # 每日资讯爬虫 crawl_daily.py 及测试
+├── src/
+│   ├── assets/             # 全局样式与 CSS 变量
+│   ├── components/         # 顶栏、底栏、设置、分类卡片等组件
+│   ├── composables/        # useTheme 主题与颜色变量逻辑
+│   ├── data/               # 分类与工具定义
+│   ├── formathub/          # 格式转换工具与 workers
+│   ├── i18n/               # 中英文语言包
+│   ├── router/             # 路由（Hash 模式）
+│   ├── stores/             # Pinia 全局状态与本地持久化
+│   └── tools/              # 各具体工具页面（含每日资讯）
+├── index.html
+├── vite.config.js          # 网页/APK 双模式构建配置
+├── CHANGELOG.md
+└── README.md
+```
 
 ---
 
 ## 📜 版本历史
 
-### [1.2.3] — 2026-12-25
+### [1.3.0] - 2026-12-25
 
-- 优化：菜单面板跟背景色同步——选了背景色，设置等弹窗面板与搜索栏背景就是同色，未选时保持原默认
+- 新增：Android 应用版（Capacitor 打包为 APK），应用更名为 Banyanbaum，包名 `com.zilo1002.banyanbaum`；新增 GitHub Actions APK 构建工作流
+- 变更：网页版与 APK 版构建拆分（网页版保留 PWA，APK 版关闭 PWA 改相对路径）；网页访问路径改为 `/Banyanbaum/`；删除过期手写 `public/manifest.json`
+- 修复：无
 
-### [1.2.2] — 2026-12-25
+### [1.2.3] - 2026-12-25
+
+- 变更：菜单面板跟背景色同步——选了背景色，设置等弹窗面板与搜索栏背景就是同色，未选时保持原默认
+
+### [1.2.2] - 2026-12-25
 
 - 新增：设置里可自选「卡片色」，工具卡、分类卡与每日资讯卡改用所选颜色，未选时保持主题默认色
 
-### [1.2.1] — 2026-12-25
-
-- 修复：设置里的「导航栏色」不生效——顶栏与底部导航改用自定义导航色，未自定义时保留毛玻璃半透明或实色原样
-
-### [1.2.0] — 2026-12-24
-
-- 优化：每日资讯爬虫第二轮——配色候选按颜色信号选源、最近 7 天归档跨日去重、长文截断与真节选分开标注、RSS 无日期时读原文页发布日期、本周整理优先色卡完整的配色、存量字段对齐与 http 图片升级；网站新增 robots 全站禁抓与 noindex，反爬适用边界见 docs/daily-news-rules.md §12
-
-### [1.1.10] — 2026-12-24
-
-- 修复：每日资讯配色卡「看原图」打开的是平台默认占位图的不好使问题——占位默认图（pingfangdi-default 等）前后端双拦、图片链接自动升级 https、放大遮罩改挂到页面根部避免滚动后跑偏、加载失败给出原文页入口；配色不足 3 色时正面直接显示合格原图并保留已提取的 1–2 色，颜色名与 rgb() 提取扩充
-
-### [1.1.9] — 2026-12-24
-
-- 优化：每日资讯爬虫——正文提取增加 JSON-LD 与页面文本兜底、图片候选增加 srcset 大图与 JSON-LD 图并可解析 AVIF/HEIC 尺寸；超过 90 天的候选延后到 3 轮换源都试过仍不足才补位并标注，日期未知的条目不再显示为当天
-
-### [1.1.8] — 2026-12-24
-
-- 优化：每日资讯图片宁缺毋滥——横幅/低清/小图淘汰，没有合格图不显示；配色卡正面改干净色卡（点色块复制色值），原文图可点「看原图」放大
-
-### [1.1.7] — 2026-12-24
-
-- 新增：每日资讯「本周整理」（最近 7 天归档自动选条）与「收藏」（整卡存本机，刷新不删，可自建分类）；有图的文章显示图片，点击可放大
-
-### [1.1.6] — 2026-12-24
-
-- 新增：第 6 个分类「每日资讯」（时尚 / AI / 健康，67 个子分类），自写爬虫每天自动抓取，卡片翻面看原文，来源不足如实标注
-
-### [1.1.5] — 2026-12-09
-
-- 新增：汇率拉到后存到本地，离线打开直接用上次拉到的汇率；只有一次都没拉到过才用内置静态汇率
-
-### [1.1.4] — 2026-12-09
-
-- 新增：计算器汇率改为实时汇率，打开工具时从 jsDelivr 拉取当日汇率；离线或接口不通时用内置静态汇率
-
-### [1.1.3] — 2026-11-16
-
-- 新增：数据与压缩包新增 3D 模型压缩（Draco），GLB/GLTF 进、`-draco.glb` 出，骨骼动画保留
+完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
-## 💡 使用提示（踩坑经验）
+## 💡 使用提示
 
-> [!WARNING]
-> **vue-i18n 依赖缺失**
-> 若 CI 构建报错 `Cannot find module 'vue-i18n'`，请在本地运行 `npm install vue-i18n@9` 并提交 `package.json`。
-
-> [!WARNING]
-> **DATA_VERSION 升级机制**
-> `src/stores/app.js` 中的 `DATA_VERSION` 每次数据结构变更（如新增持久化字段）时必须 +1，否则老用户本地缓存不会自动刷新，可能导致新功能（如引用助手）无法显示。
-
-> [!NOTE]
-> **本地缓存合并策略**
-> 启动时会自动将 `tools.js` 中新增的默认工具合并进用户本地 `localStorage` 缓存，既保留用户自定义分类，又不漏掉新功能。
-
-> [!NOTE]
-> **信封显示逻辑**
-> 信封仅在**新会话**（关闭标签后重新打开）时显示，使用 `sessionStorage` 判断。同一会话内刷新页面不会重复出现信封，且刷新后保持当前页面。
-
-> [!TIP]
-> **科学计算器移动端隐藏**
-> 科学模式通过 `@media (min-width: 768px)` 控制，手机端自动隐藏切换按钮和扩展键区，避免键盘拥挤。
-
-> [!TIP]
-> **docx 导出字体**
-> 导出 Word 默认使用 Times New Roman，若目标电脑无该字体，Word 会自动回退到系统默认字体，不影响排版结构。
-
-> [!WARNING]
-> **PWA 缓存延迟**
-> 更新代码后，已安装的 PWA 可能需要关闭再打开一次才能看到最新版本（Service Worker 缓存策略）。
-
-> [!NOTE]
-> **背景动画格式**
-> 背景动画支持上传 GIF、PNG、JPG。大体积 GIF（>5MB）可能导致低端设备卡顿，建议压缩后上传。
-
-> [!TIP]
-> **引用助手题注自动编号**
-> 删除图注/表注后系统会自动重新编号，无需手动调整。
-
-> [!NOTE]
-> **下拉刷新实现**
-> 基于 Touch 事件手动实现，仅在页面滚动到顶部时触发，避免与正常滚动冲突。
-
-> [!TIP]
-> **大文件代码格式化**
-> minified 文件单行动辄几万字节，浏览器直接渲染会卡死。上传后工具自动检测最长行字节数，超过 2000 字节会提示拆分，建议设置 500~1000 字节/行。
-
-> [!NOTE]
-> **JS 网址转换 CORS**
-> 如果目标 CDN 禁止跨域（如 GitHub raw），会提示下载后使用「代码格式化」查看，这是浏览器安全限制，非工具问题。
-
-> [!TIP]
-> **代码批量替换行号偏移**
-> 多处行号替换时，工具会自动按从后往前的顺序执行，避免前面的替换导致后面行号错位。内容替换时如果同一内容出现多次，会弹出面板让你勾选具体位置。
-
-> [!TIP]
-> **手机上传文件夹**
-> 部分手机的文件选择器不支持选文件夹，出现提示时请先把文件夹打成 zip 再传。
-
-> [!TIP]
-> **打包大文件进度**
-> 超过 10MB 的包才显示“正在打包 N%”进度条；70MB 级别的文件打包要等一会儿，别重复点。
+- **手机上传文件夹**：部分手机的文件选择器不支持选文件夹，出现提示时请先把文件夹打成 zip 再传
+- **打包大文件**：超过 10MB 的包才显示「正在打包 N%」进度；大文件打包要等一会儿，别重复点
+- **某些工具首次使用需联网**：FormatHub 部分转换器与 PDF 加解密首次使用时会从 CDN 加载运行库，加载完成前请保持联网；之后同一工具通常可直接使用
+- **网页版更新后没变化**：已安装的 PWA 可能要关闭再打开一次才能看到最新版本（Service Worker 缓存）
+- **APK 里的每日资讯**：内置数据是打包时刻的快照，想看当天最新资讯请安装新版 APK 或打开网页版
+- **代码格式化大文件**：单行几万字节的文件直接渲染会卡死，工具会自动提示拆分，建议每行 500~1000 字节
 
 ---
-© 2026 zilo1002. 
-All rights reserved.
+
+## ❓ 常见问题
+
+**APK 版和网页版有什么区别？**
+功能代码是同一套前端；网页版带 PWA（可加到主屏幕、离线缓存网页资源），APK 版把网页资源打包进安装包内并额外带打包时刻的每日资讯数据快照。APK 的每日资讯不会自动更新到当天数据，网页版每次打开都会拉最新数据文件。
+
+**我的收藏和设置会自动同步吗？**
+不会。设置、收藏、分类都只存在本机，不登录、无云同步；换设备或清除应用数据后需重新设置。
+
+**断网还能用吗？**
+界面和内置打包的资讯数据可离线打开；需要按需加载运行库的工具（部分格式转换、PDF 加解密）和汇率拉取需要联网，汇率离线时使用上次拉到的值。
+
+---
+
+## 🛡 安全问题报告
+
+请通过 [GitHub 私密漏洞报告](https://github.com/zilo1002/Banyanbaum/security/advisories/new) 提交安全问题，不要发公开 Issue。
+
+---
+
+## 🤝 参与贡献
+
+欢迎通过 Fork 与 Pull Request 参与改进；提交前请先跑网页构建与爬虫测试（见「本地开发」）。新功能或较大改动建议先开 Issue 讨论。
+
+---
+
+## 📨 反馈
+
+- GitHub Issues：[github.com/zilo1002/Banyanbaum/issues](https://github.com/zilo1002/Banyanbaum/issues)
+
+---
+
+© 2026 zilo1002. 本项目基于 MIT 协议开源，详见 [LICENSE](LICENSE)。
+
+## English Version
+
+# 🌳 Banyanbaum
+
+> A personal toolbox that looks like a bookshelf: text, image, everyday, code and format-conversion tools in one Android app, with a bilingual interface, custom themes, and daily news refreshed every morning.
+
+### Table of Contents
+
+- [Features](#features)
+- [Download & Installation](#download--installation)
+- [System Requirements](#system-requirements)
+- [How to Use](#how-to-use)
+- [Pricing & Ads](#pricing--ads)
+- [Privacy & Permissions](#privacy--permissions)
+- [Gestures / Shortcuts](#gestures--shortcuts)
+- [Tech Stack](#tech-stack)
+- [Local Development](#local-development)
+- [Project Structure](#project-structure)
+- [Version History](#version-history)
+- [Tips](#tips)
+- [FAQ](#faq)
+- [Security Reporting](#security-reporting)
+- [Contributing](#contributing)
+- [Feedback](#feedback)
+
+### Features
+
+- **Text tools**: citation manager (GB/T 7714 / APA / MLA / Chicago, .docx export), batch file renaming, Chinese typesetting checks
+- **Image tools**: QR code generation/recognition, color picker, local image compression
+- **Everyday tools**: calculator (scientific mode, live exchange rates, base and color-code conversion), countdown, random number/password/lottery, handheld danmaku
+- **Code tools**: code formatting with automatic long-line splitting, JS URL conversion, batch code replacement by line number or content
+- **FormatHub**: document/office conversion (Word/Excel/TXT/MD), image conversion (JPG/PNG/WebP/GIF/SVG), ebooks (EPUB/MOBI/AZW3/PDF), data & archives (including Draco 3D compression), PDF toolbox (split/merge/watermark/encrypt), GitHub/Gitee downloads
+- **Daily News**: fashion / AI / health, 67 subcategories, crawled daily at 06:00 Beijing time; tap a card to flip to the original, zoom images, save favorites locally (with custom categories), plus a weekly digest
+
+### Download & Installation
+
+- **Android**: download the APK from [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/tag/v1.3.0) and install it; when installing from an unknown source, allow installation in system settings first
+- **Web**: open [https://zilo1002.github.io/Banyanbaum/](https://zilo1002.github.io/Banyanbaum/) and optionally add it to your home screen as a PWA
+
+### System Requirements
+
+| Platform | Minimum |
+| --- | --- |
+| Android | Android 6.0 (API 23) or later |
+| Web | A device with a modern browser (installable as a PWA) |
+
+### How to Use
+
+1. Install and open Banyanbaum; the home screen is a tool bookshelf — pick a category, then a tool
+2. For file tools, choose files as prompted; most processing happens locally on the device, while some tools load runtime libraries over the network on first use (see Privacy & Permissions)
+3. Daily News: tap a card to flip to the original excerpt and source link, tap an image to zoom, tap favorite to save the whole card locally with optional custom categories. The APK bundles a snapshot taken at build time — install a newer APK or open the web version for the latest data
+4. Settings: switch languages, light/dark and background, navigation-bar color, card color and glass effects; reset restores defaults. Settings, categories and favorites stay on this device only
+5. Calculator exchange rates are fetched when the tool opens, cached locally, and reused offline; built-in static rates are only used before the first successful fetch
+
+### Pricing & Ads
+
+- Price: Free
+- In-app purchases: None
+- Ads: None
+
+### Privacy & Permissions
+
+**Declared permission**
+
+- `android.permission.INTERNET`: loads runtime libraries from CDNs on demand, fetches exchange rates, powers GitHub/Gitee download tools, and loads daily news data in the web build
+
+**How data is processed**
+
+- Most tools process files locally on the device; file contents are not proactively uploaded anywhere. Some converters load program libraries from CDNs on first use — such requests still produce ordinary request metadata (such as IP address and User-Agent), so "files are not uploaded" does not mean "no network requests"
+- The GitHub/Gitee download tools send the repository link you enter to the corresponding platform APIs; the JS URL tool fetches the URL you enter
+- Daily news crawling runs on a schedule in GitHub Actions; the app only reads the generated data files
+
+**Data collection**
+
+- No analytics SDK, no advertising SDK, no crash-reporting SDK; no third-party tracking services
+
+**Local storage**
+
+- Settings and custom categories: WebView `localStorage` (`toolbox_v1`, `toolbox_locale`)
+- Daily news favorites: on-device storage (`treebox-daily-favorites-v1`), whole cards, surviving refreshes
+- Calculator history and exchange-rate cache: on-device storage (`treebox-calc-history`, `treebox-live-rates`)
+- All of the above stays on the device with no cloud sync; internal storage keys are kept unchanged for compatibility with existing web data
+
+**Data deletion**
+
+- Android: clear app data under Settings → Apps → Banyanbaum → Storage, or uninstall the app
+- Web: clear this site's data in your browser settings
+
+**Privacy policy**
+
+- There is no standalone privacy policy page; this section is the current data-processing description
+
+**Third-Party Services & Data Flow**
+
+| Service | Purpose | Data Sent |
+| --- | --- | --- |
+| GitHub Pages | Web hosting (infrastructure) | Ordinary page resource requests and request metadata (IP, User-Agent) |
+| jsDelivr / cdnjs CDNs | On-demand runtime libraries for converters, PDF and document tools; exchange-rate data | Ordinary script/resource requests and request metadata; your files are not sent |
+| Exchange-rate data (jsDelivr-hosted) | Live calculator exchange rates | Ordinary resource requests and request metadata |
+| GitHub / Gitee APIs | Repository file and folder download tools | The repository link you enter and request metadata |
+| GitHub Actions | Scheduled daily-news crawling and web deployment (build time) | Public-source requests needed for crawling; no data collected from your device at runtime |
+
+### Gestures / Shortcuts
+
+| Gesture | Effect |
+| --- | --- |
+| Pull down at the top of a page | Pull-to-refresh (only when already scrolled to the top) |
+| Tap a daily news card | Flip the card to the original; tap again to flip back |
+
+### Tech Stack
+
+| Category | In use |
+| --- | --- |
+| Frontend framework | Vue 3.4, Vite 5.2, Vue Router 4.3, Pinia 2.1, vue-i18n 9.14 |
+| Android shell | Capacitor 7.6 (Android WebView), Android Gradle Plugin 8.7.2, Gradle 8.11.1 |
+| Android SDK | compileSdk / targetSdk 35, minimum API 23 |
+| Web build | vite-plugin-pwa 0.19 (web only; the APK build disables PWA and the service worker) |
+| Document & media libraries | docx 8.5, mammoth 1.7, qrcode-generator 2.0, gifenc 1.0, @gltf-transform 4.5.1, draco3dgltf 1.5.7 |
+| Build environment | Node.js 22 (CI), JDK 21 for Capacitor 7 builds (Temurin 21 in CI) |
+| Scheduled jobs | GitHub Actions daily news crawl at 06:00 Beijing time |
+
+### Local Development
+
+Requirements: Node.js 22; building Android also needs JDK 21 and the Android SDK (platforms;android-35, build-tools;35.0.0).
+
+| Command | Description |
+| --- | --- |
+| `npm ci` | Install dependencies from the lockfile |
+| `npm run dev` | Start the web dev server |
+| `npm run build` | Build the web version (PWA, `dist/`) |
+| `npm run build:apk` | Build web assets for the APK (relative paths, no PWA, `dist-apk/`) |
+| `npm run cap:sync` | Build APK assets and sync them into the Android project |
+| `cd android && ./gradlew assembleRelease` | Build the release APK; signing is read from the uncommitted `banyanbaum-keystore.properties` in the repo root, and without it the output is unsigned |
+| `python3 -m unittest discover -s scripts -p "test_*.py"` | Run the daily-news crawler tests |
+
+### Project Structure
+
+```
+Banyanbaum/
+├── .github/workflows/      # daily crawl, web deployment, APK build
+├── android/                # Capacitor Android project (app name Banyanbaum)
+├── capacitor.config.json   # Capacitor config (appId com.zilo1002.banyanbaum)
+├── docs/                   # daily-news rules and maintenance docs
+├── public/                 # static assets and daily-news data (data/daily.json, ...)
+├── scripts/                # daily-news crawler crawl_daily.py and its tests
+├── src/
+│   ├── assets/             # global styles and CSS variables
+│   ├── components/         # header, bottom nav, settings, category cards
+│   ├── composables/        # useTheme theme/color-variable logic
+│   ├── data/               # category and tool definitions
+│   ├── formathub/          # format-conversion tools and workers
+│   ├── i18n/               # Chinese and English language packs
+│   ├── router/             # routing (hash mode)
+│   ├── stores/             # Pinia store and local persistence
+│   └── tools/              # individual tool pages (including daily news)
+├── index.html
+├── vite.config.js          # dual web/APK build configuration
+├── CHANGELOG.md
+└── README.md
+```
+
+### Version History
+
+#### [1.3.0] - 2026-12-25
+
+- Added: Android app build (Capacitor APK), renamed to Banyanbaum, package `com.zilo1002.banyanbaum`; GitHub Actions APK build workflow
+- Changed: split web and APK builds (web keeps the PWA, APK disables it and uses relative paths); web path changed to `/Banyanbaum/`; removed the stale hand-written `public/manifest.json`
+- Fixed: none
+
+#### [1.2.3] - 2026-12-25
+
+- Changed: menu panels now follow the selected background color; previous defaults are kept when no background color is selected
+
+#### [1.2.2] - 2026-12-25
+
+- Added: optional custom card color in Settings for tool cards, category cards and daily news cards, with reset to the theme default
+
+See [CHANGELOG.md](CHANGELOG.md) for the full history.
+
+### Tips
+
+- **Uploading a folder on a phone**: some phone file pickers cannot select folders — zip the folder first when prompted
+- **Packing large files**: the packing progress bar only appears above 10 MB; large packs take a while, so avoid tapping repeatedly
+- **First use may need the network**: some FormatHub converters and PDF encryption load runtime libraries from CDNs on first use; stay online until they finish loading
+- **Web version looks unchanged after an update**: an installed PWA may need to be closed and reopened to pick up the latest version (service-worker cache)
+- **Daily news inside the APK**: the bundled data is a snapshot from build time — install a newer APK or open the web version for today's news
+- **Formatting very large code files**: a single line of tens of thousands of bytes can freeze rendering; the tool prompts you to split lines, around 500–1000 bytes per line works well
+
+### FAQ
+
+**What is the difference between the APK and the web version?**
+Both run the same frontend code. The web version is a PWA (home-screen install, cached web assets); the APK bundles the web assets inside the installer along with a build-time daily-news snapshot. The APK's news data does not refresh to today's data by itself, while the web version fetches the latest data file on every open.
+
+**Will my favorites and settings sync automatically?**
+No. Settings, favorites and categories live only on this device — no account and no cloud sync; switching devices or clearing app data means setting things up again.
+
+**Can I use it offline?**
+The interface and the bundled news snapshot open offline. Tools that load runtime libraries on demand (some format conversion and PDF encryption) and exchange-rate fetching need the network; offline rates fall back to the last fetched values.
+
+### Security Reporting
+
+Please report security issues through [GitHub private vulnerability reporting](https://github.com/zilo1002/Banyanbaum/security/advisories/new) instead of public issues.
+
+### Contributing
+
+Forks and pull requests are welcome; please run the web build and crawler tests first (see Local Development). For new features or large changes, opening an issue to discuss first is appreciated.
+
+### Feedback
+
+- GitHub Issues: [github.com/zilo1002/Banyanbaum/issues](https://github.com/zilo1002/Banyanbaum/issues)
+
+---
+
+© 2026 zilo1002. This project is open source under the MIT License; see [LICENSE](LICENSE).

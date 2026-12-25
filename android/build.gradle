@@ -1,0 +1,49 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath 'com.google.gms:google-services:4.4.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Capacitor 7 defaults generated modules to Java 21. Pin Android compile
+// options and every JavaCompile task to 17 so the project also builds on a
+// JDK 17 machine (and CI JDK 21 simply emits 17 bytecode). cap sync may
+// regenerate VERSION_21 lines in module build files; these overrides still
+// apply because they run after evaluation / right before compilation.
+subprojects {
+    afterEvaluate {
+        def androidExt = extensions.findByName('android')
+        if (androidExt != null && androidExt.hasProperty('compileOptions')) {
+            androidExt.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+            androidExt.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+        }
+    }
+    tasks.withType(JavaCompile).configureEach {
+        doFirst {
+            sourceCompatibility = JavaVersion.VERSION_17
+            targetCompatibility = JavaVersion.VERSION_17
+        }
+    }
+}
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

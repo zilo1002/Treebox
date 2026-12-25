@@ -1,5 +1,5 @@
-/* FormatHub — unified with Treebox tool styles
-   Uses Treebox CSS variables so background / text / border / accent
+/* FormatHub — unified with Banyanbaum tool styles
+   Uses Banyanbaum CSS variables so background / text / border / accent
    automatically follow light, dark and custom theme settings.
    No large dark slabs.
 */
@@ -14,7 +14,7 @@
   line-height: 1.5;
 }
 
-/* ---- Map FormatHub's old dark slate utilities to Treebox light surfaces ---- */
+/* ---- Map FormatHub's old dark slate utilities to Banyanbaum light surfaces ---- */
 /* Cards / panels */
 .formathub-root .bg-slate-950,
 .formathub-root .bg-slate-900\/90 {
@@ -89,7 +89,7 @@
 
 /* FormatHub branch header — no floating / no sticky
    Jin found the floating sticky bar uncomfortable (it covers content while scrolling).
-   Treebox already has its own fixed AppHeader on top, so this inner bar
+   Banyanbaum already has its own fixed AppHeader on top, so this inner bar
    should just scroll away naturally like normal page content.
 */
 .formathub-root header,
@@ -129,7 +129,7 @@
 }
 .formathub-root .view-enter { animation: fh-fadeIn 0.2s ease; }
 
-/* Select — match Treebox inputs: muted bg, border var, radius */
+/* Select — match Banyanbaum inputs: muted bg, border var, radius */
 .formathub-root select {
   -webkit-appearance: none;
   appearance: none;
@@ -162,12 +162,12 @@
   outline: none;
 }
 
-/* Scrollbar — same thin style as Treebox */
+/* Scrollbar — same thin style as Banyanbaum */
 .formathub-root ::-webkit-scrollbar { width: 4px; }
 .formathub-root ::-webkit-scrollbar-track { background: transparent; }
 .formathub-root ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 
-/* Language toggle — Treebox secondary button style */
+/* Language toggle — Banyanbaum secondary button style */
 .formathub-root .lang-btn {
   padding: 6px 12px;
   border-radius: 6px;
@@ -189,7 +189,7 @@
   opacity: 0.9;
 }
 
-/* Range slider — accent thumb, muted track like other Treebox tools */
+/* Range slider — accent thumb, muted track like other Banyanbaum tools */
 .formathub-root .range-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -234,7 +234,7 @@
   border-radius: var(--radius);
 }
 
-/* Cards that FormatHub renders as links — keep Treebox card feel */
+/* Cards that FormatHub renders as links — keep Banyanbaum card feel */
 .formathub-root a[class*="rounded-2xl"] {
   border-radius: var(--radius);
   box-shadow: none;

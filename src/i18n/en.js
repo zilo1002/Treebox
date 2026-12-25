@@ -78,7 +78,7 @@ export default {
   },
 
   envelope: {
-    welcome: 'Welcome to Treebox',
+    welcome: 'Welcome to Banyanbaum',
     hint: 'Tap to open',
   },
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Treebox 每日资讯爬虫（无付费 API，Python 标准库）。
+Banyanbaum 每日资讯爬虫（无付费 API，Python 标准库）。
 
 规则见 docs/daily-news-rules.md，要点：
 - 三大区 时尚/AI/健康，大类/子分类全部呈现不轮换，配色八类全在；

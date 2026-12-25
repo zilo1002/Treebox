@@ -1,6 +1,6 @@
 # 每日资讯维护说明
 
-「每日资讯」是 Treebox 的第 6 个分类：时尚 / AI / 健康三大区、67 个子分类，
+「每日资讯」是 Banyanbaum 的第 6 个分类：时尚 / AI / 健康三大区、67 个子分类，
 数据由自写爬虫 `scripts/crawl_daily.py` 抓取（不走付费 API），
 输出到 `public/data/daily.json`，前端 `src/tools/DailyNews.vue` 读取展示。
 内容规则见 `docs/daily-news-rules.md`。
@@ -18,7 +18,7 @@
 Muse 的 GitHub App 没有 Workflows 权限，改不了 `.github/workflows/` 里的文件，
 所以这一步要在网页端做一次，之后全自动：
 
-1. 打开 https://github.com/zilo1002/Treebox ，进 `.github/workflows/` 目录，
+1. 打开 https://github.com/zilo1002/Banyanbaum ，进 `.github/workflows/` 目录，
    点 `Add file` → `Create new file`，文件名填 `daily-news.yml`。
 2. 把下面整段 YAML 粘贴进去，点 `Commit changes`。
 3. 到仓库 `Actions` 页确认出现 `Daily News Crawl`；可以点 `Run workflow`
@@ -138,9 +138,9 @@ python3 scripts/crawl_daily.py --only 绘画,秀场   # 只跑指定大类（调
 ## VPS cron 备选（不用 GitHub Actions 时）
 
 ```bash
-git clone https://github.com/zilo1002/Treebox.git ~/Treebox
+git clone https://github.com/zilo1002/Banyanbaum.git ~/Banyanbaum
 # crontab -e 里加一行（服务器时区设为 Asia/Shanghai）：
-43 9,11,15,18 * * * cd ~/Treebox && git pull -q && python3 scripts/crawl_daily.py >> /tmp/daily-news.log 2>&1 && git add public/data/daily.json && git diff --cached --quiet || (git commit -qm "每日资讯自动更新" && git push -q)
+43 9,11,15,18 * * * cd ~/Banyanbaum && git pull -q && python3 scripts/crawl_daily.py >> /tmp/daily-news.log 2>&1 && git add public/data/daily.json && git diff --cached --quiet || (git commit -qm "每日资讯自动更新" && git push -q)
 ```
 
 VPS 推送需要配好 GitHub 凭据（SSH key 或 token），且注意：
@@ -157,7 +157,7 @@ VPS 推送需要配好 GitHub 凭据（SSH key 或 token），且注意：
 - 路线说明：爬虫用公开资讯检索 RSS 发现中文来源，再抓出版社原文页提取正文；
   提取不到正文时用 RSS 摘要作「原文节选」并在卡片背面标注。
   外文条目因无法可靠翻译直接丢弃换中文源。Bing RSS 条款限个人非商业使用，
-  Treebox 是个人站没问题；若哪天检索 RSS 被挡，先在本地手动跑一次看报错，
+  Banyanbaum 是个人站没问题；若哪天检索 RSS 被挡，先在本地手动跑一次看报错，
   再考虑换检索入口或给 `TAXONOMY` 换词，不要改成绕登录/破验证码。
 
 ## 日志怎么看

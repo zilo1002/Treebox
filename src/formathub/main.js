@@ -23,7 +23,7 @@ let mergeMode = false;
 let formatMode = false;
 let app = null;
 let currentView = 'home';
-let lockedView = null; // Treebox 子工具模式：锁定到初始分支，不允许跳回 FormatHub 首页或其它分支
+let lockedView = null; // Banyanbaum 子工具模式：锁定到初始分支，不允许跳回 FormatHub 首页或其它分支
 let githubAbortController = null;
 let pdfTool = 'split'; // 'split' | 'merge' | 'watermark'
 let pdfToolFiles = [];
@@ -170,8 +170,8 @@ function render() {
 }
 
 function renderHome() {
-  // 「选择转换类型」聚合页已删除：每个分支在 Treebox 里是独立子工具，不再提供首页选单
-  app.innerHTML = '<div class="view-enter" style="padding:32px 16px;text-align:center;color:var(--text-secondary);font-size:13px;line-height:1.6">请从 Treebox 里选择一个具体工具</div>';
+  // 「选择转换类型」聚合页已删除：每个分支在 Banyanbaum 里是独立子工具，不再提供首页选单
+  app.innerHTML = '<div class="view-enter" style="padding:32px 16px;text-align:center;color:var(--text-secondary);font-size:13px;line-height:1.6">请从 Banyanbaum 里选择一个具体工具</div>';
 }
 
 
@@ -1612,10 +1612,10 @@ function archiveZipName() {
       return base + '.zip';
     }
   }
-  const input = window.prompt(isEn ? 'Name for the ZIP file' : '给打包文件起个名字', 'treebox-archive');
+  const input = window.prompt(isEn ? 'Name for the ZIP file' : '给打包文件起个名字', 'banyanbaum-archive');
   if (input === null) return null;
   let name = (input || '').trim().replace(/[\\/]+/g, '_');
-  if (!name) name = 'treebox-archive';
+  if (!name) name = 'banyanbaum-archive';
   if (!/\.zip$/i.test(name)) name += '.zip';
   return name;
 }
@@ -2388,7 +2388,7 @@ document.addEventListener('paste', e => {
 export function initFormatHub(container, initialView) {
   app = container;
   currentView = initialView || 'home';
-  // Treebox 里每个 fh-* 都是独立子工具，只有显式传 home 时才允许首页导航
+  // Banyanbaum 里每个 fh-* 都是独立子工具，只有显式传 home 时才允许首页导航
   lockedView = (initialView && initialView !== 'home') ? initialView : null;
   files = [];
   currentCat = null;
