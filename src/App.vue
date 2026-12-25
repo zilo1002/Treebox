@@ -78,6 +78,8 @@ const appShell = ref(null)
 
 function onTouchStart(e) {
   if (pullState.value === 'loading') return
+  // 输入框、按钮等交互元素上的触摸不参与下拉刷新：否则在「我的」页点输入框时页面会被拉动、松手还可能整页刷新，看起来像不能输、总跳转。
+  if (e.target?.closest?.('input, textarea, select, button, a, [contenteditable="true"], .account-panel')) return
   // 只有在页面顶部才触发下拉刷新
   const scrollTop = appShell.value?.querySelector('.app-content')?.scrollTop || 0
   if (scrollTop > 0) return

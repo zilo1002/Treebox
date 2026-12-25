@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.1-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.2-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.2] - 2026-12-25
+
+- 修复：登录后「我的」页输入框输不进去、页面总跳（账号广播与个人信息刷新互相触发死循环冲掉输入、下拉刷新抢输入框触摸）；个人信息补未保存提示。底部「我」图标与每日资讯收藏旁入口不变
 
 ### [1.5.1] - 2026-12-25
 
@@ -486,6 +490,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.2] - 2026-12-25
+
+- Fixed: inputs on the Me page could not be typed into and the page kept jumping (the auth broadcast and profile refresh triggered each other in a loop, wiping edits, and pull-to-refresh hijacked touches on inputs); the profile section now shows an unsaved-changes hint. The bottom “Me” icon and the Daily News favorites-side entry are unchanged
 
 #### [1.5.1] - 2026-12-25
 

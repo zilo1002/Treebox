@@ -33,10 +33,17 @@ export function getAuthUser() {
   }
 }
 
+let lastAuthEventKey = null
+
 function dispatchAuthChanged() {
   try {
+    const user = getAuthUser()
+    const key = JSON.stringify(user)
+    // 用户信息没变就不重复广播。否则监听方一刷新个人信息/同步收藏又触发广播，广播再触发刷新，套成死循环，把登录后输入框里刚输的内容不停冲掉。
+    if (key === lastAuthEventKey) return
+    lastAuthEventKey = key
     window.dispatchEvent(new CustomEvent('banyanbaum-auth-changed', {
-      detail: { user: getAuthUser() },
+      detail: { user },
     }))
   } catch { /* 非浏览器环境忽略 */ }
 }

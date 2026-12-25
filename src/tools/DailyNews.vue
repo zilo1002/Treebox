@@ -175,9 +175,11 @@ const favError = ref('')
 const authUser = ref(getAuthUser())
 const isLoggedIn = computed(() => !!authUser.value)
 function onAuthChanged() {
+  const prevId = authUser.value?.id || null
   authUser.value = getAuthUser()
-  if (getAuthToken()) {
-    // 登录成功后把本机和云端合并（收藏区账号面板登录时也做一遍；这里兜住登录态变化）
+  const nextId = authUser.value?.id || null
+  // 只在登录身份真的变了（登入/登出/换号）时合并云端收藏；同账号普通广播（收藏计数变化、token 续期）不再整份同步，否则同步成功又广播、广播又同步，套成死循环让页面不停跳动刷新。
+  if (nextId && nextId !== prevId && getAuthToken()) {
     syncFavoritesMerge().then(() => loadFavorites()).catch(() => {})
   }
 }

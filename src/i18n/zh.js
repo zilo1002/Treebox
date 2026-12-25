@@ -116,6 +116,8 @@ export default {
     avatarColor: '头像底色',
     saveProfile: '保存个人信息',
     profileSaved: '个人信息已保存。',
+    profileUnsaved: '有未保存的修改，点「保存个人信息」才会存到云端。',
+    accountBusyHint: '正在处理，请稍等…这期间输入不受影响，按钮好了再点。',
     emailLabel: '邮箱',
     verified: '已验证',
     unverified: '未验证',

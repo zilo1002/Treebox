@@ -5,6 +5,7 @@
       <span v-else>登录 / 注册 · 同步到云端，换设备能拉回来 {{ open ? '▴' : '▾' }}</span>
     </button>
     <div v-if="open" class="account-body">
+      <p v-if="accountBusy" class="account-hint">{{ $t('settings.accountBusyHint') }}</p>
       <template v-if="isLoggedIn && mode !== 'reset'">
         <div class="profile-head">
           <div class="avatar" :style="{ background: avatarBg }">{{ avatarText }}</div>
@@ -20,16 +21,17 @@
 
         <div class="section-title">{{ $t('settings.profileTitle') }}</div>
         <label class="field-label">{{ $t('settings.displayName') }}</label>
-        <input v-model.trim="profileForm.displayName" class="account-input" :placeholder="$t('settings.displayNamePlaceholder')" maxlength="30" />
+        <input v-model.trim="profileForm.displayName" class="account-input" :placeholder="$t('settings.displayNamePlaceholder')" maxlength="30" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
         <label class="field-label">{{ $t('settings.avatarEmoji') }}</label>
-        <input v-model.trim="profileForm.avatarEmoji" class="account-input" :placeholder="$t('settings.avatarEmojiPlaceholder')" />
+        <input v-model.trim="profileForm.avatarEmoji" class="account-input" :placeholder="$t('settings.avatarEmojiPlaceholder')" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
         <label class="field-label">{{ $t('settings.avatarColor') }}</label>
         <div class="color-row">
-          <input v-model="profileForm.avatarColor" type="color" class="color-input" />
-          <input v-model.trim="profileForm.avatarColor" class="account-input color-text" placeholder="#356B57" />
+          <input v-model="profileForm.avatarColor" type="color" class="color-input" @input="profileEditing = true" />
+          <input v-model.trim="profileForm.avatarColor" class="account-input color-text" placeholder="#356B57" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
         </div>
+        <p v-if="profileDirty" class="account-hint account-ok">{{ $t('settings.profileUnsaved') }}</p>
         <div class="account-actions">
-          <button class="account-btn" :disabled="accountBusy" @click="saveProfile">{{ $t('settings.saveProfile') }}</button>
+          <button class="account-btn" :disabled="accountBusy || !profileDirty" @click="saveProfile">{{ $t('settings.saveProfile') }}</button>
         </div>
 
         <div class="info-list">
@@ -137,6 +139,14 @@ const cloudFavCount = ref(0)
 const favoritesUpdatedAt = ref(null)
 const favVersion = ref(0)
 const profileForm = ref({ displayName: '', avatarEmoji: '', avatarColor: '#356B57' })
+const profileEditing = ref(false)
+const profileDirty = computed(() => {
+  const u = authUser.value
+  if (!u) return false
+  return profileForm.value.displayName !== (u.displayName || '')
+    || profileForm.value.avatarEmoji !== (u.avatarEmoji || '')
+    || (profileForm.value.avatarColor || '#356B57') !== (u.avatarColor || '#356B57')
+})
 const changeForm = ref({ current: '', next: '', confirm: '' })
 const resetForm = ref({ next: '', confirm: '' })
 const deleteForm = ref({ password: '' })
@@ -168,33 +178,51 @@ function errText(e) {
   if (code === 'invalid_token') return t('settings.tokenInvalid')
   return e?.message || t('settings.login')
 }
-function syncProfileForm() {
+function syncProfileForm(userChanged = false) {
   const u = authUser.value
   if (!u) return
+  if (typeof u.favoritesCount === 'number') cloudFavCount.value = u.favoritesCount
+  if (u.favoritesUpdatedAt !== undefined) favoritesUpdatedAt.value = u.favoritesUpdatedAt
+  // 正在改昵称/头像时，后台刷新（token 续期、收藏计数变化等同账号广播）不许把表单冲回旧值；只有换账号、刚登录恢复或保存成功后才整体同步表单。
+  if (profileEditing.value && !userChanged) return
   profileForm.value = {
     displayName: u.displayName || '',
     avatarEmoji: u.avatarEmoji || '',
     avatarColor: u.avatarColor || '#356B57',
   }
-  if (typeof u.favoritesCount === 'number') cloudFavCount.value = u.favoritesCount
-  if (u.favoritesUpdatedAt !== undefined) favoritesUpdatedAt.value = u.favoritesUpdatedAt
 }
-async function refreshProfile() {
-  if (!getAuthUser()) return
-  try {
-    const u = await fetchProfile()
-    if (u) { authUser.value = { ...(authUser.value || {}), ...u }; syncProfileForm() }
-  } catch { /* 本机存档仍可显示 */ }
+let profileRefreshPromise = null
+function refreshProfile() {
+  if (!getAuthUser()) return Promise.resolve(null)
+  // 同一时刻只跑一次个人信息刷新，避免广播和手动刷新叠成并发请求互相覆盖表单。
+  if (profileRefreshPromise) return profileRefreshPromise
+  profileRefreshPromise = (async () => {
+    try {
+      const u = await fetchProfile()
+      if (u) { authUser.value = { ...(authUser.value || {}), ...u }; syncProfileForm() }
+      return u
+    } catch {
+      return null // 本机存档仍可显示
+    } finally {
+      profileRefreshPromise = null
+    }
+  })()
+  return profileRefreshPromise
 }
 function onAuthChanged() {
+  const prevId = authUser.value?.id || null
   authUser.value = getAuthUser()
+  const nextId = authUser.value?.id || null
   if (!authUser.value) {
     accountEmail.value = ''; accountPassword.value = ''; accountMsg.value = ''
     confirmDelete.value = false; deleteForm.password = ''
     cloudFavCount.value = 0; favoritesUpdatedAt.value = null
+    profileEditing.value = false
   } else {
-    syncProfileForm()
-    refreshProfile()
+    const userChanged = prevId !== nextId
+    syncProfileForm(userChanged)
+    // 只在登录身份真的变了（登入/登出/换号）时才拉个人信息；同账号普通广播不再触发刷新，否则刷新保存又广播、广播又刷新，死循环冲掉输入。
+    if (userChanged) refreshProfile()
   }
 }
 function onFavChanged() { favVersion.value++ }
@@ -323,7 +351,8 @@ async function saveProfile() {
       avatarColor: profileForm.value.avatarColor,
     })
     if (u) { authUser.value = { ...(authUser.value || {}), ...u } }
-    syncProfileForm()
+    profileEditing.value = false
+    syncProfileForm(true)
     accountMsg.value = t('settings.profileSaved')
   } catch (e) { accountError.value = errText(e) }
   finally { accountBusy.value = false }
@@ -357,7 +386,7 @@ async function doDeleteAccount() {
 }
 async function doLogout() {
   accountBusy.value = true; accountMsg.value = ''; accountError.value = ''
-  try { await logoutAccount(); authUser.value = getAuthUser(); accountEmail.value = ''; accountPassword.value = '' }
+  try { await logoutAccount(); authUser.value = getAuthUser(); accountEmail.value = ''; accountPassword.value = ''; profileEditing.value = false }
   finally { accountBusy.value = false }
 }
 async function manualSync() {

@@ -108,6 +108,8 @@ export default {
     avatarColor: 'Avatar background',
     saveProfile: 'Save profile',
     profileSaved: 'Profile saved.',
+    profileUnsaved: 'You have unsaved changes. Tap “Save profile” to store them in the cloud.',
+    accountBusyHint: 'Working on it, please wait… you can keep typing; buttons will be ready in a moment.',
     emailLabel: 'Email',
     verified: 'Verified',
     unverified: 'Unverified',
