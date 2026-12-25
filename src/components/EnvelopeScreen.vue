@@ -152,7 +152,7 @@ function revealParticleStyle(n) {
   gap: 40px;
   position: relative;
   z-index: 2;
-  padding: 20px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
 }
 
 /* ========== 标题 ========== */

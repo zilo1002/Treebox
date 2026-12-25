@@ -406,6 +406,7 @@ onUnmounted(() => {
 
 .settings-body {
   padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   flex: 1;
 }
@@ -459,6 +460,11 @@ onUnmounted(() => {
   text-decoration: none;
 }
 .about-links a:hover { background: var(--bg-muted); }
+
+@media (min-width: 640px) {
+  .modal { justify-content: center; align-items: center; padding: 20px; }
+  .modal-panel { border-radius: 16px; }
+}
 
 .segmented {
   display: flex;

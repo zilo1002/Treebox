@@ -130,6 +130,9 @@ function onTouchEnd() {
   overflow-y: auto;
   overflow-x: hidden;
   padding: 16px;
+  /* 大屏（平板/折叠屏展开）限宽居中，手机上仍是整宽 */
+  width: min(100%, 960px);
+  margin-inline: auto;
   padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   position: relative;
   z-index: 1;
@@ -208,7 +211,7 @@ function onTouchEnd() {
 /* 设置浮动按钮：和顶部搜索按钮用同一套 icon-btn 样式 */
 .settings-float-btn {
   position: fixed;
-  top: 10px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
   right: 14px;
   z-index: 50;
   width: 36px;

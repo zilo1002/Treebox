@@ -56,7 +56,7 @@ function showSettings() { document.getElementById('settings-modal')?.dispatchEve
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
   border-bottom: 1px solid var(--border);
   background: var(--nav-bg);
   backdrop-filter: blur(var(--glass-blur));

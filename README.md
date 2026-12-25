@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Android-blue)](android/)
-[![Version](https://img.shields.io/badge/Version-1.3.3-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.4-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -232,6 +232,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.3.4] - 2026-12-25
+
+- 新增：APK 换 Kotlin 壳并接管返回键——按返回回上一页、回首页再按才退出；屏幕适配补齐顶部安全区、大屏限宽居中与设置弹窗居中（APK 1.0.1）
+
 ### [1.3.3] - 2026-12-25
 
 - 新增：APK 设置里加「关于 Banyanbaum」，可检查更新并下载新版，附仓库、发布页与更新日志入口
@@ -240,10 +244,6 @@ Banyanbaum/
 
 - 修复：README 中文目录锚点在部分客户端跳不动，改为纯英文固定锚点，目录与状态徽章都指过去
 
-### [1.3.1] - 2026-12-25
-
-- 新增：设置里加「客户端」入口，网页与 APK 同时拥有——网页版点链接下载最新 Android APK，已在 APK 里打开时显示正在使用客户端与当前版本号
-- 变更：README 下载链接改指最新 Release（`releases/latest`），不再绑死旧版本号
 
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
@@ -467,6 +467,10 @@ Banyanbaum/
 
 ### Version History
 
+#### [1.3.4] - 2026-12-25
+
+- Added: the APK shell is now Kotlin and the system back key returns to the previous page instead of leaving the app; screen adaptation adds top safe-area insets, centered max-width content on large screens and a centered settings dialog (APK 1.0.1)
+
 #### [1.3.3] - 2026-12-25
 
 - Added: an About Banyanbaum section in the APK settings to check for updates and download the new version, with links to the repo, releases and changelog
@@ -475,10 +479,6 @@ Banyanbaum/
 
 - Fixed: Chinese table-of-contents anchors did not jump in some clients; sections now use stable ASCII anchors and the contents list and status badge point to them
 
-#### [1.3.1] - 2026-12-25
-
-- Added: a Client section in Settings so the web version and the APK can coexist — the web version links to the latest Android APK, while inside the APK it shows the client-in-use state and the current version
-- Changed: README download links now point to the latest Release (`releases/latest`) instead of a fixed old version
 
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
