@@ -5,7 +5,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     </button>
     <div v-else class="icon-btn" style="visibility:hidden"></div>
-    <h1>{{ title }}</h1>
+    <h1><span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 9-9 3-.5 7 0 7 0s-.5 4-1 7c-1 6-5 9-8 9z"/><path d="M4 21c4-6 8-10 12-12"/></svg></span>{{ title }}</h1>
     <div class="header-actions">
       <button class="icon-btn" @click="toggleSearch" :title="$t('search')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M11.5 3a8.5 8.5 0 105.32 15.18l4.42 4.42a1 1 0 001.42-1.42l-4.42-4.42A8.5 8.5 0 0011.5 3zm0 2a6.5 6.5 0 110 13 6.5 6.5 0 010-13z" fill="currentColor"/></svg>
@@ -58,7 +58,7 @@ function showSettings() { document.getElementById('settings-modal')?.dispatchEve
   align-items: center;
   justify-content: space-between;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   background: var(--nav-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -69,14 +69,26 @@ function showSettings() { document.getElementById('settings-modal')?.dispatchEve
 }
 .app-header h1 {
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   flex: 1;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand-mark {
+  width: 28px; height: 28px; flex: none;
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  background: var(--accent-soft, rgba(53,107,87,0.14));
 }
 .header-actions { display: flex; gap: 4px; }
 .icon-btn {
-  width: 36px; height: 36px;
-  border-radius: 8px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
   border: none;
   background: transparent;
   color: var(--text-secondary);
@@ -84,7 +96,8 @@ function showSettings() { document.getElementById('settings-modal')?.dispatchEve
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
 }
-.icon-btn:hover { background: var(--bg-muted); }
+.icon-btn:hover { background: var(--accent-soft, var(--bg-muted)); color: var(--accent); }
+.icon-btn:active { transform: scale(0.92); }
 </style>

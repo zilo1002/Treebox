@@ -40,7 +40,8 @@ const gridClass = computed(() => {
   justify-content: space-between;
   margin-bottom: 10px;
 }
-.shelf-title { font-size: 0.9375rem; font-weight: 500; color: var(--text-primary); }
+.shelf-title { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 700; color: var(--text-primary); }
+.shelf-title::before { content: ''; width: 4px; height: 16px; border-radius: 999px; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #C98A4B)); }
 
 .tool-grid {
   display: grid;

@@ -24,13 +24,6 @@
       <div class="bg-animation-overlay"></div>
     </div>
 
-    <!-- 设置浮动按钮 -->
-    <button class="settings-float-btn" @click="openSettings" :title="$t('settings')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </button>
 
     <AppHeader />
     <SearchBar v-if="showSearch" />
@@ -64,10 +57,6 @@ function onOpen() {
   try { sessionStorage.setItem('toolbox_session_opened', '1') } catch { /* 存储被禁时只影响下次是否显示信封 */ }
   store.opened = true
   router.replace('/')
-}
-
-function openSettings() {
-  document.getElementById('settings-modal')?.dispatchEvent(new Event('show'))
 }
 
 // === 下拉刷新逻辑 ===
@@ -126,16 +115,21 @@ function onTouchEnd() {
   height: 100%;
   position: relative;
   overflow: hidden;
+  /* 温室光感：左上一点叶绿、右下一点暖赭，其余仍是用户选的底色 */
+  background:
+    radial-gradient(560px 380px at 12% -6%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),
+    radial-gradient(520px 420px at 105% 108%, color-mix(in srgb, #C98A4B 11%, transparent), transparent 70%),
+    linear-gradient(168deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, var(--bg-muted)) 100%);
 }
 .app-content {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 16px;
+  padding: 18px 16px 16px;
   /* 大屏（平板/折叠屏展开）限宽居中，手机上仍是整宽 */
   width: min(100%, 960px);
   margin-inline: auto;
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   position: relative;
   z-index: 1;
   transition: transform 0.15s ease;
@@ -210,28 +204,4 @@ function onTouchEnd() {
   backdrop-filter: blur(2px);
 }
 
-/* 设置浮动按钮：和顶部搜索按钮用同一套 icon-btn 样式 */
-.settings-float-btn {
-  position: fixed;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  right: 14px;
-  z-index: 50;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.settings-float-btn:hover {
-  background: var(--bg-muted);
-}
-.settings-float-btn:active {
-  background: var(--bg-muted);
-}
 </style>

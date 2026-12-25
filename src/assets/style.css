@@ -1,24 +1,30 @@
-﻿:root {
-  --accent: #3b82f6;
-  --radius: 12px;
+:root {
+  --accent: #356B57;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --radius: 16px;
   --font-size: 16px;
-  --bg: #ffffff;
-  --bg-muted: #f5f5f7;
-  --bg-raised: #fafafa;
-  --bg-strong: #e8e8ec;
-  --nav-bg: #fafafa;
-  --text-primary: #111114;
-  --text-secondary: #55555a;
-  --text-tertiary: #99999f;
-  --border: #e5e5ea;
-  --shadow: rgba(0,0,0,0.06);
-  --meta: #bbbbbf;
+  --bg: #EEF3EC;
+  --bg-muted: #E3EBE0;
+  --bg-raised: #FAFBF7;
+  --bg-strong: #D6E0D2;
+  --nav-bg: #FAFBF7;
+  --card-bg: #FAFBF7;
+  --menu-bg: #FAFBF7;
+  --text-primary: #25352A;
+  --text-secondary: #5A6D5E;
+  --text-tertiary: #93A496;
+  --border: #D8E2D6;
+  --shadow: rgba(53,107,87,0.10);
+  --meta: #B9C8B4;
   --glass: transparent;
   --glass-blur: 0px;
   --glass-border: transparent;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent); outline-offset: 2px; }
 html { font-size: var(--font-size); }
 
 html, body {
@@ -97,7 +103,7 @@ body.glass-on .cat-card {
   .tool-grid.grid-3 { grid-template-columns: repeat(5, 1fr); }
   .tool-grid.grid-4 { grid-template-columns: repeat(6, 1fr); }
 }
-.tool-card { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90px; }
+.tool-card { background: var(--card-bg, var(--bg-raised)); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90px; box-shadow: 0 1px 2px var(--shadow), 0 8px 20px -14px var(--shadow); }
 .tool-card--list { flex-direction: row; text-align: left; padding: 10px 14px; min-height: auto; gap: 12px; justify-content: flex-start; box-shadow: 0 1px 4px var(--shadow); }
 .tool-card--list .t-icon { margin-bottom: 0; font-size: 1.375rem; }
 .tool-card--list .t-info { flex: 1; }

@@ -710,10 +710,12 @@ const NewsCard = defineComponent({
 
 .dn-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .dn-tabs button {
-  flex: 1; padding: 10px 6px; border-radius: var(--radius); cursor: pointer;
-  border: 1px solid var(--border); background: var(--bg-raised);
+  flex: 1; padding: 10px 6px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card-bg, var(--bg-raised));
   color: var(--text-secondary); font-size: 0.9375rem; font-weight: 500;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
 }
+.dn-tabs button:active, .dn-modes button:active, .dn-chips button:active { transform: scale(0.96); }
 .dn-tabs button.active {
   background: var(--accent, #356B57); border-color: var(--accent, #356B57);
   color: #FAFBF7;
@@ -732,6 +734,7 @@ const NewsCard = defineComponent({
 }
 .dn-chips button.active {
   border-color: var(--accent, #356B57); color: var(--accent, #356B57);
+  background: var(--accent-soft, rgba(53,107,87,0.14));
   font-weight: 600;
 }
 .dn-chips button.short { color: #B4652A; }
@@ -759,7 +762,8 @@ const NewsCard = defineComponent({
   position: absolute; inset: 0; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: var(--card-bg, #FAFBF7);
-  border: 1px solid var(--border); border-radius: var(--radius);
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 1px 2px var(--shadow), 0 16px 32px -22px var(--shadow);
   display: flex; flex-direction: column;
 }
 .dn-back { transform: rotateY(180deg); padding: 14px; }

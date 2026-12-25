@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.3-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.4-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.4] - 2026-12-25
+
+- 优化：个人主页完善——头像/昵称/验证状态/加入天数与云端、本机收藏、上次同步做成头图卡（退出登录仍在头图正下方），快捷入口（我的收藏/全部工具/每日资讯）、资料完整度、快捷头像表情与主题色板，账号安全与注销分区；未登录改欢迎区 + 登录/注册切换。整体 UI 同步抛光：温室光感底、分类/工具图标砖、悬浮胶囊底栏、胶囊搜索框，并去掉与顶栏重复叠住的悬浮设置按钮
 
 ### [1.5.3] - 2026-12-25
 
@@ -494,6 +498,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.4] - 2026-12-25
+
+- Improved: a fuller profile page — hero card with avatar, name, verification and member days plus cloud/local favorites and last-sync stats (sign-out stays right below the hero), shortcuts (My favorites / All tools / Daily News), profile completeness, quick avatar emoji and color swatches, and separate security/delete sections; signed-out state gets a welcome hero with a sign-in/register switch. Overall UI polish too: greenhouse-glow background, icon tiles on category/tool cards, floating pill bottom nav, pill search box, and removal of the duplicate floating settings button that overlapped the header
 
 #### [1.5.3] - 2026-12-25
 

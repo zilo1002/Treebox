@@ -42,28 +42,37 @@ function isActive(path) {
 .bottom-nav {
   display: flex;
   justify-content: space-around;
-  padding: 6px 0 8px;
-  border-top: 1px solid var(--border);
+  gap: 4px;
+  width: min(calc(100% - 24px), 560px);
+  margin: 0 auto calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 24px;
   background: var(--nav-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 14px 34px -16px var(--shadow), 0 2px 8px -4px var(--shadow);
   position: sticky;
-  bottom: 0;
-  flex-shrink: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   z-index: 10;
+  flex-shrink: 0;
 }
 .nav-item {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 4px 16px;
+  padding: 7px 4px 6px;
+  border-radius: 18px;
   text-decoration: none;
   color: var(--text-tertiary);
   font-size: 0.6875rem;
-  transition: color 0.15s;
+  font-weight: 500;
+  transition: color 0.15s, background 0.15s, transform 0.12s;
 }
-.nav-item.active { color: var(--accent); }
+.nav-item:active { transform: scale(0.94); }
+.nav-item.active { color: var(--accent); background: var(--accent-soft, rgba(53,107,87,0.14)); font-weight: 700; }
 .nav-item svg { transition: transform 0.15s; }
-.nav-item:hover svg { transform: scale(1.1); }
+.nav-item:hover svg { transform: translateY(-1px) scale(1.06); }
 </style>

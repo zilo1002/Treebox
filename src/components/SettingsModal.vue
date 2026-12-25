@@ -292,7 +292,10 @@ onUnmounted(() => {
   background: var(--menu-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
-  border-radius: 16px 16px 0 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-bottom: none;
+  box-shadow: 0 -18px 44px -22px rgba(0,0,0,0.35);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -303,7 +306,7 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
-.modal-header h2 { font-size: 1.0625rem; font-weight: 500; }
+.modal-header h2 { font-size: 1.0625rem; font-weight: 700; }
 .icon-btn {
   width: 32px; height: 32px;
   border-radius: 50%;
@@ -347,7 +350,7 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .modal { justify-content: center; align-items: center; padding: 20px; }
-  .modal-panel { border-radius: 16px; }
+  .modal-panel { border-radius: 24px; border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent); }
 }
 
 .segmented {
