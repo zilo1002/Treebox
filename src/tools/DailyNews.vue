@@ -142,7 +142,7 @@
 
 <script setup>
 import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
-import { storageGet, storageSet } from '../lib/nativeBridge.js'
+import { storageGet, storageSet } from '../lib/storage.js'
 
 const props = defineProps({ tool: { type: Object, default: null } })
 

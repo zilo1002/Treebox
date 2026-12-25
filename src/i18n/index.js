@@ -1,5 +1,5 @@
 import { createI18n } from 'vue-i18n'
-import { storageGet } from '../lib/nativeBridge.js'
+import { storageGet } from '../lib/storage.js'
 import zh from './zh'
 import en from './en'
 

@@ -14,7 +14,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { downloadBlob } from '../lib/nativeBridge.js'
+import { downloadBlob } from '../lib/storage.js'
 import qrcode from 'qrcode-generator'
 
 // 该库默认按 Latin-1 编码字符串，中文/emoji 会被截断成乱码：

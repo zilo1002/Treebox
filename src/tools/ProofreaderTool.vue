@@ -94,7 +94,7 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
-import { downloadBlob } from '../lib/nativeBridge.js'
+import { downloadBlob } from '../lib/storage.js'
 
 const fileInput = ref(null)
 const dragover = ref(false)

@@ -123,7 +123,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { downloadBlob } from '../lib/nativeBridge.js'
+import { downloadBlob } from '../lib/storage.js'
 
 const lines = ref([])
 const modifiedLines = ref([])

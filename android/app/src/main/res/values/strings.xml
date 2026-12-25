@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Banyanbaum</string>
-    <string name="title_activity_main">Banyanbaum</string>
-    <string name="package_name">com.zilo1002.banyanbaum</string>
-    <string name="custom_url_scheme">com.zilo1002.banyanbaum</string>
-</resources>

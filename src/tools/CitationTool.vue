@@ -267,7 +267,7 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
-import { downloadBlob } from '../lib/nativeBridge.js'
+import { downloadBlob } from '../lib/storage.js'
 import { useI18n } from 'vue-i18n'
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel, Footer, PageNumber, convertInchesToTwip } from 'docx'
 

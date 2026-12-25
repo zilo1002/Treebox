@@ -15,7 +15,6 @@ import { parseGiteeUrl, isGiteeUrl, downloadGiteeFile, downloadGiteeFolder, down
 import { RAW_MIRRORS, getRawMirror, setRawMirror } from './utils.js';
 import './tailwind.css';
 import { LIB_URLS, JSZIP_URL } from './libUrls.js';
-import { isNativeBridge, pickFolderNative } from '../lib/nativeBridge.js';
 
 let currentCat = null;
 let files = [];
@@ -1543,16 +1542,6 @@ async function dropArchiveFiles(dt) {
 }
 
 window.addArchiveFolder = async function() {
-  // APK 内走原生文件夹选择器（系统选择器 + 整棵树读回，含空文件夹）；取消则直接返回
-  if (isNativeBridge()) {
-    try {
-      const entries = await pickFolderNative();
-      if (entries && entries.length) addArchiveEntries(entries);
-    } catch (e) {
-      if (e && e.code) toast('⚠️', (getLang() === 'en' ? 'Failed to read folder (' + e.code + ')' : '读取文件夹失败（' + e.code + '）'));
-    }
-    return;
-  }
   // 优先用系统文件夹选择器（File System Access API）：部分手机浏览器不认 webkitdirectory 选择框，却认这个
   if (typeof window.showDirectoryPicker === 'function') {
     try {

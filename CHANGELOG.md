@@ -2,6 +2,13 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.7] - 2026-12-25
+
+### 变更
+
+- 删除 APK/Android 工程、Capacitor 配置与原生桥接，项目回到纯网页版；设置里移除「客户端」下载与检查更新入口，只保留当前网页版本号与仓库、更新日志入口
+- 已发布的 APK 版本（1.0.0–1.0.3 及 1.3.0 的 APK 附件）已从 GitHub Releases 删除
+
 ## [1.3.5] - 2026-12-25
 
 ### 新增

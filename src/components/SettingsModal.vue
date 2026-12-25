@@ -167,43 +167,14 @@
             </label>
           </div>
 
-          <!-- 客户端：网页版去下载 APK，已在 APK 里打开时只显示状态与版本号 -->
+          <!-- 关于 Banyanbaum：网页版只显示版本号与仓库/更新日志入口 -->
           <div class="setting-group">
-            <label>{{ $t('settings.client') }}</label>
-            <a
-              v-if="!isNativeClient"
-              class="client-download-btn"
-              href="https://github.com/zilo1002/Banyanbaum/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ $t('settings.downloadClient') }}</a>
-            <p v-else class="client-installed">{{ $t('settings.clientInstalled') }}</p>
-            <p class="layout-hint">{{ isNativeClient ? $t('settings.clientNativeHint') : $t('settings.clientWebHint') }}</p>
-            <p class="layout-hint">{{ $t('settings.currentVersion', { version: displayVersion }) }}</p>
-          </div>
-
-          <!-- 关于 Banyanbaum：只在 APK 里显示，用来查新版本并下载更新 -->
-          <div v-if="isNativeClient" class="setting-group">
             <label>{{ $t('settings.about') }}</label>
             <p class="about-name">Banyanbaum</p>
             <p class="layout-hint">{{ $t('settings.aboutDesc') }}</p>
-            <p class="layout-hint">{{ $t('settings.currentVersion', { version: displayVersion }) }}</p>
-            <button
-              class="client-download-btn check-update-btn"
-              :disabled="updateState === 'checking'"
-              @click="checkForUpdate"
-            >{{ updateState === 'checking' ? $t('settings.checkingUpdate') : $t('settings.checkUpdate') }}</button>
-            <p v-if="updateHint" class="layout-hint">{{ updateHint }}</p>
-            <a
-              v-if="updateState === 'available' && updateUrl"
-              class="client-download-btn update-download"
-              :href="updateUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ $t('settings.downloadUpdate', { version: latestVersion }) }}</a>
+            <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
             <div class="about-links">
               <a href="https://github.com/zilo1002/Banyanbaum" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewRepo') }}</a>
-              <a href="https://github.com/zilo1002/Banyanbaum/releases" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewReleases') }}</a>
               <a href="https://github.com/zilo1002/Banyanbaum/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{{ $t('settings.viewChangelog') }}</a>
             </div>
           </div>
@@ -216,78 +187,16 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { storageGet, storageSet } from '../lib/nativeBridge.js'
+import { storageSet } from '../lib/storage.js'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '../stores/app'
 import pkg from '../../package.json'
 
 const store = useAppStore()
-const { locale, t } = useI18n()
+const { locale } = useI18n()
 const visible = ref(false)
 const fileInput = ref(null)
 const appVersion = pkg.version
-const apkVersion = __APK_VERSION__
-const isNativeClient = !!(
-  window.Capacitor &&
-  typeof window.Capacitor.isNativePlatform === 'function' &&
-  window.Capacitor.isNativePlatform()
-)
-// APK 里显示 APK 自己的版本号（构建时由 vite.config 从 build.gradle 注入），网页版显示 package.json 版本
-const displayVersion = computed(() => (isNativeClient && apkVersion) ? apkVersion : appVersion)
-
-const updateState = ref('idle')
-const latestVersion = ref('')
-const updateUrl = ref('')
-const updateHint = computed(() => {
-  if (updateState.value === 'checking') return t('settings.checkingUpdate')
-  if (updateState.value === 'uptodate') return t('settings.upToDate', { version: latestVersion.value || displayVersion.value })
-  if (updateState.value === 'available') return t('settings.updateAvailable', { version: latestVersion.value })
-  if (updateState.value === 'error') return t('settings.updateFailed')
-  return ''
-})
-
-function compareVersions(a, b) {
-  const pa = String(a).split('.').map((n) => parseInt(n, 10) || 0)
-  const pb = String(b).split('.').map((n) => parseInt(n, 10) || 0)
-  const len = Math.max(pa.length, pb.length)
-  for (let i = 0; i < len; i++) {
-    const diff = (pa[i] || 0) - (pb[i] || 0)
-    if (diff !== 0) return diff
-  }
-  return 0
-}
-
-async function checkForUpdate() {
-  if (updateState.value === 'checking') return
-  updateState.value = 'checking'
-  latestVersion.value = ''
-  updateUrl.value = ''
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 10000)
-  try {
-    const res = await fetch('https://api.github.com/repos/zilo1002/Banyanbaum/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-      signal: controller.signal
-    })
-    if (!res.ok) throw new Error('HTTP ' + res.status)
-    const data = await res.json()
-    const tag = String(data.tag_name || '').replace(/^v/, '')
-    if (!tag) throw new Error('no tag')
-    latestVersion.value = tag
-    if (compareVersions(tag, displayVersion.value) > 0) {
-      updateState.value = 'available'
-      const apk = (data.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.apk'))
-      updateUrl.value = (apk && apk.browser_download_url) || data.html_url || 'https://github.com/zilo1002/Banyanbaum/releases/latest'
-    } else {
-      updateState.value = 'uptodate'
-    }
-  } catch {
-    updateState.value = 'error'
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
 const colors = ['#356B57','#6B8F71','#C98A4B','#C1664A','#8A739E','#5A7D8A','#3b82f6','#ef4444']
 
 const eyeColors = [
@@ -422,34 +331,7 @@ onUnmounted(() => {
 }
 .setting-group label span { color: var(--accent); font-weight: 600; margin-left: 4px; }
 .layout-hint { font-size: 0.6875rem; color: var(--text-tertiary); margin-top: 6px; }
-.client-download-btn {
-  display: block;
-  padding: 10px;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  background: var(--bg-raised);
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-.client-download-btn:hover { background: var(--bg-muted); }
-.client-installed {
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-raised);
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  text-align: center;
-}
-
 .about-name { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
-.check-update-btn { width: 100%; font-family: inherit; margin-top: 8px; }
-.check-update-btn:disabled { opacity: 0.6; cursor: wait; }
-.update-download { margin-top: 8px; }
 .about-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .about-links a {
   padding: 4px 10px;

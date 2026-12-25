@@ -298,7 +298,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { storageGet, storageSet } from '../lib/nativeBridge.js'
+import { storageGet, storageSet } from '../lib/storage.js'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

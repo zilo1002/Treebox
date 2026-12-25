@@ -1,20 +1,4 @@
 node_modules/
 dist/
-dist-apk/
 *.local
 *.log
-
-# Capacitor / Android 生成与构建产物（原生工程源码保留在 android/ 下提交）
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-android/app/src/main/assets/public/
-android/app/src/main/assets/capacitor.config.json
-android/app/src/main/assets/capacitor.plugins.json
-android/capacitor.settings.gradle
-*.apk
-*.aab
-banyanbaum-keystore.properties
-*.keystore
-*.jks

@@ -119,7 +119,7 @@
 <script setup>
 import { ref } from 'vue'
 import { JSZIP_URL } from '../formathub/libUrls.js'
-import { isNativeBridge, pickFolderNative, downloadBlob as saveBlob } from '../lib/nativeBridge.js'
+import { downloadBlob as saveBlob } from '../lib/storage.js'
 
 const fileInput = ref(null)
 const folderInput = ref(null)
@@ -155,19 +155,6 @@ function triggerFile() {
 }
 
 async function triggerFolder() {
-  // APK 内走原生文件夹选择器（系统选择器遍历整棵目录树，含空文件夹）；原生取消直接返回
-  if (isNativeBridge()) {
-    try {
-      const entries = await pickFolderNative()
-      if (entries && entries.length) {
-        parsing.value = true
-        try { addDroppedEntries(entries) } finally { parsing.value = false }
-      }
-    } catch (e) {
-      if (e && e.code) alert('读取文件夹失败（' + e.code + '）')
-    }
-    return
-  }
   // 优先用系统文件夹选择器（File System Access API）：部分手机浏览器不认 webkitdirectory
   // 选择框，却认这个。用户取消则静默返回，不再弹选择框；其他错误回退到选择框。
   if (typeof window.showDirectoryPicker === 'function') {
@@ -484,7 +471,7 @@ function clearAll() {
 }
 
 function downloadBlob(blob, name) {
-  // 统一走原生 saveFile 入口（网页版回退锚点下载）
+  // 统一走下载入口（storage.js 的锚点下载）
   saveBlob(blob, name).catch(() => {})
 }
 

@@ -83,7 +83,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { downloadBlob } from '../lib/nativeBridge.js'
+import { downloadBlob } from '../lib/storage.js'
 
 const content = ref('')
 const displayContent = ref('')

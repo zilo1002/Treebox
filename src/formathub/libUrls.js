@@ -1,7 +1,6 @@
 // 离线打包的转换库清单：全部改为 npm 包内文件经 Vite 打进产物（?url），
 // 不再从 CDN 拉。UMD 文件以 <script> 方式挂全局（window.PDFLib / window.jspdf /
 // window.mammoth 等），与此前 CDN 版是同一份文件，转换器代码不用改。
-// APK 与网页版共用这一份清单。
 import papaparseUrl from '../../node_modules/papaparse/papaparse.min.js?url';
 import jsyamlUrl from '../../node_modules/js-yaml/dist/js-yaml.min.js?url';
 import xlsxUrl from '../../node_modules/xlsx/dist/xlsx.full.min.js?url';
