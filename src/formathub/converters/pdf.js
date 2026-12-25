@@ -1,13 +1,13 @@
 import { readAB } from '../utils.js';
+import { CHINESE_FONT_URL, QPDF_JS_URL, QPDF_WASM_URL } from '../libUrls.js';
 
 // 缓存中文字体字节
 let cachedFontBytes = null;
-const CHINESE_FONT_URL = 'https://jsdelivr.deno.dev/gh/KonghaYao/cn-font-split/packages/demo/public/SmileySans-Oblique.ttf';
 
 async function loadChineseFont() {
   if (cachedFontBytes) return cachedFontBytes;
   const res = await fetch(CHINESE_FONT_URL);
-  if (!res.ok) throw new Error('中文字体加载失败（' + res.status + '），请检查网络连接');
+  if (!res.ok) throw new Error('中文字体加载失败（' + res.status + '）');
   cachedFontBytes = await res.arrayBuffer();
   return cachedFontBytes;
 }
@@ -143,12 +143,23 @@ export async function watermarkPDF(file, opts) {
 /**
  * PDF 密码保护（真加密）
  * pdf-lib 本身不能加密，这里按需加载 qpdf 的 WebAssembly 版（约 1.3MB，
- * 只在点加密时从 CDN 拉，不进首屏），用 AES-256 给文件上锁。
+ * 已打包进产物，只在点加密时才加载脚本与 wasm，不进首屏），用 AES-256 给文件上锁。
  * 输出文件带 /Encrypt，阅读器打开时会要求输入密码。
  */
-const QPDF_JS_URL = 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.0/dist/qpdf.js';
-const QPDF_WASM_URL = 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.0/dist/qpdf.wasm';
 let qpdfScriptPromise = null;
+let qpdfWasmBinaryPromise = null;
+
+// wasm 先由 JS fetch 成二进制再交给工厂（照 Draco 样板）：WebView 本地服务对 .wasm
+// 的 MIME 不一定是 application/wasm，绕开 instantiateStreaming 的 MIME 检查也更稳
+function loadQpdfWasmBinary() {
+  if (!qpdfWasmBinaryPromise) {
+    qpdfWasmBinaryPromise = fetch(QPDF_WASM_URL).then(r => {
+      if (!r.ok) throw new Error('qpdf 加密库加载失败，请重试');
+      return r.arrayBuffer();
+    }).catch(e => { qpdfWasmBinaryPromise = null; throw e; });
+  }
+  return qpdfWasmBinaryPromise;
+}
 
 function loadQpdfScript() {
   if (typeof window !== 'undefined' && typeof window.Module === 'function') return Promise.resolve();
@@ -157,7 +168,7 @@ function loadQpdfScript() {
     const script = document.createElement('script');
     script.src = QPDF_JS_URL;
     script.onload = () => resolve();
-    script.onerror = () => { qpdfScriptPromise = null; reject(new Error('qpdf 加密库加载失败，请检查网络后重试')); };
+    script.onerror = () => { qpdfScriptPromise = null; reject(new Error('qpdf 加密库加载失败，请重试')); };
     document.head.appendChild(script);
   });
   return qpdfScriptPromise;
@@ -167,8 +178,8 @@ export async function encryptPDF(file, password) {
   if (!password) throw new Error('请输入密码');
   await loadQpdfScript();
   const factory = window.Module;
-  if (typeof factory !== 'function') throw new Error('qpdf 加密库加载失败，请检查网络后重试');
-  const qpdf = await factory({ locateFile: () => QPDF_WASM_URL });
+  if (typeof factory !== 'function') throw new Error('qpdf 加密库加载失败，请重试');
+  const qpdf = await factory({ wasmBinary: await loadQpdfWasmBinary() });
   const ab = await readAB(file);
   qpdf.FS.writeFile('/input.pdf', new Uint8Array(ab));
   const code = qpdf.callMain(['/input.pdf', '--encrypt', password, password, '256', '--', '/output.pdf']);
@@ -188,8 +199,8 @@ export async function encryptPDF(file, password) {
 export async function decryptPDF(file, password) {
   await loadQpdfScript();
   const factory = window.Module;
-  if (typeof factory !== 'function') throw new Error('qpdf 解密库加载失败，请检查网络后重试');
-  const qpdf = await factory({ locateFile: () => QPDF_WASM_URL });
+  if (typeof factory !== 'function') throw new Error('qpdf 解密库加载失败，请重试');
+  const qpdf = await factory({ wasmBinary: await loadQpdfWasmBinary() });
   const ab = await readAB(file);
   qpdf.FS.writeFile('/input.pdf', new Uint8Array(ab));
   const args = [];

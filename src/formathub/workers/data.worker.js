@@ -1,10 +1,9 @@
 // data.worker.js - 数据格式转换 Worker
-// 加载所需 CDN 库（importScripts 在 Worker 内同步加载，不影响主线程 UI）
-importScripts(
-  'https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js',
-  'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js',
-  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
-);
+// 库已打包进产物（?url），在 Worker 内同步加载本地文件，不影响主线程 UI
+import papaparseUrl from '../../../node_modules/papaparse/papaparse.min.js?url';
+import jsyamlUrl from '../../../node_modules/js-yaml/dist/js-yaml.min.js?url';
+import xlsxUrl from '../../../node_modules/xlsx/dist/xlsx.full.min.js?url';
+importScripts(papaparseUrl, jsyamlUrl, xlsxUrl);
 
 // ===== 轻量 TOML 解析/序列化（Worker 内联，避免额外 CDN 依赖） =====
 const TOML = {

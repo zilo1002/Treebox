@@ -94,6 +94,7 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 
 const fileInput = ref(null)
 const dragover = ref(false)
@@ -397,12 +398,7 @@ function syncScroll() {
 
 function exportTxt() {
   const blob = new Blob([content.value], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = (fileName.value ? fileName.value.replace(/\.[^.]+$/, '') : 'proofread') + '_fixed.txt'
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
+  downloadBlob(blob, (fileName.value ? fileName.value.replace(/\.[^.]+$/, '') : 'proofread') + '_fixed.txt').catch(() => {})
 }
 
 function reset() {

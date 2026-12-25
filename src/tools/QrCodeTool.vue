@@ -14,6 +14,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 import qrcode from 'qrcode-generator'
 
 // 该库默认按 Latin-1 编码字符串，中文/emoji 会被截断成乱码：
@@ -69,11 +70,10 @@ function generate() {
   }
 }
 function download() {
-  if (error.value) return
-  const link = document.createElement('a')
-  link.download = 'qrcode.png'
-  link.href = canvas.value.toDataURL()
-  link.click()
+  if (error.value || !canvas.value) return
+  canvas.value.toBlob((blob) => {
+    if (blob) downloadBlob(blob, 'qrcode.png').catch(() => {})
+  }, 'image/png')
 }
 
 onMounted(() => generate())

@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { storageGet, storageSet } from '../lib/nativeBridge.js'
 import { ref, computed, watch } from 'vue'
 import { defaultCategories } from '../data/tools'
 
@@ -6,7 +7,7 @@ const DATA_VERSION = 6  // 每次改数据结构就加 1
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('toolbox_v1')
+    const raw = storageGet('toolbox_v1') // APK 内原生优先（含旧数据自动迁移）
     if (raw) {
       const parsed = JSON.parse(raw)
       if (parsed.version !== DATA_VERSION) return null
@@ -132,7 +133,7 @@ export const useAppStore = defineStore('app', () => {
 
   function persist() {
     try {
-    localStorage.setItem('toolbox_v1', JSON.stringify({
+    storageSet('toolbox_v1', JSON.stringify({
       version: DATA_VERSION,
       categories: categories.value,
       favorites: favorites.value,

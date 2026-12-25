@@ -83,6 +83,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 
 const content = ref('')
 const displayContent = ref('')
@@ -216,13 +217,8 @@ function copyCode() {
 
 function downloadCode() {
   const blob = new Blob([content.value], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
   const name = fileName.value.replace(/\.[^.]+$/, '') + '_formatted' + (fileName.value.match(/\.[^.]+$/)?.[0] || '.txt')
-  a.href = url
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
+  downloadBlob(blob, name).catch(() => {})
 }
 
 function clear() {

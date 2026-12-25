@@ -39,6 +39,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 
 const url = ref('')
 const content = ref('')
@@ -98,14 +99,9 @@ function copyContent() {
 function download(ext) {
   const mime = ext === 'js' ? 'application/javascript' : 'text/plain'
   const blob = new Blob([content.value], { type: mime + ';charset=utf-8' })
-  const objUrl = URL.createObjectURL(blob)
-  const a = document.createElement('a')
   const name = url.value.split('/').pop()?.split('?')[0] || 'script'
   const base = name.replace(/\.[^.]+$/, '') || 'download'
-  a.href = objUrl
-  a.download = base + '.' + ext
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(objUrl), 5000)
+  downloadBlob(blob, base + '.' + ext).catch(() => {}) // 原生桥统一保存，网页版回退锚点下载
 }
 </script>
 

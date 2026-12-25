@@ -1,4 +1,4 @@
-﻿import {
+import {
   MAX_SIZE, CATEGORIES, getExt, getCat,
   fmtSize, dlBlob, sleep, readAB, readText, readData,
   getSupportedTargets, t, setLang, getLang
@@ -13,6 +13,9 @@ import { formatJSON } from './converters/format.js';
 import { parseGitHubUrl, isGitHubUrl, checkRateLimit, downloadGitHubFile, downloadGitHubFolder, downloadGitHubFolderFlat, parseReleaseUrl, isReleaseUrl, fetchReleases, downloadReleaseAsset, getDefaultBranch } from './converters/github.js';
 import { parseGiteeUrl, isGiteeUrl, downloadGiteeFile, downloadGiteeFolder, downloadGiteeFolderFlat, getGiteeDefaultBranch } from './converters/gitee.js';
 import { RAW_MIRRORS, getRawMirror, setRawMirror } from './utils.js';
+import './tailwind.css';
+import { LIB_URLS, JSZIP_URL } from './libUrls.js';
+import { isNativeBridge, pickFolderNative } from '../lib/nativeBridge.js';
 
 let currentCat = null;
 let files = [];
@@ -73,17 +76,8 @@ const workerPool = {
    CDN 按需加载系统
    ============================================================ */
 
-const CDN_LIBS = {
-  papaparse:   'https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js',
-  jsyaml:      'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js',
-  xlsx:        'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
-  mammoth:     'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
-  html2canvas: 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
-  jspdf:       'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
-  pdflib:      'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
-  fontkit:     'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js',
-  pdfjs:       'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-};
+// 库全部打包进产物（libUrls.js），这里只剩本地资源路径，不再连 CDN
+const CDN_LIBS = LIB_URLS;
 
 const loadedLibs = new Set();
 const loadingPromises = {};
@@ -105,12 +99,12 @@ function loadScript(url) {
 
 // 按分类加载所需库
 const CAT_LIBS = {
-  document: ['mammoth', 'html2canvas', 'jspdf'],
+  document: ['mammoth', 'html2canvas', 'jspdf', 'docx', 'xlsx'],
   data:     ['papaparse', 'jsyaml', 'xlsx'],
-  ebook:    ['jspdf', 'pdflib', 'pdfjs'], // epub<->pdf 在主线程做，需要 jsPDF/PDFLib/pdf.js
+  ebook:    ['jspdf', 'pdflib', 'fontkit', 'pdfjs', 'jszip'], // epub<->pdf 在主线程做，需要 jsPDF/PDFLib/pdf.js，JSZip 解 epub 包
   image:    [], // 纯 Canvas，不需要额外库
-  archive:  [], // JSZip 已在 index.html 全局加载
-  pdf:      ['pdflib'], // 预留阶段二
+  archive:  ['jszip'],
+  pdf:      ['pdflib', 'fontkit'],
 };
 
 async function loadCategoryLibs(catId) {
@@ -778,13 +772,8 @@ window.switchLang = function(lang) {
    文件处理 + 预览生成
    ============================================================ */
 async function ensureLibsReady(catId) {
-  const libs = window._CATEGORY_LIBS?.[catId];
-  if (libs && libs.length && !window._scriptLoader.isReady(catId)) {
-    const loader = document.getElementById('libLoader');
-    if (loader) loader.classList.remove('hidden');
-    await window._scriptLoader.loadBatch(libs);
-    if (loader) loader.classList.add('hidden');
-  }
+  // 库都在本地包内，走 loadCategoryLibs 的脚本加载即可（幂等，已加载的直接跳过）
+  await loadCategoryLibs(catId);
 }
 
 function handleFiles(fileList, catId) {
@@ -1554,6 +1543,16 @@ async function dropArchiveFiles(dt) {
 }
 
 window.addArchiveFolder = async function() {
+  // APK 内走原生文件夹选择器（系统选择器 + 整棵树读回，含空文件夹）；取消则直接返回
+  if (isNativeBridge()) {
+    try {
+      const entries = await pickFolderNative();
+      if (entries && entries.length) addArchiveEntries(entries);
+    } catch (e) {
+      if (e && e.code) toast('⚠️', (getLang() === 'en' ? 'Failed to read folder (' + e.code + ')' : '读取文件夹失败（' + e.code + '）'));
+    }
+    return;
+  }
   // 优先用系统文件夹选择器（File System Access API）：部分手机浏览器不认 webkitdirectory 选择框，却认这个
   if (typeof window.showDirectoryPicker === 'function') {
     try {
@@ -2007,7 +2006,7 @@ async function mergeFiles(selectedFiles, catId) {
       try {
         await loadScript(CDN_LIBS.jspdf);
       } catch {
-        throw new Error(getLang() === 'en' ? 'PDF library failed to load. Please check your network and retry.' : 'PDF 库加载失败，请检查网络后重试');
+        throw new Error(getLang() === 'en' ? 'PDF library failed to load. Please retry.' : 'PDF 库加载失败，请重试');
       }
       if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
         throw new Error(getLang() === 'en' ? 'PDF library failed to load. Please check your network and retry.' : 'PDF 库加载失败，请检查网络后重试');

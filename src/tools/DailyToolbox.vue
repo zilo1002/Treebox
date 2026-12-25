@@ -298,6 +298,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { storageGet, storageSet } from '../lib/nativeBridge.js'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -335,7 +336,7 @@ const calcHistory = ref([])
 
 function loadCalcHistory() {
   try {
-    const raw = localStorage.getItem(CALC_HISTORY_KEY)
+    const raw = storageGet(CALC_HISTORY_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) calcHistory.value = parsed
@@ -345,7 +346,7 @@ function loadCalcHistory() {
 
 function saveCalcHistory() {
   try {
-    localStorage.setItem(CALC_HISTORY_KEY, JSON.stringify(calcHistory.value))
+    storageSet(CALC_HISTORY_KEY, JSON.stringify(calcHistory.value))
   } catch { /* 存储被禁时只保留内存里的记录 */ }
 }
 
@@ -563,7 +564,7 @@ const rateExpression = ref('935')
 const RATE_CACHE_KEY = 'treebox-live-rates'
 function loadCachedRates() {
   try {
-    const raw = localStorage.getItem(RATE_CACHE_KEY)
+    const raw = storageGet(RATE_CACHE_KEY)
     if (!raw) return null
     const data = JSON.parse(raw)
     if (!data || !data.rates || typeof data.date !== 'string') return null
@@ -596,7 +597,7 @@ async function fetchLiveRates() {
     }
     rates.value = next
     if (data.date) rateUpdated.value = data.date
-    try { localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ rates: next, date: data.date })) } catch { /* 存不下就下次再拉 */ }
+    try { storageSet(RATE_CACHE_KEY, JSON.stringify({ rates: next, date: data.date })) } catch { /* 存不下就下次再拉 */ }
   } catch { /* 拉不到就保持当前汇率（上次拉到的，或内置静态） */ }
 }
 

@@ -1,5 +1,6 @@
 // ebook.worker.js - 电子书转换 Worker
-importScripts('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+import jszipUrl from '../../../node_modules/jszip/dist/jszip.min.js?url';
+importScripts(jszipUrl); // 本地打包文件
 
 // 轻量 HTML 到文本转换（Worker 中无 DOM）
 function htmlToText(html) {

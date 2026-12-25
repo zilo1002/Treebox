@@ -142,6 +142,7 @@
 
 <script setup>
 import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
+import { storageGet, storageSet } from '../lib/nativeBridge.js'
 
 const props = defineProps({ tool: { type: Object, default: null } })
 
@@ -171,7 +172,7 @@ const newCatName = ref('')
 
 function loadFavorites() {
   try {
-    const raw = localStorage.getItem(FAV_KEY)
+    const raw = storageGet(FAV_KEY)
     if (!raw) return
     const parsed = JSON.parse(raw)
     favorites.value = Array.isArray(parsed.items) ? parsed.items : []
@@ -184,14 +185,14 @@ function saveFavorites() {
     items: favorites.value, categories: favCustomCats.value,
   })
   try {
-    localStorage.setItem(FAV_KEY, payload())
+    storageSet(FAV_KEY, payload())
   } catch {
     // 容量不够：把收藏原文截短再存，不静默丢失
     favorites.value = favorites.value.map(f => ({
       ...f, original: (f.original || '').slice(0, 1500),
     }))
     try {
-      localStorage.setItem(FAV_KEY, payload())
+      storageSet(FAV_KEY, payload())
       favError.value = '浏览器存储空间紧张，已把收藏原文截短保存。'
     } catch {
       favError.value = '收藏没存上：浏览器存储已满，删几条旧收藏再试。'

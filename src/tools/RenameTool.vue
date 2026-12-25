@@ -118,6 +118,8 @@
 
 <script setup>
 import { ref } from 'vue'
+import { JSZIP_URL } from '../formathub/libUrls.js'
+import { isNativeBridge, pickFolderNative, downloadBlob as saveBlob } from '../lib/nativeBridge.js'
 
 const fileInput = ref(null)
 const folderInput = ref(null)
@@ -153,6 +155,19 @@ function triggerFile() {
 }
 
 async function triggerFolder() {
+  // APK 内走原生文件夹选择器（系统选择器遍历整棵目录树，含空文件夹）；原生取消直接返回
+  if (isNativeBridge()) {
+    try {
+      const entries = await pickFolderNative()
+      if (entries && entries.length) {
+        parsing.value = true
+        try { addDroppedEntries(entries) } finally { parsing.value = false }
+      }
+    } catch (e) {
+      if (e && e.code) alert('读取文件夹失败（' + e.code + '）')
+    }
+    return
+  }
   // 优先用系统文件夹选择器（File System Access API）：部分手机浏览器不认 webkitdirectory
   // 选择框，却认这个。用户取消则静默返回，不再弹选择框；其他错误回退到选择框。
   if (typeof window.showDirectoryPicker === 'function') {
@@ -201,6 +216,7 @@ function onFolderSelect(e) {
     alert('这台设备选不了文件夹，已按散文件加入；要保留文件夹结构，请先把文件夹打成 zip 再上传')
   }
 }
+
 
 // 文件夹选择框的文件带 webkitRelativePath（如 photos/img/a.jpg），按顶层目录分组
 function addFolderFiles(list) {
@@ -303,7 +319,7 @@ function getJSZip() {
   if (!jszipPromise) {
     jszipPromise = new Promise((resolve, reject) => {
       const s = document.createElement('script')
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
+      s.src = JSZIP_URL // 本地打包文件
       s.onload = () => (window.JSZip ? resolve(window.JSZip) : reject(new Error('JSZip 未加载')))
       s.onerror = () => reject(new Error('JSZip 加载失败'))
       document.head.appendChild(s)
@@ -468,12 +484,8 @@ function clearAll() {
 }
 
 function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
+  // 统一走原生 saveFile 入口（网页版回退锚点下载）
+  saveBlob(blob, name).catch(() => {})
 }
 
 async function downloadZipGroup(container) {

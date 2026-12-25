@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Android-blue)](android/)
-[![Version](https://img.shields.io/badge/Version-1.3.4-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.5-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -231,6 +231,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.3.5] - 2026-12-25
+
+- 新增：APK 1.0.2 本地化补全——转换库与样式、中文字体全部打包进应用离线可用（不再连 CDN）；文件夹选择走 Kotlin 原生桥递归遍历目录树，空文件夹保留；导出统一原生保存到系统「下载/Banyanbaum」；关键数据首次启动迁入原生存储，覆盖升级不丢（网页版 1.3.5）
 
 ### [1.3.4] - 2026-12-25
 
@@ -466,6 +470,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.3.5] - 2026-12-25
+
+- Added: APK 1.0.2 localization completion — conversion libraries, styles and the Chinese font are all bundled for fully offline use (no CDN); folder picking goes through a Kotlin native bridge that walks the whole tree and keeps empty folders; exports save natively into Downloads/Banyanbaum; key data migrates into native storage on first launch and survives overlay upgrades (web 1.3.5)
 
 #### [1.3.4] - 2026-12-25
 

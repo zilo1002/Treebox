@@ -1,13 +1,13 @@
 import { readAB, getExt } from '../utils.js';
+import { CHINESE_FONT_URL, PDFJS_WORKER_URL } from '../libUrls.js';
 
 // 中文字体缓存（与 PDF 工具箱水印用同一字体，EPUB->PDF 需要它才能写中文）
 let cachedFontBytes = null;
-const CHINESE_FONT_URL = 'https://jsdelivr.deno.dev/gh/KonghaYao/cn-font-split/packages/demo/public/SmileySans-Oblique.ttf';
 
 async function loadChineseFont() {
   if (cachedFontBytes) return cachedFontBytes;
   const res = await fetch(CHINESE_FONT_URL);
-  if (!res.ok) throw new Error('中文字体加载失败（' + res.status + '），EPUB 转 PDF 需要联网加载字体');
+  if (!res.ok) throw new Error('中文字体加载失败（' + res.status + '）');
   cachedFontBytes = await res.arrayBuffer();
   return cachedFontBytes;
 }
@@ -44,8 +44,8 @@ async function extractEpubParagraphs(file) {
 
 async function extractPdfPagesText(file) {
   const lib = window.pdfjsLib;
-  if (!lib) throw new Error('PDF 解析库未加载，请检查网络后重试');
-  lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  if (!lib) throw new Error('PDF 解析库未加载，请重试');
+  lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL; // 本地包内 worker，同源加载
   const ab = await readAB(file);
   const pdf = await lib.getDocument({ data: ab }).promise;
   const pages = [];
@@ -84,7 +84,7 @@ function wrapText(text, font, size, maxWidth) {
 }
 
 async function paragraphsToPdfBlob(paragraphs, title) {
-  if (!window.PDFLib) throw new Error('PDF 库未加载，请检查网络后重试');
+  if (!window.PDFLib) throw new Error('PDF 库未加载，请重试');
   const { PDFDocument, rgb } = window.PDFLib;
   const pdfDoc = await PDFDocument.create();
   if (window.fontkit) pdfDoc.registerFontkit(window.fontkit);
@@ -119,7 +119,7 @@ async function paragraphsToPdfBlob(paragraphs, title) {
 }
 
 async function pdfTextToEpubBlob(pagesText, title) {
-  if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请检查网络后重试');
+  if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请重试');
   const safeTitle = title || 'Converted Book';
   const zip = new JSZip();
   zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
@@ -162,7 +162,7 @@ export async function convEbook(file, target) {
   const baseTitle = file.name.replace(/\.[^.]+$/, '');
 
   if (ext === 'epub') {
-    if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请检查网络后重试');
+    if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请重试');
     const ab = await readAB(file);
     const zip = await JSZip.loadAsync(ab);
     if (target === 'txt') {

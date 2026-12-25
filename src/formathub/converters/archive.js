@@ -1,14 +1,14 @@
 import { readAB, getExt } from '../utils.js';
+import { ZIPJS_URL } from '../libUrls.js';
 
 /**
  * ZIP 解压（含带密码的 ZIP）
  * 普通 ZIP 以前用 JSZip 就能解，但 JSZip 不支持加密 ZIP。
- * 这里改用 zip.js（no-worker 版，约 90KB，只在解压时按需从 CDN 加载），
+ * 这里改用 zip.js（no-worker 版，约 90KB，已打包进产物，只在解压时按需加载本地文件），
  * 它支持传统 ZipCrypto 和 AES 加密：必须填入正确密码，
  * 没填会报 __ZIP_NEEDS_PASSWORD__，填错会报 __ZIP_WRONG_PASSWORD__，
  * 都不会生成假的解压结果。
  */
-const ZIPJS_URL = 'https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.62/dist/zip-no-worker.min.js';
 let zipJsPromise = null;
 
 function loadZipJs() {
@@ -23,10 +23,10 @@ function loadZipJs() {
         resolve(window.zip);
       } else {
         zipJsPromise = null;
-        reject(new Error('ZIP 解压库加载失败，请检查网络后重试'));
+        reject(new Error('ZIP 解压库加载失败，请重试'));
       }
     };
-    script.onerror = () => { zipJsPromise = null; reject(new Error('ZIP 解压库加载失败，请检查网络后重试')); };
+    script.onerror = () => { zipJsPromise = null; reject(new Error('ZIP 解压库加载失败，请重试')); };
     document.head.appendChild(script);
   });
   return zipJsPromise;
@@ -35,7 +35,7 @@ function loadZipJs() {
 export async function convArchive(file, target, password = '') {
   const ext = getExt(file.name);
   if (ext === 'zip' && target === 'zip') {
-    if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请检查网络后重试');
+    if (typeof JSZip === 'undefined') throw new Error('ZIP 压缩库加载失败，请重试');
     const ab = await readAB(file);
     const zip = await JSZip.loadAsync(ab);
     const out = await zip.generateAsync({ type: 'blob' });

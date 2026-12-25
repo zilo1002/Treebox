@@ -1,12 +1,13 @@
-﻿﻿export const MAX_SIZE = 200 * 1024 * 1024;
+import { storageGet, storageSet, isNativeBridge, downloadBlob } from '../lib/nativeBridge.js';
+export const MAX_SIZE = 200 * 1024 * 1024;
 
-// 存储被禁/损坏（隐私模式、配额满）时读写 localStorage 会抛错：
-// 全部经这两个小函数走，失败只返回空/放弃，不让页面白屏。
+// 存储：APK 内原生优先（含旧 localStorage 自动迁移），网页走 localStorage；
+// 读写失败只返回空/放弃，不让页面白屏。
 export function safeStorageGet(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
+  try { return storageGet(key); } catch { return null; }
 }
 export function safeStorageSet(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* 放弃持久化而已 */ }
+  try { storageSet(key, value); } catch { /* 放弃持久化而已 */ }
 }
 
 /* ============================================================
@@ -531,6 +532,8 @@ export function dlBlob(blob, name) {
     finalBlob = blob.type ? new Blob([blob], { type: 'application/octet-stream' }) : blob;
   }
 
+  // APK 内经原生桥写进「下载/Banyanbaum」（WebView 里锚点下载不会真的落文件）；网页走锚点
+  if (isNativeBridge()) { downloadBlob(finalBlob, name).catch(() => {}); return; }
   const url = URL.createObjectURL(finalBlob);
   const a = document.createElement('a');
   a.href = url; a.download = name;

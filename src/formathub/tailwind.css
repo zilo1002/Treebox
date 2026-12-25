@@ -1,0 +1,4 @@
+/* FormatHub 的工具类样式原先靠 Tailwind CDN 在浏览器里现生成；现改为构建时生成：
+   只出 utilities（关掉 preflight，与原 CDN 配置一致），扫描范围见 tailwind.config.js，
+   动态拼的 bg-<颜色>-500/10 在 safelist 里。 */
+@tailwind utilities;

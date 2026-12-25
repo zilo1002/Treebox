@@ -1,8 +1,9 @@
-﻿/* ============================================================
+/* ============================================================
    GitHub 链接解析与下载
    ============================================================ */
 
 import { getRawMirror, RAW_MIRRORS } from '../utils.js';
+import { JSZIP_URL } from '../libUrls.js';
 
 // 支持：
 //   github.com/owner/repo
@@ -125,7 +126,7 @@ export async function downloadGitHubFolder(info, onProgress, signal) {
   if (!window.JSZip) {
     await new Promise((res, rej) => {
       const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.src = JSZIP_URL; // 本地打包文件
       s.onload = res; s.onerror = rej;
       document.head.appendChild(s);
     });
@@ -169,7 +170,7 @@ export async function downloadGitHubFolderFlat(info, keepPath, onProgress, signa
   if (!window.JSZip) {
     await new Promise((res, rej) => {
       const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.src = JSZIP_URL; // 本地打包文件
       s.onload = res; s.onerror = rej;
       document.head.appendChild(s);
     });

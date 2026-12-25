@@ -123,6 +123,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 
 const lines = ref([])
 const modifiedLines = ref([])
@@ -426,14 +427,9 @@ function copyResult() {
 function downloadResult() {
   const text = modifiedLines.value.join('\n')
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
   const ext = fileName.value.match(/\.[^.]+$/)?.[0] || '.txt'
   const base = fileName.value.replace(/\.[^.]+$/, '')
-  a.href = url
-  a.download = base + '_modified' + ext
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
+  downloadBlob(blob, base + '_modified' + ext).catch(() => {})
 }
 
 function clear() {

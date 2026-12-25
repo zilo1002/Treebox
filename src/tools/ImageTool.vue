@@ -100,6 +100,7 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 
 const fileInput = ref(null)
 const dragover = ref(false)
@@ -217,10 +218,7 @@ function compress() {
 
 function download() {
   if (!compressed.value.blob) return
-  const link = document.createElement('a')
-  link.href = compressed.value.src
-  link.download = compressed.value.name
-  link.click()
+  downloadBlob(compressed.value.blob, compressed.value.name).catch(() => {})
 }
 
 function reset() {

@@ -216,6 +216,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { storageGet, storageSet } from '../lib/nativeBridge.js'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '../stores/app'
 import pkg from '../../package.json'
@@ -329,10 +330,10 @@ function setLocale(key) {
   if (key === 'auto') {
     const sys = navigator.language.startsWith('zh') ? 'zh' : 'en'
     locale.value = sys
-    try { localStorage.setItem('toolbox_locale', sys) } catch { /* 存储被禁时只影响下次启动语言 */ }
+    try { storageSet('toolbox_locale', sys) } catch { /* 存储被禁时只影响下次启动语言 */ }
   } else {
     locale.value = key
-    try { localStorage.setItem('toolbox_locale', key) } catch { /* 存储被禁时只影响下次启动语言 */ }
+    try { storageSet('toolbox_locale', key) } catch { /* 存储被禁时只影响下次启动语言 */ }
   }
 }
 

@@ -267,6 +267,7 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import { downloadBlob } from '../lib/nativeBridge.js'
 import { useI18n } from 'vue-i18n'
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel, Footer, PageNumber, convertInchesToTwip } from 'docx'
 
@@ -739,12 +740,7 @@ async function exportDocx() {
     })
 
     const blob = await Packer.toBlob(doc)
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = (uploadedFileName.value || '文档') + '_已标注.docx'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 5000)
+    await downloadBlob(blob, (uploadedFileName.value || '文档') + '_已标注.docx')
     alert('已导出 Word 文档 (.docx)')
   } catch (err) {
     console.error(err)

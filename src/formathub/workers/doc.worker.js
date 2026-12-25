@@ -1,5 +1,6 @@
 // doc.worker.js - 文档解析 Worker（mammoth 纯文本/HTML 提取）
-importScripts('https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js');
+import mammothUrl from '../../../node_modules/mammoth/mammoth.browser.min.js?url';
+importScripts(mammothUrl); // 本地打包文件
 
 self.onmessage = function(e) {
   const { id, type, payload } = e.data;
