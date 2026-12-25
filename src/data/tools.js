@@ -64,9 +64,10 @@
     icon: '🗞️',
     color: '#356B57',
     tools: [
-      { id: 'news-fashion', name: '时尚资讯', icon: '👗', type: 'dailynews', view: 'fashion', desc: '服装/美妆/配色/绘画/设计/秀场' },
+      { id: 'news-fashion', name: '时尚资讯', icon: '👗', type: 'dailynews', view: 'fashion', desc: '服装/美妆/配色/绘画/设计/艺术/秀场' },
       { id: 'news-ai', name: 'AI资讯', icon: '🤖', type: 'dailynews', view: 'ai', desc: '资讯/Skill/Prompt/模型/互通/技巧/数据链路' },
-      { id: 'news-health', name: '健康资讯', icon: '🌿', type: 'dailynews', view: 'health', desc: '美食/身体/心理' },
+      { id: 'news-health', name: '健康资讯', icon: '🌿', type: 'dailynews', view: 'health', desc: '美食/身体/心理（含心理学）' },
+      { id: 'news-general', name: '综合资讯', icon: '🧭', type: 'dailynews', view: 'general', desc: '文学与阅读/独立开发与开源/教育与成长/思想与社会/外语学习/生活方式/经济理财' },
     ]
   },
 ]
@@ -98,5 +99,5 @@ export const toolIcons = {
 
 export const toolDescs = {
   rename: '批量重命名', proofread: '排版检查修复', citation: '参考文献管理', base64: '编解码', qrcode: '生成识别', timer: '计时器', random: '生成随机',
-  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理', dailynews: '每日时尚/AI/健康资讯',
+  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理', dailynews: '每日时尚/AI/健康/综合资讯',
 }

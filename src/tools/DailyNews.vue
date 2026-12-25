@@ -10,7 +10,7 @@
             · {{ data.totals.shortSubcategories }} 个来源不足已标注
           </span>
         </p>
-        <p v-else class="dn-meta">时尚 / AI / 健康，每天自动抓取更新</p>
+        <p v-else class="dn-meta">时尚 / AI / 健康 / 综合，每天自动抓取更新</p>
       </div>
       <button class="dn-retry" @click="load" :disabled="loading">
         {{ loading ? '加载中…' : '刷新' }}

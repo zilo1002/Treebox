@@ -390,5 +390,77 @@ class TestCrossDayAndNormalize(unittest.TestCase):
         self.assertEqual(urls, ["https://e/fresh"])
 
 
+class TestNewCategoriesTaxonomy(unittest.TestCase):
+    def _taxonomy_map(self):
+        return {sid: {cname: [s[0] for s in subs] for cname, subs in cats}
+                for sid, _sname, cats in mod.TAXONOMY}
+
+    def test_general_section_merges_literature_big_category(self):
+        m = self._taxonomy_map()
+        self.assertIn("general", m)
+        # 文学与阅读/深度阅读/出版合并为一大类，三个标签作子分类，不拆三份稀释来源
+        self.assertEqual(m["general"]["文学与阅读"],
+                         ["深度阅读", "新书与书评", "出版动态"])
+        for cat in ("独立开发与开源", "教育与成长", "艺术", "思想与社会",
+                    "外语学习", "生活方式"):
+            if cat == "艺术":
+                continue
+            self.assertIn(cat, m["general"], cat)
+        self.assertIn("经济理财", m["general"])
+        self.assertEqual(m["general"]["经济理财"],
+                         ["宏观经济", "行业与公司分析", "投资原理", "个人财务与记账"])
+
+    def test_art_under_fashion_not_duplicating_painting_design(self):
+        m = self._taxonomy_map()
+        self.assertEqual(m["fashion"]["艺术"],
+                         ["当代艺术", "数字艺术", "艺术评论"])
+        # 既有技法类保留，不与艺术大类重复
+        self.assertIn("绘画", m["fashion"])
+        self.assertIn("设计", m["fashion"])
+
+    def test_psychology_expanded_inside_health(self):
+        m = self._taxonomy_map()
+        self.assertEqual(m["health"]["心理"],
+                         ["压力管理", "情绪调节", "正念放松",
+                          "认知心理学", "心理学研究", "行为与习惯"])
+        # 不在综合区另建重复的心理学大类
+        self.assertNotIn("心理学", m["general"])
+
+    def test_total_subcategories_95(self):
+        total = sum(len(subs) for _sid, _sn, cats in mod.TAXONOMY
+                    for _c, subs in cats)
+        self.assertEqual(total, 95)
+
+    def test_finance_title_exclusion_blocks_stock_tips(self):
+        tip = candidate("明日必涨停金股推荐跟着老师买", "https://example.com/tip",
+                        aware(2026, 12, 23))
+        good = candidate("资产配置的基本原理与方法讨论", "https://example.com/good",
+                         aware(2026, 12, 23))
+        calls = []
+        def fake_extract(url):
+            calls.append(url)
+            return LONG_TEXT, "", "", ""
+        with mock.patch.object(mod, "parse_rss", return_value=[tip, good]), \
+             mock.patch.object(mod, "extract_article", side_effect=fake_extract), \
+             mock.patch.object(mod.time, "sleep", lambda *_a: None):
+            accepted, _rounds = mod.crawl_subcategory(
+                ["q"], ["投资", "资产配置"], TODAY, set(), set(),
+                {"failed_sources": []}, target=1,
+                exclude_title_words=mod.FINANCE_EXCLUDE_TITLE_WORDS)
+        # 荐股标题直接换源、连原文页都不抓；正常投资原理文照常入库
+        self.assertEqual([a["sourceUrl"] for a in accepted],
+                         ["https://example.com/good"])
+        self.assertNotIn("https://example.com/tip", calls)
+
+    def test_broad_finance_not_limited_to_bookkeeping(self):
+        # 广义口径：宏观/行业/投资原理子分类的检索词不只围绕记账个人理财
+        m = {sid: {c: {s[0]: s for s in subs} for c, subs in cats}
+             for sid, _sn, cats in mod.TAXONOMY}
+        econ = m["general"]["经济理财"]
+        self.assertIn("宏观", " ".join(econ["宏观经济"][1]))
+        self.assertIn("资产配置", " ".join(econ["投资原理"][1]))
+        for sub in econ.values():
+            self.assertTrue(len(sub) > 3 and sub[3], "经济理财子分类应带标题排除词")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
