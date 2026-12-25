@@ -54,7 +54,7 @@ function close() {
   gap: 8px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--border);
-  background: var(--glass);
+  background: var(--menu-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   flex-shrink: 0;

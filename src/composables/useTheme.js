@@ -45,6 +45,9 @@ export function useTheme() {
       root.style.setProperty('--nav-bg', bgRaised)
     }
 
+    // 菜单颜色：跟背景色同步——选了背景色，菜单（设置等弹窗面板、搜索栏）就用同色；未选时保持原默认（毛玻璃半透明或实色 raised）
+    root.style.setProperty('--menu-bg', store.bgColor || (store.enableGlass ? glassColor : bgRaised))
+
     // 卡片颜色：自定义优先，未选时保持实色 raised（与改动前卡片底色一致）
     root.style.setProperty('--card-bg', store.cardColor || bgRaised)
 
