@@ -167,6 +167,21 @@
             </label>
           </div>
 
+          <!-- 客户端：网页版去下载 APK，已在 APK 里打开时只显示状态与版本号 -->
+          <div class="setting-group">
+            <label>{{ $t('settings.client') }}</label>
+            <a
+              v-if="!isNativeClient"
+              class="client-download-btn"
+              href="https://github.com/zilo1002/Banyanbaum/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('settings.downloadClient') }}</a>
+            <p v-else class="client-installed">{{ $t('settings.clientInstalled') }}</p>
+            <p class="layout-hint">{{ isNativeClient ? $t('settings.clientNativeHint') : $t('settings.clientWebHint') }}</p>
+            <p class="layout-hint">{{ $t('settings.currentVersion', { version: appVersion }) }}</p>
+          </div>
+
         </div>
       </div>
     </Transition>
@@ -177,11 +192,18 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '../stores/app'
+import pkg from '../../package.json'
 
 const store = useAppStore()
 const { locale } = useI18n()
 const visible = ref(false)
 const fileInput = ref(null)
+const appVersion = pkg.version
+const isNativeClient = !!(
+  window.Capacitor &&
+  typeof window.Capacitor.isNativePlatform === 'function' &&
+  window.Capacitor.isNativePlatform()
+)
 
 const colors = ['#356B57','#6B8F71','#C98A4B','#C1664A','#8A739E','#5A7D8A','#3b82f6','#ef4444']
 
@@ -316,6 +338,29 @@ onUnmounted(() => {
 }
 .setting-group label span { color: var(--accent); font-weight: 600; margin-left: 4px; }
 .layout-hint { font-size: 0.6875rem; color: var(--text-tertiary); margin-top: 6px; }
+.client-download-btn {
+  display: block;
+  padding: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.client-download-btn:hover { background: var(--bg-muted); }
+.client-installed {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
 
 .segmented {
   display: flex;

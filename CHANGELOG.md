@@ -2,6 +2,18 @@
 
 本文件记录 Banyanbaum（原 Treebox）的全部版本变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.1] - 2026-12-25
+
+### 新增
+
+- 设置面板新增「客户端」分组：网页版显示「下载 Android 客户端 (APK)」并链接到 GitHub 最新 Release，做到线上网页与线下 APK 同时拥有；检测到 Capacitor 原生环境（已在 APK 里打开）时改为显示「你正在使用 Android 客户端」，不再重复给下载入口
+- 设置里显示当前版本号（取自 `package.json`，网页版与 APK 共用同一字段），方便核对手机上装的是哪一版
+
+### 变更
+
+- Android `versionCode` / `versionName` 同步升为 131 / 1.3.1；设置里的下载链接指向最新 Release、不绑死版本号，之后打出新包会自动指向新版
+- README 下载链接改指 `releases/latest`，徽章与版本历史更新到 1.3.1（短历史只留最近 3 版，1.2.2 仍保留在本文件完整记录里）
+
 ## [1.3.0] - 2026-12-25
 
 ### 新增

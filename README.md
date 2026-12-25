@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Android-blue)](android/)
-[![Version](https://img.shields.io/badge/Version-1.3.0-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.1-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#-版本历史)
 
@@ -65,7 +65,7 @@
 
 ## 📥 下载与安装
 
-- **Android 版**：从本仓库 [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/tag/v1.3.0) 下载 APK 安装；首次安装未知来源应用时，请在系统设置中允许浏览器/文件管理器安装
+- **Android 版**：从本仓库 [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/latest) 下载 APK 安装；首次安装未知来源应用时，请在系统设置中允许浏览器/文件管理器安装。已经打开网页版的话，也可以直接在应用内「设置 → 客户端」里点「下载 Android 客户端 (APK)」过去
 - **网页版**：直接访问 [https://zilo1002.github.io/Banyanbaum/](https://zilo1002.github.io/Banyanbaum/)，可添加到主屏幕以 PWA 方式使用
 
 ---
@@ -210,6 +210,11 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.3.1] - 2026-12-25
+
+- 新增：设置里加「客户端」入口，网页与 APK 同时拥有——网页版点链接下载最新 Android APK，已在 APK 里打开时显示正在使用客户端与当前版本号
+- 变更：README 下载链接改指最新 Release（`releases/latest`），不再绑死旧版本号
+
 ### [1.3.0] - 2026-12-25
 
 - 新增：Android 应用版（Capacitor 打包为 APK），应用更名为 Banyanbaum，包名 `com.zilo1002.banyanbaum`；新增 GitHub Actions APK 构建工作流
@@ -219,10 +224,6 @@ Banyanbaum/
 ### [1.2.3] - 2026-12-25
 
 - 变更：菜单面板跟背景色同步——选了背景色，设置等弹窗面板与搜索栏背景就是同色，未选时保持原默认
-
-### [1.2.2] - 2026-12-25
-
-- 新增：设置里可自选「卡片色」，工具卡、分类卡与每日资讯卡改用所选颜色，未选时保持主题默认色
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -308,7 +309,7 @@ Banyanbaum/
 
 ### Download & Installation
 
-- **Android**: download the APK from [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/tag/v1.3.0) and install it; when installing from an unknown source, allow installation in system settings first
+- **Android**: download the APK from [GitHub Releases](https://github.com/zilo1002/Banyanbaum/releases/latest) and install it; when installing from an unknown source, allow installation in system settings first. If you are already in the web version, you can also tap Settings → Client → "Download the Android client (APK)" to get there
 - **Web**: open [https://zilo1002.github.io/Banyanbaum/](https://zilo1002.github.io/Banyanbaum/) and optionally add it to your home screen as a PWA
 
 ### System Requirements
@@ -435,6 +436,11 @@ Banyanbaum/
 
 ### Version History
 
+#### [1.3.1] - 2026-12-25
+
+- Added: a Client section in Settings so the web version and the APK can coexist — the web version links to the latest Android APK, while inside the APK it shows the client-in-use state and the current version
+- Changed: README download links now point to the latest Release (`releases/latest`) instead of a fixed old version
+
 #### [1.3.0] - 2026-12-25
 
 - Added: Android app build (Capacitor APK), renamed to Banyanbaum, package `com.zilo1002.banyanbaum`; GitHub Actions APK build workflow
@@ -444,10 +450,6 @@ Banyanbaum/
 #### [1.2.3] - 2026-12-25
 
 - Changed: menu panels now follow the selected background color; previous defaults are kept when no background color is selected
-
-#### [1.2.2] - 2026-12-25
-
-- Added: optional custom card color in Settings for tool cards, category cards and daily news cards, with reset to the theme default
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
