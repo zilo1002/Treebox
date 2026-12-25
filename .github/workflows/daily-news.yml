@@ -42,6 +42,28 @@ jobs:
             python3 scripts/crawl_daily.py
           fi
 
+      - name: Setup Node for Turso direct write
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write daily to Turso (direct)
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        run: |
+          # 爬完直接写 Turso 主通道；未在本仓库配密钥时脚本自动跳过（exit 0）。
+          # 真失败只给 warning，不阻断后面的提交/部署——静态 daily.json 和后端 06:40/07:00 定时同步兜底。
+          if ! npm install --no-audit --no-fund; then
+            echo "::warning::直写 Turso 前置 npm install 失败：靠静态文件与后端定时同步兜底，不阻断部署。"
+            exit 0
+          fi
+          if node scripts/turso/import-daily.mjs public/data/daily.json; then
+            echo "直写 Turso 完成（未配密钥时为跳过）。"
+          else
+            echo "::warning::直写 Turso 失败：靠静态文件与后端定时同步兜底，不阻断部署。"
+          fi
+
       - name: Commit data if changed
         id: commit
         run: |

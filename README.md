@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.3.8-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.9-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.3.9] - 2026-12-25
+
+- 变更：每日资讯爬虫抓完直接写 Turso 后端数据库（主通道），静态文件与后端每日定时同步保留兜底；未配置密钥时自动跳过不阻断部署
 
 ### [1.3.8] - 2026-12-25
 
@@ -446,6 +450,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.3.9] - 2026-12-25
+
+- Changed: the daily-news crawler now writes each batch straight into the Turso backend database (primary path); the static data file and the backend's daily scheduled sync remain fallbacks, and the direct write skips cleanly when no database secret is configured
 
 #### [1.3.8] - 2026-12-25
 
