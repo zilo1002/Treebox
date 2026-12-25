@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.3.7-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.8-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.3.8] - 2026-12-25
+
+- 变更：每日资讯改为后端优先（后端接口连不上或数据比静态文件旧时自动用静态文件兜底），收藏与自定义分类仍存本机
 
 ### [1.3.7] - 2026-12-25
 
@@ -442,6 +446,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.3.8] - 2026-12-25
+
+- Changed: Daily News now loads from the backend API first (falling back to the static data file when the API is unreachable or older); favorites and custom categories stay on the device
 
 #### [1.3.7] - 2026-12-25
 

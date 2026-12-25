@@ -2,7 +2,7 @@
 
 「每日资讯」是 Banyanbaum 的第 6 个分类：时尚 / AI / 健康三大区、67 个子分类，
 数据由自写爬虫 `scripts/crawl_daily.py` 抓取（不走付费 API），
-输出到 `public/data/daily.json`，前端 `src/tools/DailyNews.vue` 读取展示。
+输出到 `public/data/daily.json`，前端 `src/tools/DailyNews.vue` 优先读后端只读接口（`https://banyanbaum-backend.vercel.app/api/daily`，数据由后端仓库的定时任务从这份文件同步进 Turso），接口不可达或数据比静态文件旧时自动改用静态 `daily.json` 兜底。
 内容规则见 `docs/daily-news-rules.md`。
 
 ## 日常不用管的部分

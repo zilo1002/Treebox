@@ -248,14 +248,60 @@ const favItems = computed(() =>
   favorites.value.filter(f => matchFav(f, favFilter.value)))
 
 /* ---------- 数据加载 ---------- */
+// 每日资讯数据源：后端（Turso 只读接口）优先，静态 daily.json 兜底。
+// 收藏、已读状态、自定义分类仍只存本机，不上后端。
+const DAILY_API_BASE = (import.meta.env.VITE_DAILY_API_BASE || 'https://banyanbaum-backend.vercel.app').replace(/\/+$/, '')
+function isValidDaily(d) {
+  return !!d && /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') && Array.isArray(d.sections) && d.sections.length > 0 && Number(d.totals?.items) > 0
+}
+async function fetchDailyJson(url, ms) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), ms)
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+}
 async function load() {
   loading.value = true
   error.value = ''
   try {
     const base = import.meta.env.BASE_URL
-    const res = await fetch(`${base}data/daily.json?t=${Date.now()}`, { cache: 'no-store' })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    data.value = await res.json()
+    const staticUrl = `${base}data/daily.json?t=${Date.now()}`
+    let payload = null
+    try {
+      const d = await fetchDailyJson(`${DAILY_API_BASE}/api/daily?t=${Date.now()}`, 12000)
+      if (isValidDaily(d)) payload = d
+    } catch { /* 后端不可达或返回不对时走静态文件兜底 */ }
+    if (payload) {
+      // 后端靠每天定时同步入库；万一整天漏跑，静态文件会比后端新。
+      // 探一下静态文件开头（Range 只取头部，日期就在最前面）的日期，新了就改用静态文件。
+      try {
+        const ctrl = new AbortController()
+        const timer = setTimeout(() => ctrl.abort(), 8000)
+        try {
+          const res = await fetch(staticUrl, { cache: 'no-store', signal: ctrl.signal, headers: { Range: 'bytes=0-255' } })
+          if (res.ok) {
+            const text = await res.text()
+            const m = text.match(/"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)
+            if (m && m[1] > payload.date) {
+              let st = null
+              try { st = JSON.parse(text) } catch { /* 服务器忽略 Range 返回整文件时上面能直接解析；只回头部片段时走这里重拉 */ }
+              if (!isValidDaily(st)) st = await fetchDailyJson(staticUrl, 15000).catch(() => null)
+              if (isValidDaily(st)) payload = st
+            }
+          }
+        } finally {
+          clearTimeout(timer)
+        }
+      } catch { /* 探查失败就用后端数据 */ }
+    }
+    if (!payload) payload = await fetchDailyJson(staticUrl, 15000)
+    if (!isValidDaily(payload)) throw new Error('资讯数据格式不对')
+    data.value = payload
     weekly.value = data.value.weekly || null
     if (!weekly.value) {
       try {
