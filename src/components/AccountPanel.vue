@@ -15,7 +15,7 @@
         </div>
       </template>
       <template v-else>
-        <p class="account-hint">{{ $t('settings.accountHint') }}</p>
+        <p class="account-hint">{{ props.note || $t('settings.accountHint') }}</p>
         <input v-model.trim="accountEmail" type="email" class="account-input" :placeholder="$t('settings.emailPlaceholder')" autocomplete="username" />
         <input v-model="accountPassword" type="password" class="account-input" :placeholder="$t('settings.passwordPlaceholder')" autocomplete="current-password" @keyup.enter="doLogin" />
         <p v-if="accountError" class="account-error">{{ accountError }}</p>

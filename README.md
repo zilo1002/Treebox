@@ -222,6 +222,10 @@ Banyanbaum/
 
 ## 📜 版本历史
 
+### [1.4.4] - 2026-12-25
+
+- 修复：全局「我的收藏」页账号面板未登录状态的通用说明显示旧文案
+
 ### [1.4.3] - 2026-12-25
 
 - 修复：全局「我的收藏」页账号面板的通用说明文案不显示，已修复参数读取
@@ -470,6 +474,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.4.4] - 2026-12-25
+
+- Fixed: the signed-out note in the account panel on the global Favorites page still showing the old text
 
 #### [1.4.3] - 2026-12-25
 
