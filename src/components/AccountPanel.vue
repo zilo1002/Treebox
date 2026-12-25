@@ -6,7 +6,7 @@
     </button>
     <div v-if="open" class="account-body">
       <template v-if="isLoggedIn">
-        <p class="account-hint">{{ note || $t('settings.accountLoggedInHint') }}</p>
+        <p class="account-hint">{{ props.note || $t('settings.accountLoggedInHint') }}</p>
         <p v-if="accountMsg" class="account-hint">{{ accountMsg }}</p>
         <p v-if="accountError" class="account-error">{{ accountError }}</p>
         <div class="account-actions">
