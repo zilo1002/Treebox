@@ -32,6 +32,9 @@
       { id: 'barrage', name: '手持弹幕', icon: '📢', type: 'barrage', desc: '全屏弹幕' },
       { id: 'calc', name: '计算器', icon: '🧮', type: 'calc', desc: '简单计算' },
       { id: 'quark', name: '夸克网盘下载', icon: '⬇️', type: 'formathub', view: 'quark', desc: '分享链接免登录免转存多线程下载' },
+      { id: 'habit', name: '习惯打卡', icon: '✅', type: 'habit', desc: '每日打卡与连续天数' },
+      { id: 'whitenoise', name: '白噪音', icon: '🌧️', type: 'whitenoise', desc: '雨声海浪助眠' },
+      { id: 'pomodoro', name: '番茄钟', icon: '🍅', type: 'pomodoro', desc: '25 分钟专注计时' },
     ]
   },
   {
@@ -91,14 +94,17 @@ export const toolTypeMap = {
   image: () => import('../tools/ImageTool.vue'),
   formathub: () => import('../tools/FormatHubTool.vue'),
   dailynews: () => import('../tools/DailyNews.vue'),
+  habit: () => import('../tools/HabitTool.vue'),
+  whitenoise: () => import('../tools/WhiteNoiseTool.vue'),
+  pomodoro: () => import('../tools/PomodoroTool.vue'),
 }
 
 export const toolIcons = {
   rename: '📁', proofread: '📋', citation: '📑', base64: '🔐', qrcode: '📱', timer: '⏱️', random: '🎲',
-  barrage: '📢', color: '🎨', text: '📝', calc: '🧮', image: '🗜️', dailynews: '🗞️',
+  barrage: '📢', color: '🎨', text: '📝', calc: '🧮', image: '🗜️', dailynews: '🗞️', habit: '✅', whitenoise: '🌧️', pomodoro: '🍅',
 }
 
 export const toolDescs = {
   rename: '批量重命名', proofread: '排版检查修复', citation: '参考文献管理', base64: '编解码', qrcode: '生成识别', timer: '计时器', random: '生成随机',
-  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理', dailynews: '每日时尚/AI/健康/综合资讯',
+  barrage: '全屏弹幕', color: '提取颜色', text: '文本处理', calc: '简单计算', image: '图片处理', dailynews: '每日时尚/AI/健康/综合资讯', habit: '每日打卡与连续天数', whitenoise: '雨声海浪助眠', pomodoro: '25 分钟专注计时',
 }
