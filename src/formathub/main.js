@@ -20,7 +20,7 @@ let currentCat = null;
 let files = [];
 let converting = false;
 let convertRun = 0; // 转换轮次：切走工具时 +1，旧轮次的循环不再碰界面与状态
-let imageOpts = { quality: 92, width: '', height: '', rotate: 0 };
+let imageOpts = { quality: 92, width: '', height: '', rotate: 0, videoStart: 0, videoDuration: 5, videoFps: 10 };
 let mergeMode = false;
 let formatMode = false;
 let app = null;
@@ -425,7 +425,8 @@ async function renderCategoryPage(catId) {
     ],
     image: [
       { from: 'JPG / JPEG / PNG / GIF / WebP / BMP / AVIF', to: '互转全部格式', icon: '🖼️' },
-      { from: 'SVG 矢量图', to: 'PNG, JPG, WebP, GIF, BMP, AVIF', icon: '✏️' }
+      { from: 'SVG 矢量图', to: 'PNG, JPG, WebP, GIF, BMP, AVIF', icon: '✏️' },
+      { from: '视频 MP4 / WebM / MOV', to: '截取片段转 GIF 动图，或截一帧转图片', icon: '🎬' }
     ],
     ebook: [
       { from: 'EPUB', to: 'TXT, HTML, PDF, Word', icon: '📖' },
@@ -464,6 +465,14 @@ async function renderCategoryPage(catId) {
         '<div><label class="text-[10px] text-slate-500 block mb-1">'+t('imageHeight')+'</label><input type="number" id="imgHeight" value="'+imageOpts.height+'" placeholder="auto" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs text-slate-200 focus:border-'+cat.color+'-500 focus:outline-none" onchange="window.updateImgHeight(this.value)"></div>'+
         '<div><label class="text-[10px] text-slate-500 block mb-1">'+t('imageRotate')+'</label><select id="imgRotate" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs text-slate-200 focus:border-'+cat.color+'-500 focus:outline-none" onchange="window.updateImgRotate(this.value)"><option value="0"'+(imageOpts.rotate === 0 ? ' selected' : '')+'>0°</option><option value="90"'+(imageOpts.rotate === 90 ? ' selected' : '')+'>90°</option><option value="180"'+(imageOpts.rotate === 180 ? ' selected' : '')+'>180°</option><option value="270"'+(imageOpts.rotate === 270 ? ' selected' : '')+'>270°</option></select></div>'+
       '</div>'+
+      '<div class="pt-1 border-t border-slate-700/30">' +
+        '<p class="text-[11px] text-slate-400 mb-2">' + (getLang() === 'en' ? '🎬 Video to GIF: clip start / duration / fps (width above sets GIF width, empty = 480)' : '🎬 视频转 GIF 动图：截取起始 / 时长 / 帧率（上面宽度即 GIF 宽度，留空默认 480）') + '</p>' +
+        '<div class="grid grid-cols-3 gap-2">' +
+          '<div><label class="text-[10px] text-slate-500 block mb-1">' + (getLang() === 'en' ? 'Start (s)' : '起始秒') + '</label><input type="number" min="0" step="0.1" value="' + imageOpts.videoStart + '" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none" onchange="window.updateVideoOpt(\'videoStart\', this.value)"></div>' +
+          '<div><label class="text-[10px] text-slate-500 block mb-1">' + (getLang() === 'en' ? 'Duration (s)' : '时长秒') + '</label><input type="number" min="0.1" max="30" step="0.5" value="' + imageOpts.videoDuration + '" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none" onchange="window.updateVideoOpt(\'videoDuration\', this.value)"></div>' +
+          '<div><label class="text-[10px] text-slate-500 block mb-1">' + (getLang() === 'en' ? 'FPS' : '帧率') + '</label><select class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none" onchange="window.updateVideoOpt(\'videoFps\', this.value)">' + [5, 10, 15, 20].map(f => '<option value="' + f + '"' + (imageOpts.videoFps === f ? ' selected' : '') + '>' + f + ' fps</option>').join('') + '</select></div>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   }
 
@@ -736,6 +745,10 @@ window.updateImgHeight = function(v) {
 window.updateImgRotate = function(v) {
   imageOpts.rotate = parseInt(v);
 };
+window.updateVideoOpt = function(key, v) {
+  const num = parseFloat(v);
+  if (Number.isFinite(num)) imageOpts[key] = num;
+};
 
 /* ============================================================
    合并模式 / 格式化模式切换
@@ -797,7 +810,7 @@ async function generatePreview(item, catId) {
   try {
     if (catId === 'image') {
       const url = URL.createObjectURL(item.file);
-      item.preview = { type: 'image', url };
+      item.preview = ['mp4', 'webm', 'mov', 'm4v'].includes(ext) ? { type: 'video', url } : { type: 'image', url };
     } else if (catId === 'document') {
       if (['txt','md','html'].includes(ext)) {
         const text = await readText(item.file);
@@ -901,6 +914,11 @@ function renderPreview(preview, catId) {
   if (preview.type === 'image') {
     return '<div class="mt-3 rounded-lg overflow-hidden bg-slate-900/50 border border-slate-700/30">'+
       '<img src="'+preview.url+'" class="max-h-36 w-auto object-contain mx-auto" alt="preview" loading="lazy">'+
+    '</div>';
+  }
+  if (preview.type === 'video') {
+    return '<div class="mt-3 rounded-lg overflow-hidden bg-slate-900/50 border border-slate-700/30">' +
+      '<video src="' + preview.url + '" class="max-h-36 w-auto mx-auto" controls muted playsinline preload="metadata"></video>' +
     '</div>';
   }
   if (preview.type === 'text') {

@@ -57,6 +57,64 @@ async function loadSvgImage(file) {
   }
 }
 
+const VIDEO_EXTS = ['mp4', 'webm', 'mov', 'm4v'];
+
+function loadVideo(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    const timer = setTimeout(() => { URL.revokeObjectURL(url); reject(new Error('这个视频加载超时，文件可能已损坏')); }, 30000);
+    video.onloadedmetadata = () => { clearTimeout(timer); resolve({ video, url }); };
+    video.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); reject(new Error('这个浏览器解不了这个视频（编码不支持），换 MP4/H.264 或 WebM 试试')); };
+    video.src = url;
+  });
+}
+
+function seekVideo(video, time) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('视频定位超时，文件可能已损坏')), 15000);
+    video.onseeked = () => { clearTimeout(timer); resolve(); };
+    video.onerror = () => { clearTimeout(timer); reject(new Error('视频读取失败，文件可能已损坏')); };
+    video.currentTime = time;
+  });
+}
+
+// 视频截取转 GIF 动图：按起始秒/时长/帧率逐帧抓取编码
+async function convVideoToGif(file, opts) {
+  const { video, url } = await loadVideo(file);
+  try {
+    const total = Number.isFinite(video.duration) ? video.duration : 0;
+    if (!total || !video.videoWidth) throw new Error('读不到这个视频的时长或画面，文件可能已损坏');
+    const start = Math.min(Math.max(0, Number(opts.videoStart) || 0), Math.max(0, total - 0.1));
+    const duration = Math.min(Math.max(0.1, Number(opts.videoDuration) || 5), total - start, 30);
+    const fps = Math.min(30, Math.max(1, Number(opts.videoFps) || 10));
+    const frames = Math.max(1, Math.min(600, Math.floor(duration * fps)));
+    let dw = opts.width || Math.min(480, video.videoWidth);
+    let dh = opts.height || Math.round(video.videoHeight * dw / video.videoWidth);
+    if (opts.height && !opts.width) dw = Math.round(video.videoWidth * dh / video.videoHeight);
+    const canvas = document.createElement('canvas');
+    canvas.width = dw; canvas.height = dh;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const gif = GIFEncoder();
+    const delay = Math.round(1000 / fps);
+    for (let i = 0; i < frames; i++) {
+      await seekVideo(video, start + i / fps);
+      ctx.drawImage(video, 0, 0, dw, dh);
+      const imageData = ctx.getImageData(0, 0, dw, dh);
+      const palette = quantize(imageData.data, 256);
+      const index = applyPalette(imageData.data, palette);
+      gif.writeFrame(index, dw, dh, { palette, delay, first: i === 0, repeat: 0 });
+    }
+    gif.finish();
+    return new Blob([gif.bytes()], { type: 'image/gif' });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 export async function convImage(file, target, opts = {}) {
   const ext = getExt(file.name);
   const rawQ = opts.quality != null ? opts.quality : 92;
@@ -65,8 +123,21 @@ export async function convImage(file, target, opts = {}) {
   const maxH = opts.height || null;
   const rotate = opts.rotate || 0;
 
+  if (VIDEO_EXTS.includes(ext) && target === 'gif') {
+    return convVideoToGif(file, opts);
+  }
+
   let img, srcW, srcH;
-  if (ext === 'svg') {
+  let videoUrl = null;
+  if (VIDEO_EXTS.includes(ext)) {
+    // 视频转静态图：截起始秒那一帧
+    const loaded = await loadVideo(file);
+    videoUrl = loaded.url;
+    img = loaded.video;
+    srcW = img.videoWidth; srcH = img.videoHeight;
+    const start = Math.min(Math.max(0, Number(opts.videoStart) || 0), Math.max(0, (img.duration || 0) - 0.1));
+    await seekVideo(img, start);
+  } else if (ext === 'svg') {
     if (target === 'svg') return file;
     const loaded = await loadSvgImage(file);
     img = loaded.img; srcW = loaded.width; srcH = loaded.height;
@@ -91,6 +162,7 @@ export async function convImage(file, target, opts = {}) {
   applyTransform(ctx, canvas.width, canvas.height, rotate);
   ctx.drawImage(img, 0, 0, dw, dh);
   if (img.close) img.close();
+  if (videoUrl) URL.revokeObjectURL(videoUrl);
 
   // GIF：canvas.toBlob 不支持 image/gif，用 gifenc 编一帧静态 GIF（动图只留第一帧）
   if (target === 'gif') {

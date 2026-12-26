@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.7-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.8-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.8] - 2026-12-26
+
+- 新增：视频截取转 GIF 动图（图片工具里选 MP4/WebM/MOV/M4V，目标选 GIF；可设起始秒、时长秒、帧率，宽度留空默认 480，最长截 30 秒，循环播放）。视频也可以截一帧转 PNG/JPG/WebP/BMP/AVIF
 
 ### [1.5.7] - 2026-12-26
 
@@ -510,6 +514,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.8] - 2026-12-26
+
+- Added: video clip to animated GIF (pick MP4/WebM/MOV/M4V in the image tool, target GIF; set start, duration and fps, width defaults to 480, up to 30 seconds, loops). Videos can also grab one frame as PNG/JPG/WebP/BMP/AVIF
 
 #### [1.5.7] - 2026-12-26
 

@@ -51,7 +51,7 @@
     color: '#8A739E',
     tools: [
       { id: 'fh-document', name: '文档与办公文件', icon: '📄', type: 'formathub', view: 'document', desc: 'Word/Excel/TXT/MD 互转' },
-      { id: 'fh-image', name: '图像与图片', icon: '🖼️', type: 'formathub', view: 'image', desc: 'JPG/PNG/WebP/GIF/SVG 互转' },
+      { id: 'fh-image', name: '图像与图片', icon: '🖼️', type: 'formathub', view: 'image', desc: '图片互转 + 视频截取转 GIF' },
       { id: 'fh-ebook', name: '电子书', icon: '📚', type: 'formathub', view: 'ebook', desc: 'EPUB/MOBI/AZW3/PDF 转换' },
       { id: 'fh-data', name: '数据与压缩包', icon: '💾', type: 'formathub', view: 'data', desc: '数据互转 + 任意文件压缩解压' },
       { id: 'fh-pdf', name: 'PDF 工具箱', icon: '📕', type: 'formathub', view: 'pdf', desc: '拆分/合并/水印/加解密' },

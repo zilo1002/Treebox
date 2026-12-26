@@ -387,15 +387,15 @@ export const CATEGORIES = {
     emoji: '🖼️',
     title: '图像与图片',
     titleEn: 'Images',
-    desc: 'JPG、PNG、WebP、GIF、SVG 等格式互转',
-    descEn: 'JPG, PNG, WebP, GIF, SVG conversion',
+    desc: 'JPG、PNG、WebP、GIF、SVG 互转，视频截取转 GIF 动图',
+    descEn: 'JPG, PNG, WebP, GIF, SVG conversion, video clip to GIF',
     color: 'purple',
     bgGradient: 'from-purple-500/20 to-pink-500/10',
     borderColor: 'border-purple-500/30',
     textColor: 'text-purple-400',
     dotColor: 'bg-purple-400',
-    accept: '.jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.avif',
-    exts: ['jpg','jpeg','png','gif','webp','svg','bmp','avif'],
+    accept: '.jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.avif,.mp4,.webm,.mov,.m4v',
+    exts: ['jpg','jpeg','png','gif','webp','svg','bmp','avif','mp4','webm','mov','m4v'],
     targets: {
       png: { label: 'PNG 图片', labelEn: 'PNG', ext: 'png' },
       jpg: { label: 'JPEG 图片', labelEn: 'JPEG', ext: 'jpg' },
@@ -489,7 +489,11 @@ export const SUPPORTED_MATRIX = {
     webp:  ['png','jpg','webp','gif','bmp','avif'],
     bmp:   ['png','jpg','webp','gif','bmp','avif'],
     avif:  ['png','jpg','webp','gif','bmp','avif'],
-    svg:   ['png','jpg','webp','gif','bmp','avif']
+    svg:   ['png','jpg','webp','gif','bmp','avif'],
+    mp4:   ['gif','png','jpg','webp','bmp','avif'],
+    webm:  ['gif','png','jpg','webp','bmp','avif'],
+    mov:   ['gif','png','jpg','webp','bmp','avif'],
+    m4v:   ['gif','png','jpg','webp','bmp','avif']
   },
   ebook: {
     epub:  ['txt','html','pdf','docx'],
