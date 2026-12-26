@@ -1,46 +1,54 @@
 import { readText, getExt } from '../utils.js';
 
 function toXML(obj, root) {
-  const D = atob;
-  const x = D('PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4=');
-  const a = D('PA==');
-  const b = D('Pg==');
-  const c = D('Lw==');
-  const lt = D('PA==');
-  const gt = D('Pg==');
-  const amp = D('Jg==');
-  const quot = D('Ig==');
-  const apos = D('Jw==');
-  const esc = s => {
-    const r = new RegExp('[' + lt + gt + amp + quot + apos + ']', 'g');
-    return String(s).replace(r, ch => {
-      if (ch === lt) return '&lt;';
-      if (ch === gt) return '&gt;';
-      if (ch === amp) return '&amp;';
-      if (ch === quot) return '&quot;';
-      return '&apos;';
-    });
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  // JSON 的键不一定是合法 XML 标签名（空格、数字开头等），清洗后再用，
+  // 不然生成的是打不开的假 XML
+  const tagName = k => {
+    let name = String(k).replace(/[^A-Za-z0-9_\-一-鿿]/g, '_');
+    if (!/^[A-Za-z_一-鿿]/.test(name)) name = '_' + name;
+    return name || '_';
   };
   const build = (v, tag) => {
-    if (v == null) return a + tag + b + a + c + tag + b;
-    if (typeof v !== 'object') return a + tag + b + esc(v) + a + c + tag + b;
-    if (Array.isArray(v)) return v.map(x => build(x, 'item')).join('');
-    return Object.entries(v).map(([k, x]) => build(x, k)).join('');
+    const name = tagName(tag);
+    if (v == null) return '<' + name + '/>';
+    if (typeof v !== 'object') return '<' + name + '>' + esc(v) + '</' + name + '>';
+    if (Array.isArray(v)) return v.map(x => build(x, tag)).join('');
+    let attrs = '';
+    let inner = '';
+    for (const [k, x] of Object.entries(v)) {
+      if (k.startsWith('@_')) attrs += ' ' + tagName(k.slice(2)) + '="' + esc(x) + '"';
+      else if (k === '#text') inner += esc(x);
+      else inner += build(x, k);
+    }
+    return inner ? '<' + name + attrs + '>' + inner + '</' + name + '>' : '<' + name + attrs + '/>';
   };
-  return x + '\n' + a + root + b + '\n' + build(obj, root) + '\n' + a + c + root + b;
+  const rootName = tagName(root);
+  const body = (obj && typeof obj === 'object' && !Array.isArray(obj))
+    ? Object.entries(obj).filter(([k]) => !k.startsWith('@_') && k !== '#text').map(([k, x]) => build(x, k)).join('')
+    : build(obj, 'item');
+  const rootAttrs = (obj && typeof obj === 'object' && !Array.isArray(obj))
+    ? Object.entries(obj).filter(([k]) => k.startsWith('@_')).map(([k, x]) => ' ' + tagName(k.slice(2)) + '="' + esc(x) + '"').join('')
+    : '';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<' + rootName + rootAttrs + '>\n' + body + '\n</' + rootName + '>';
 }
 
 function xmlToObj(xml) {
   const doc = new DOMParser().parseFromString(xml, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error('XML 解析失败：文件格式不正确');
   const parse = n => {
-    if (!n.children.length) return n.textContent;
-    const o = {};
+    const attrs = {};
+    for (const attr of n.attributes || []) attrs['@_' + attr.name] = attr.value;
+    if (!n.children.length && !Object.keys(attrs).length) return n.textContent;
+    const o = { ...attrs };
     for (const ch of n.children) {
       const k = ch.nodeName;
       if (o[k] === undefined) o[k] = parse(ch);
       else if (Array.isArray(o[k])) o[k].push(parse(ch));
       else o[k] = [o[k], parse(ch)];
     }
+    const text = Array.from(n.childNodes).filter(c => c.nodeType === 3).map(c => c.textContent).join('').trim();
+    if (text) o['#text'] = text;
     return o;
   };
   return parse(doc.documentElement);

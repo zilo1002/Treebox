@@ -83,7 +83,7 @@ function wrapText(text, font, size, maxWidth) {
   return lines;
 }
 
-async function paragraphsToPdfBlob(paragraphs, title) {
+export async function paragraphsToPdfBlob(paragraphs, title) {
   if (!window.PDFLib) throw new Error('PDF 库未加载，请重试');
   const { PDFDocument, rgb } = window.PDFLib;
   const pdfDoc = await PDFDocument.create();
@@ -193,6 +193,53 @@ function blocksFromDocument(doc) {
   return blocks;
 }
 
+// FB2 是 XML：description 里书名作者，body/section 是章节，title/p 是段落
+export async function extractFb2Book(file) {
+  const text = await file.text();
+  const doc = new DOMParser().parseFromString(text, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error('这本 FB2 解析失败，文件可能已损坏');
+  const byLocal = (root, name) => Array.from(root.getElementsByTagName('*')).filter(el => el.localName === name);
+  const titleInfo = byLocal(doc, 'title-info')[0];
+  const title = titleInfo ? (byLocal(titleInfo, 'book-title')[0]?.textContent || '').trim() : '';
+  const author = titleInfo ? byLocal(titleInfo, 'author').map(a => {
+    const parts = ['first-name', 'middle-name', 'last-name'].map(n => (byLocal(a, n)[0]?.textContent || '').trim()).filter(Boolean);
+    return parts.join(' ');
+  }).filter(Boolean).join('、') : '';
+  const chapters = [];
+  for (const body of byLocal(doc, 'body')) {
+    if (body.getAttribute('name') === 'notes') continue;
+    const sections = Array.from(body.children).filter(el => el.localName === 'section');
+    const walkSection = (section, depth) => {
+      const blocks = [];
+      for (const child of section.children) {
+        if (child.localName === 'title') {
+          const text = (child.textContent || '').replace(/\s+/g, ' ').trim();
+          if (text) blocks.push({ text, level: Math.min(depth + 1, 6) });
+        } else if (child.localName === 'p' || child.localName === 'subtitle' || child.localName === 'text-author') {
+          const text = (child.textContent || '').replace(/\s+/g, ' ').trim();
+          if (text) blocks.push({ text, level: child.localName === 'subtitle' ? Math.min(depth + 2, 6) : 0 });
+        } else if (child.localName === 'epigraph' || child.localName === 'cite') {
+          for (const p of byLocal(child, 'p')) {
+            const text = (p.textContent || '').replace(/\s+/g, ' ').trim();
+            if (text) blocks.push({ text, level: 0 });
+          }
+        }
+      }
+      if (blocks.length) chapters.push({ blocks });
+      for (const child of section.children) {
+        if (child.localName === 'section') walkSection(child, depth + 1);
+      }
+    };
+    if (sections.length) sections.forEach(s => walkSection(s, 0));
+    else {
+      const blocks = byLocal(body, 'p').map(p => ({ text: (p.textContent || '').replace(/\s+/g, ' ').trim(), level: 0 })).filter(b => b.text);
+      if (blocks.length) chapters.push({ blocks });
+    }
+  }
+  if (!chapters.length) throw new Error('这本 FB2 没有提取到正文');
+  return { title, author, chapters };
+}
+
 export async function extractMobiBook(file) {
   const { MOBI } = await import('../vendor/foliate-mobi.js');
   let book;
@@ -293,7 +340,7 @@ export async function convEbook(file, target) {
   }
 
   if (ext === 'pdf') {
-    if (target === 'epub' || target === 'txt' || target === 'html') {
+    if (target === 'epub' || target === 'txt' || target === 'html' || target === 'docx') {
       const pagesText = await extractPdfPagesText(file);
       if (!pagesText.length) throw new Error('这个 PDF 没有可提取的文字层（可能是扫描版），无法转换');
       if (target === 'txt') return new Blob([pagesText.join('\n\n')], { type: 'text/plain;charset=utf-8' });
@@ -301,8 +348,25 @@ export async function convEbook(file, target) {
         const body = pagesText.map(p => '<p>' + escapeHtml(p).replace(/\n/g, '<br/>') + '</p>').join('\n');
         return new Blob(['<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + escapeHtml(file.name) + '</title><style>body{font-family:sans-serif;max-width:800px;margin:40px auto;line-height:1.8;color:#333}</style></head><body>' + body + '</body></html>'], { type: 'text/html;charset=utf-8' });
       }
+      if (target === 'docx') {
+        return blocksToDocxBlob([{ blocks: pagesText.flatMap(p => p.split('\n').map(text => ({ text: text.trim(), level: 0 })).filter(b => b.text)) }], baseTitle, '');
+      }
       return pdfTextToEpubBlob(pagesText, baseTitle);
     }
+  }
+
+  if (ext === 'fb2') {
+    const book = await extractFb2Book(file);
+    const title = book.title || baseTitle;
+    if (target === 'txt') {
+      const head = title + (book.author ? '\n' + book.author : '');
+      const text = book.chapters.map(ch => ch.blocks.map(b => b.text).join('\n\n')).join('\n\n');
+      return new Blob([head + '\n\n' + text], { type: 'text/plain;charset=utf-8' });
+    }
+    if (target === 'html') return chaptersToHtmlBlob(book.chapters, title, book.author);
+    if (target === 'epub') return chaptersToEpubBlob(book.chapters, title, book.author);
+    if (target === 'docx') return blocksToDocxBlob(book.chapters, title, book.author);
+    if (target === 'pdf') return paragraphsToPdfBlob(book.chapters.flatMap(ch => ch.blocks.map(b => b.text)), title);
   }
 
   if (['mobi', 'azw3'].includes(ext)) {

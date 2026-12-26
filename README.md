@@ -1,7 +1,7 @@
 # 🌳 Banyanbaum
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-blue)](https://zilo1002.github.io/Banyanbaum/)
-[![Version](https://img.shields.io/badge/Version-1.5.6-green)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.7-green)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Beta-orange)](#readme-version-history)
 
@@ -221,6 +221,10 @@ Banyanbaum/
 <a id="readme-version-history"></a>
 
 ## 📜 版本历史
+
+### [1.5.7] - 2026-12-26
+
+- FormatHub 全面体检完善：文档 TXT/MD/HTML 互转改真转换（MD 渲染 HTML、HTML 抽文本/转 MD，不再改扩展名充数），HTML 文件可直接选入；TXT/MD/HTML/DOCX 转 PDF 改中文字体排版分页（以前中文乱码、长文档截图被裁）；表格补转 Markdown/TXT/ODS，多工作表 JSON/HTML 不再只留第一张；图片旋转不再拉变形，SVG 可缩放，补 BMP/AVIF 互转且不支持的格式明确报错不给假文件；数据 XML 属性与混合文本保留、非法标签名清洗，TOML 支持内联表/点分键/跨行数组/行尾注释且序列化顺序正确；PDF 水印逐页尺寸居中对齐，加密 PDF 给人话报错；电子书补 FB2 输入与 PDF 转 Word；压缩包补 TAR/TAR.GZ/GZ 解压
 
 ### [1.5.6] - 2026-12-25
 
@@ -506,6 +510,10 @@ Banyanbaum/
 ```
 
 ### Version History
+
+#### [1.5.7] - 2026-12-26
+
+- FormatHub audit and improvements: TXT/MD/HTML now really convert (Markdown renders to HTML, HTML extracts to text/Markdown) instead of renaming; HTML files are selectable; TXT/MD/HTML/DOCX to PDF uses a Chinese font with pagination (was garbled Chinese and clipped screenshot pages); spreadsheets gain Markdown/TXT/ODS targets and multi-sheet JSON/HTML; image rotation no longer distorts, SVG resizes, BMP/AVIF added with honest errors instead of fake files; XML attributes and mixed text are kept and invalid tag names sanitized; TOML handles inline tables, dotted keys, multiline arrays and trailing comments with correct serialization order; PDF watermark centers per page and encrypted PDFs get plain-language errors; FB2 input and PDF to Word added; TAR/TAR.GZ/GZ extraction added
 
 #### [1.5.6] - 2026-12-25
 

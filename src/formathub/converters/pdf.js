@@ -42,10 +42,22 @@ export function parsePageRange(rangeStr, totalPages) {
 /**
  * PDF 拆分
  */
-export async function splitPDF(file, rangeStr) {
+async function loadPdfFriendly(file) {
   const { PDFDocument } = window.PDFLib;
   const ab = await readAB(file);
-  const pdfDoc = await PDFDocument.load(ab);
+  try {
+    return await PDFDocument.load(ab);
+  } catch (e) {
+    if (/encrypt/i.test(String(e && e.message))) {
+      throw new Error('这个 PDF 带密码保护，先用「删除密码」去掉密码再操作');
+    }
+    throw new Error('这个 PDF 打不开，可能已损坏');
+  }
+}
+
+export async function splitPDF(file, rangeStr) {
+  const { PDFDocument } = window.PDFLib;
+  const pdfDoc = await loadPdfFriendly(file);
   const totalPages = pdfDoc.getPageCount();
   const pages = parsePageRange(rangeStr, totalPages);
 
@@ -73,8 +85,7 @@ export async function mergePDF(files, order) {
 
   for (const idx of order) {
     const file = files[idx];
-    const ab = await readAB(file);
-    const pdf = await PDFDocument.load(ab);
+    const pdf = await loadPdfFriendly(file);
     totalPages += pdf.getPageCount();
     const pages = await merged.copyPages(pdf, pdf.getPageIndices());
     for (const page of pages) {
@@ -92,8 +103,7 @@ export async function mergePDF(files, order) {
 export async function watermarkPDF(file, opts) {
   const { PDFDocument, rgb, degrees } = window.PDFLib;
   const { text, fontSize, opacity, position, rotation } = opts;
-  const ab = await readAB(file);
-  const pdfDoc = await PDFDocument.load(ab);
+  const pdfDoc = await loadPdfFriendly(file);
   const pages = pdfDoc.getPages();
 
   if (pages.length === 0) throw new Error('PDF 没有页面');
@@ -105,31 +115,24 @@ export async function watermarkPDF(file, opts) {
   }
   const customFont = await pdfDoc.embedFont(fontBytes);
 
-  const firstPage = pages[0];
-  const pw = firstPage.getWidth();
-  const ph = firstPage.getHeight();
-
-  // 九宫格位置
-  const posMap = {
-    'top-left':     { x: 60, y: ph - 40 },
-    'top-center':   { x: pw / 2, y: ph - 40 },
-    'top-right':    { x: pw - 60, y: ph - 40 },
-    'center-left':  { x: 60, y: ph / 2 },
-    'center':       { x: pw / 2, y: ph / 2 },
-    'center-right': { x: pw - 60, y: ph / 2 },
-    'bottom-left':  { x: 60, y: 40 },
-    'bottom-center':{ x: pw / 2, y: 40 },
-    'bottom-right': { x: pw - 60, y: 40 },
-  };
-
-  const pos = posMap[position] || posMap['center'];
-
+  const size = parseInt(fontSize, 10) || 24;
+  let textWidth = 0;
+  try { textWidth = customFont.widthOfTextAtSize(text, size); } catch { textWidth = text.length * size; }
   for (const page of pages) {
+    const pw = page.getWidth();
+    const ph = page.getHeight();
+    const [vAlign, hAlign] = (position || 'center').split('-');
+    const x = hAlign === 'left' ? 60
+      : hAlign === 'right' ? pw - 60 - textWidth
+      : (pw - textWidth) / 2;
+    const y = vAlign === 'top' ? ph - 40
+      : vAlign === 'bottom' ? 40
+      : ph / 2;
     page.drawText(text, {
       font: customFont,
-      x: pos.x,
-      y: pos.y,
-      size: parseInt(fontSize, 10),
+      x,
+      y,
+      size,
       opacity: parseFloat(opacity),
       rotate: degrees(parseInt(rotation, 10) || 0),
       color: rgb(0.5, 0.5, 0.5),

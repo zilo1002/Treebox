@@ -368,8 +368,8 @@ export const CATEGORIES = {
     borderColor: 'border-blue-500/30',
     textColor: 'text-blue-400',
     dotColor: 'bg-blue-400',
-    accept: '.docx,.txt,.md,.xls,.xlsx,.csv,.ods',
-    exts: ['docx','txt','md','xls','xlsx','csv','ods'],
+    accept: '.docx,.txt,.md,.html,.htm,.xls,.xlsx,.csv,.ods',
+    exts: ['docx','txt','md','html','htm','xls','xlsx','csv','ods'],
     targets: {
       docx: { label: 'Word 文档', labelEn: 'Word Doc', ext: 'docx' },
       txt: { label: '纯文本', labelEn: 'Plain Text', ext: 'txt' },
@@ -378,7 +378,8 @@ export const CATEGORIES = {
       pdf: { label: 'PDF 文档', labelEn: 'PDF', ext: 'pdf' },
       csv: { label: 'CSV 表格', labelEn: 'CSV', ext: 'csv' },
       json: { label: 'JSON 数据', labelEn: 'JSON', ext: 'json' },
-      xlsx: { label: 'Excel 表格', labelEn: 'Excel', ext: 'xlsx' }
+      xlsx: { label: 'Excel 表格', labelEn: 'Excel', ext: 'xlsx' },
+      ods: { label: 'ODS 表格', labelEn: 'ODS', ext: 'ods' }
     }
   },
   image: {
@@ -393,13 +394,15 @@ export const CATEGORIES = {
     borderColor: 'border-purple-500/30',
     textColor: 'text-purple-400',
     dotColor: 'bg-purple-400',
-    accept: '.jpg,.jpeg,.png,.gif,.webp,.svg',
-    exts: ['jpg','jpeg','png','gif','webp','svg'],
+    accept: '.jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.avif',
+    exts: ['jpg','jpeg','png','gif','webp','svg','bmp','avif'],
     targets: {
       png: { label: 'PNG 图片', labelEn: 'PNG', ext: 'png' },
       jpg: { label: 'JPEG 图片', labelEn: 'JPEG', ext: 'jpg' },
       webp: { label: 'WebP 图片', labelEn: 'WebP', ext: 'webp' },
       gif: { label: 'GIF 动图', labelEn: 'GIF', ext: 'gif' },
+      bmp: { label: 'BMP 图片', labelEn: 'BMP', ext: 'bmp' },
+      avif: { label: 'AVIF 图片', labelEn: 'AVIF', ext: 'avif' },
     }
   },
   ebook: {
@@ -414,8 +417,8 @@ export const CATEGORIES = {
     borderColor: 'border-amber-500/30',
     textColor: 'text-amber-400',
     dotColor: 'bg-amber-400',
-    accept: '.epub,.mobi,.azw3,.pdf',
-    exts: ['epub','mobi','azw3','pdf'],
+    accept: '.epub,.mobi,.azw3,.pdf,.fb2',
+    exts: ['epub','mobi','azw3','pdf','fb2'],
     targets: {
       txt: { label: '纯文本', labelEn: 'Plain Text', ext: 'txt' },
       html: { label: 'HTML 网页', labelEn: 'HTML', ext: 'html' },
@@ -468,28 +471,32 @@ export const CATEGORIES = {
 
 export const SUPPORTED_MATRIX = {
   document: {
-    docx:  ['txt','md','html','pdf'],
-    xlsx:  ['csv','json','html','xlsx'],
-    xls:   ['csv','json','html','xlsx'],
-    csv:   ['csv','json','html','xlsx'],
-    ods:   ['csv','json','html','xlsx'],
+    docx:  ['txt','md','html','pdf','docx'],
+    xlsx:  ['csv','json','html','md','txt','xlsx','ods'],
+    xls:   ['csv','json','html','md','txt','xlsx','ods'],
+    csv:   ['csv','json','html','md','txt','xlsx','ods'],
+    ods:   ['csv','json','html','md','txt','xlsx','ods'],
     txt:   ['txt','md','html','pdf','docx'],
     md:    ['txt','md','html','pdf','docx'],
-    html:  ['txt','md','html','docx']
+    html:  ['txt','md','html','pdf','docx'],
+    htm:   ['txt','md','html','pdf','docx']
   },
   image: {
-    jpg:   ['png','jpg','webp','gif'],
-    jpeg:  ['png','jpg','webp','gif'],
-    png:   ['png','jpg','webp','gif'],
-    gif:   ['png','jpg','webp','gif'],
-    webp:  ['png','jpg','webp','gif'],
-    svg:   ['png','jpg','webp']
+    jpg:   ['png','jpg','webp','gif','bmp','avif'],
+    jpeg:  ['png','jpg','webp','gif','bmp','avif'],
+    png:   ['png','jpg','webp','gif','bmp','avif'],
+    gif:   ['png','jpg','webp','gif','bmp','avif'],
+    webp:  ['png','jpg','webp','gif','bmp','avif'],
+    bmp:   ['png','jpg','webp','gif','bmp','avif'],
+    avif:  ['png','jpg','webp','gif','bmp','avif'],
+    svg:   ['png','jpg','webp','gif','bmp','avif']
   },
   ebook: {
     epub:  ['txt','html','pdf','docx'],
     mobi:  ['txt','html','epub','docx','pdf'],
     azw3:  ['txt','html','epub','docx','pdf'],
-    pdf:   ['epub','txt','html']
+    pdf:   ['epub','txt','html','docx'],
+    fb2:   ['txt','html','epub','docx','pdf']
   },
   data: {
     json:  ['json','xml','csv','yaml','toml'],

@@ -98,7 +98,7 @@ function loadScript(url) {
 
 // 按分类加载所需库
 const CAT_LIBS = {
-  document: ['mammoth', 'html2canvas', 'jspdf', 'docx', 'xlsx'],
+  document: ['mammoth', 'html2canvas', 'jspdf', 'docx', 'xlsx', 'pdflib', 'fontkit'], // pdflib+fontkit 给文本转 PDF 写中文
   data:     ['papaparse', 'jsyaml', 'xlsx'],
   ebook:    ['jspdf', 'pdflib', 'fontkit', 'pdfjs', 'jszip', 'docx'], // 电子书转换在主线程做：PDFLib/pdf.js/中文字体、JSZip 解 epub 包、docx 生成 Word
   image:    [], // 纯 Canvas，不需要额外库
@@ -420,17 +420,18 @@ async function renderCategoryPage(catId) {
   const matrixData = {
     document: [
       { from: 'DOCX', to: 'TXT, Markdown, HTML, PDF', icon: '📝' },
-      { from: 'XLSX / XLS / CSV / ODS', to: 'CSV, JSON, HTML, XLSX', icon: '📊' },
-      { from: 'TXT / Markdown', to: 'PDF, HTML, DOCX', icon: '📄' }
+      { from: 'XLSX / XLS / CSV / ODS', to: 'CSV, JSON, HTML, Markdown, TXT, XLSX, ODS', icon: '📊' },
+      { from: 'TXT / Markdown / HTML', to: '互转 + PDF, DOCX', icon: '📄' }
     ],
     image: [
-      { from: 'JPG / JPEG / PNG / GIF / WebP', to: '互转全部格式', icon: '🖼️' },
-      { from: 'SVG 矢量图', to: 'PNG, JPG, WebP', icon: '✏️' }
+      { from: 'JPG / JPEG / PNG / GIF / WebP / BMP / AVIF', to: '互转全部格式', icon: '🖼️' },
+      { from: 'SVG 矢量图', to: 'PNG, JPG, WebP, GIF, BMP, AVIF', icon: '✏️' }
     ],
     ebook: [
       { from: 'EPUB', to: 'TXT, HTML, PDF, Word', icon: '📖' },
       { from: 'MOBI / AZW3', to: 'TXT, HTML, EPUB, Word, PDF（无 DRM）', icon: '📱' },
-      { from: 'PDF', to: 'EPUB, TXT, HTML', icon: '📕' }
+      { from: 'FB2', to: 'TXT, HTML, EPUB, Word, PDF', icon: '📗' },
+      { from: 'PDF', to: 'EPUB, TXT, HTML, Word', icon: '📕' }
     ],
     data: [
       { from: 'JSON / XML / CSV / YAML / YML', to: '互转全部格式', icon: '{ }' }
@@ -481,7 +482,7 @@ async function renderCategoryPage(catId) {
     archiveHtml = '<div class="rounded-2xl bg-slate-800/20 border border-emerald-500/20 p-4 sm:p-5 space-y-3">' +
       '<div>' +
         '<h3 class="text-sm font-semibold text-slate-200">' + (isEn ? 'Compress / Extract' : '压缩 / 解压缩') + '</h3>' +
-        '<p class="text-[11px] text-slate-400 mt-0.5">' + (isEn ? 'Any file type can be packed here, not just data files. Add files, then pack them into a ZIP, or add a ZIP to extract it. Whole folders can be added too; their paths are kept in the ZIP. A single folder packs under its own name; packing several files asks you for a name.' : '这里什么格式都能打包，不只限数据文件。先把文件加进来，再打包成 ZIP；加进来的是 ZIP 也可以直接解压。也可以直接添加整个文件夹，打包后保持原有路径。单个文件夹打包用文件夹名；多个文件打包时会请你起名。') + '</p>' +
+        '<p class="text-[11px] text-slate-400 mt-0.5">' + (isEn ? 'Any file type can be packed here, not just data files. Add files, then pack them into a ZIP, or add a ZIP / TAR / TAR.GZ / GZ to extract it. Whole folders can be added too; their paths are kept in the ZIP. A single folder packs under its own name; packing several files asks you for a name.' : '这里什么格式都能打包，不只限数据文件。先把文件加进来，再打包成 ZIP；加进来的是 ZIP / TAR / TAR.GZ / GZ 也可以直接解压。也可以直接添加整个文件夹，打包后保持原有路径。单个文件夹打包用文件夹名；多个文件打包时会请你起名。') + '</p>' +
       '</div>' +
       '<div id="archiveDropZone" class="group relative border-2 border-dashed border-slate-600 rounded-2xl bg-slate-800/20 p-6 text-center cursor-pointer">' +
         '<input type="file" id="archiveFileInput" multiple accept="*/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">' +
@@ -504,7 +505,7 @@ async function renderCategoryPage(catId) {
       '<p class="text-[10px] text-slate-500 px-1">' + (isEn ? 'Rough guide: text/code ~10–40% of original, images ~90–100%, video/audio ~95–100%, already-compressed files ~100%. Actual size depends on content.' : '参考：文本/代码约原大小 10–40%，图片约 90–100%，视频/音频约 95–100%，已压缩文件约 100%。实际看内容。') + '</p>' +
       '<div class="grid grid-cols-2 gap-2">' +
         '<button id="packArchiveBtn" onclick="window.packArchiveFiles()" class="py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium disabled:opacity-50">' + (isEn ? 'Pack as ZIP' : '打包成 ZIP') + '</button>' +
-        '<button onclick="window.extractArchiveFile()" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-sm font-medium">' + (isEn ? 'Extract ZIP' : '解压 ZIP') + '</button>' +
+        '<button onclick="window.extractArchiveFile()" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-sm font-medium">' + (isEn ? 'Extract archive' : '解压压缩包') + '</button>' +
       '</div>' +
       '<button onclick="window.addArchiveFolder()" class="w-full py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-sm font-medium">' + (isEn ? '📂 Add folder' : '📂 添加文件夹') + '</button>' +
       '<button onclick="window.clearArchiveFiles()" class="w-full py-2 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-400 text-xs font-medium">' + (isEn ? 'Clear list' : '清空列表') + '</button>' +
@@ -1177,11 +1178,11 @@ async function startConvert(catId) {
           // Excel 文档：Worker 处理
           const ab = await readAB(item.file);
           blob = await workerConvert('data', 'convertXLSX', { arrayBuffer: ab, target }, item.id);
-        } else if (['txt', 'md'].includes(ext) && target === 'pdf') {
-          // 文本→PDF：保持主线程（需要 jsPDF）
+        } else if (['txt', 'md', 'html', 'htm'].includes(ext) && target === 'pdf') {
+          // 文本→PDF：主线程用 PDFLib+中文字体（jsPDF 默认字体写不了中文）
           await ensureLibsReady('document');
           blob = await convDoc(item.file, target);
-        } else if (['txt', 'md', 'html'].includes(ext) && target === 'docx') {
+        } else if (['txt', 'md', 'html', 'htm'].includes(ext) && target === 'docx') {
           // 文本→DOCX：需要 docx.js
           await ensureLibsReady('document');
           blob = await convDoc(item.file, target);
@@ -1191,7 +1192,7 @@ async function startConvert(catId) {
         }
       }
       else if (catId === 'ebook') {
-        if (ext === 'pdf' || ['mobi', 'azw3'].includes(ext) || ['pdf', 'epub', 'docx'].includes(target)) {
+        if (ext === 'pdf' || ['mobi', 'azw3', 'fb2'].includes(ext) || ['pdf', 'epub', 'docx'].includes(target)) {
           // MOBI/AZW3 真解析、EPUB/PDF/Word 生成都在主线程做（需要 PDFLib/pdf.js/docx 和中文字体）
           await ensureLibsReady('ebook');
           blob = await convEbook(item.file, target);
@@ -1659,8 +1660,8 @@ window.packArchiveFiles = async function() {
 
 window.extractArchiveFile = async function() {
   const isEn = getLang() === 'en';
-  const zipEntry = archiveFiles.find(e => !e.isDir && /\.zip$/i.test(e.path));
-  if (!zipEntry) { toast('⚠️', isEn ? 'Add a ZIP file first' : '列表里还没有 ZIP，先添加一个 ZIP 文件'); return; }
+  const zipEntry = archiveFiles.find(e => !e.isDir && /\.(zip|tar|tgz|gz)$/i.test(e.path));
+  if (!zipEntry) { toast('⚠️', isEn ? 'Add a ZIP / TAR / TAR.GZ / GZ file first' : '列表里还没有压缩包，先添加一个 ZIP / TAR / TAR.GZ / GZ 文件'); return; }
   const zipFile = zipEntry.file;
   const pwEl = document.getElementById('archivePassword');
   const password = pwEl ? pwEl.value : '';

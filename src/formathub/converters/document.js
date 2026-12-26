@@ -1,4 +1,111 @@
 import { readAB, readText, getExt } from '../utils.js';
+import { paragraphsToPdfBlob } from './ebook.js';
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 轻量 Markdown -> HTML：标题/段落/粗斜体/行内代码/链接/图片/列表/引用/分隔线/代码块
+function mdInline(s) {
+  return escapeHtml(s)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2">')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+}
+export function mdToHtml(md) {
+  const out = [];
+  let inCode = false, listType = null;
+  const closeList = () => { if (listType) { out.push('</' + listType + '>'); listType = null; } };
+  for (const rawLine of String(md).split('\n')) {
+    const line = rawLine.replace(/\r$/, '');
+    if (/^```/.test(line.trim())) {
+      if (inCode) { out.push('</code></pre>'); inCode = false; }
+      else { closeList(); out.push('<pre><code>'); inCode = true; }
+      continue;
+    }
+    if (inCode) { out.push(escapeHtml(line)); continue; }
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+    const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (heading) { closeList(); out.push('<h' + heading[1].length + '>' + mdInline(heading[2].trim()) + '</h' + heading[1].length + '>'); }
+    else if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { closeList(); out.push('<hr>'); }
+    else if (/^>\s?/.test(line)) { closeList(); out.push('<blockquote>' + mdInline(line.replace(/^>\s?/, '')) + '</blockquote>'); }
+    else if (ul || ol) {
+      const type = ul ? 'ul' : 'ol';
+      if (listType !== type) { closeList(); out.push('<' + type + '>'); listType = type; }
+      out.push('<li>' + mdInline((ul || ol)[1]) + '</li>');
+    } else if (!line.trim()) closeList();
+    else { closeList(); out.push('<p>' + mdInline(line.trim()) + '</p>'); }
+  }
+  if (inCode) out.push('</code></pre>');
+  closeList();
+  return out.join('\n');
+}
+
+function htmlDoc(html) {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  div.querySelectorAll('script,style').forEach(el => el.remove());
+  return div;
+}
+export function htmlToText(html) {
+  const div = htmlDoc(html);
+  const blocks = div.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,tr');
+  if (blocks.length) {
+    return Array.from(blocks)
+      .filter(el => !Array.from(blocks).some(o => o !== el && o.contains(el)))
+      .map(el => (el.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
+  }
+  return (div.textContent || '').trim();
+}
+export function htmlToMd(html) {
+  const div = htmlDoc(html);
+  const inline = node => {
+    let s = '';
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) s += child.textContent;
+      else if (child.nodeType === 1) {
+        const tag = child.tagName.toLowerCase();
+        if (tag === 'br') s += '\n';
+        else if (tag === 'strong' || tag === 'b') s += '**' + inline(child) + '**';
+        else if (tag === 'em' || tag === 'i') s += '*' + inline(child) + '*';
+        else if (tag === 'code') s += '`' + child.textContent + '`';
+        else if (tag === 'a') s += '[' + inline(child) + '](' + (child.getAttribute('href') || '') + ')';
+        else if (tag === 'img') s += '![' + (child.getAttribute('alt') || '') + '](' + (child.getAttribute('src') || '') + ')';
+        else s += inline(child);
+      }
+    }
+    return s;
+  };
+  const out = [];
+  const walk = node => {
+    for (const child of node.children) {
+      const tag = child.tagName.toLowerCase();
+      if (/^h[1-6]$/.test(tag)) out.push('#'.repeat(Number(tag[1])) + ' ' + inline(child).trim());
+      else if (tag === 'p' || tag === 'div') { const s = inline(child).trim(); if (s) out.push(s); }
+      else if (tag === 'li') out.push('- ' + inline(child).trim());
+      else if (tag === 'blockquote') out.push('> ' + inline(child).trim());
+      else if (tag === 'pre') out.push('```\n' + child.textContent.trim() + '\n```');
+      else if (tag === 'hr') out.push('---');
+      else walk(child);
+    }
+  };
+  walk(div);
+  return out.filter(Boolean).join('\n\n');
+}
+function mdToText(md) {
+  return String(md)
+    .replace(/```[\s\S]*?```/g, m => m.replace(/^```.*$/gm, ''))
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^>\s?/gm, '');
+}
 
 // 只有生成 PDF 的分支才需要 jsPDF：按需取用，库未加载时报明错，
 // 纯文本互转（txt/md/html/docx）不再因为 window.jspdf 未就绪而崩掉。
@@ -27,20 +134,14 @@ export async function convDoc(file, target) {
       return new Blob([html], { type: 'text/html;charset=utf-8' });
     }
     if (target === 'pdf') {
-      const r = await mammoth.convertToHtml({ arrayBuffer: ab });
-      const div = document.createElement('div');
-      div.innerHTML = r.value;
-      div.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;padding:40px;background:#fff;color:#000;font-family:sans-serif;line-height:1.6;';
-      document.body.appendChild(div);
-      const canvas = await html2canvas(div, { scale: 2 });
-      document.body.removeChild(div);
-      const pdf = new (getJsPDF())('p', 'mm', 'a4');
-      const imgData = canvas.toDataURL('image/png');
-      const imgWidth = 210;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
-      return pdf.output('blob');
+      // 以前是整页截图塞进一页 PDF：长文档直接被裁掉，文字也选不中。
+      // 现在抽正文段落用中文字体排版分页（图片/表格样式不带）。
+      const r = await mammoth.extractRawText({ arrayBuffer: ab });
+      const paragraphs = r.value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!paragraphs.length) throw new Error('这个 Word 文档没有提取到正文，无法转成 PDF');
+      return paragraphsToPdfBlob(paragraphs, file.name.replace(/\.[^.]+$/, ''));
     }
+    if (target === 'docx') return file;
   }
 
   if (['xlsx', 'xls', 'csv', 'ods'].includes(ext)) {
@@ -48,45 +149,75 @@ export async function convDoc(file, target) {
     const wb = XLSX.read(ab, { type: 'array' });
     const ws = wb.Sheets[wb.SheetNames[0]];
     if (target === 'csv') {
-      return new Blob([XLSX.utils.sheet_to_csv(ws)], { type: 'text/csv' });
+      return new Blob([XLSX.utils.sheet_to_csv(ws)], { type: 'text/csv;charset=utf-8' });
+    }
+    if (target === 'txt') {
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      return new Blob([rows.map(r => r.map(c => c ?? '').join('\t')).join('\n')], { type: 'text/plain;charset=utf-8' });
+    }
+    if (target === 'md') {
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      if (!rows.length) return new Blob([''], { type: 'text/markdown;charset=utf-8' });
+      const cell = c => String(c ?? '').replace(/\|/g, '\\|').replace(/\n/g, '<br>');
+      const head = rows[0].map(cell);
+      const lines = ['| ' + head.join(' | ') + ' |', '| ' + head.map(() => '---').join(' | ') + ' |'];
+      for (const row of rows.slice(1)) lines.push('| ' + head.map((_, i) => cell(row[i])).join(' | ') + ' |');
+      return new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
     }
     if (target === 'json') {
-      return new Blob([JSON.stringify(XLSX.utils.sheet_to_json(ws), null, 2)], { type: 'application/json' });
+      // 多个工作表时按表名分开，不再只留第一张表悄悄丢掉其余
+      const data = wb.SheetNames.length === 1
+        ? XLSX.utils.sheet_to_json(ws)
+        : Object.fromEntries(wb.SheetNames.map(name => [name, XLSX.utils.sheet_to_json(wb.Sheets[name])]));
+      return new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     }
-    if (target === 'xlsx') {
-      const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-      return new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (target === 'xlsx' || target === 'ods') {
+      const out = XLSX.write(wb, { bookType: target, type: 'array' });
+      const mime = target === 'xlsx'
+        ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        : 'application/vnd.oasis.opendocument.spreadsheet';
+      return new Blob([out], { type: mime });
     }
     if (target === 'html') {
-      const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccc;padding:6px 10px}</style></head><body>' + XLSX.utils.sheet_to_html(ws) + '</body></html>';
-      return new Blob([html], { type: 'text/html' });
+      const sections = wb.SheetNames.map(name =>
+        (wb.SheetNames.length > 1 ? '<h2>' + escapeHtml(name) + '</h2>' : '') + XLSX.utils.sheet_to_html(wb.Sheets[name])).join('\n');
+      const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccc;padding:6px 10px}</style></head><body>' + sections + '</body></html>';
+      return new Blob([html], { type: 'text/html;charset=utf-8' });
     }
   }
 
-  if (['txt', 'md'].includes(ext) && target === 'pdf') {
-    const text = await readText(file);
-    const pdf = new (getJsPDF())();
-    const lines = pdf.splitTextToSize(text, 180);
-    let y = 20;
-    for (const line of lines) {
-      if (y > 280) { pdf.addPage(); y = 20; }
-      pdf.text(line, 15, y);
-      y += 6;
+  if (['txt', 'md', 'html', 'htm'].includes(ext) && target === 'pdf') {
+    // jsPDF 默认字体写不了中文（出来是乱码），改用 PDFLib+中文字体排版
+    const raw = await readText(file);
+    const text = ext === 'md' ? mdToText(raw) : (ext === 'txt' ? raw : htmlToText(raw));
+    const paragraphs = text.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!paragraphs.length) throw new Error('文件里没有可转换的文字');
+    return paragraphsToPdfBlob(paragraphs, file.name.replace(/\.[^.]+$/, ''));
+  }
+
+    if (['txt', 'md', 'html', 'htm'].includes(ext) && ['txt', 'md', 'html'].includes(target)) {
+    const raw = await readText(file);
+    const isHtml = ext === 'html' || ext === 'htm';
+    let out;
+    if (target === 'html') {
+      const body = ext === 'md' ? mdToHtml(raw)
+        : isHtml ? htmlDoc(raw).innerHTML
+        : raw.split(/\n{2,}/).map(p => '<p>' + escapeHtml(p.trim()).replace(/\n/g, '<br>') + '</p>').join('\n');
+      out = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + escapeHtml(file.name) + '</title><style>body{font-family:sans-serif;max-width:800px;margin:40px auto;line-height:1.8;color:#333}</style></head><body>' + body + '</body></html>';
+    } else if (target === 'md') {
+      out = isHtml ? htmlToMd(raw) : raw;
+    } else {
+      out = isHtml ? htmlToText(raw) : (ext === 'md' ? mdToText(raw) : raw);
     }
-    return pdf.output('blob');
+    const mime = target === 'html' ? 'text/html' : (target === 'md' ? 'text/markdown' : 'text/plain');
+    return new Blob([out], { type: mime + ';charset=utf-8' });
   }
 
-    if (['txt', 'md', 'html'].includes(ext) && ['txt', 'md', 'html', 'doc'].includes(target)) {
-    const text = await readText(file);
-    const mime = target === 'html' ? 'text/html' : 'text/plain';
-    return new Blob([text], { type: mime + ';charset=utf-8' });
-  }
-
-    if (['txt', 'md', 'html'].includes(ext) && target === 'docx') {
+    if (['txt', 'md', 'html', 'htm'].includes(ext) && target === 'docx') {
     const text = await readText(file);
     const { Document, Packer, Paragraph, TextRun } = window.docx;
     let paragraphs = [];
-    if (ext === 'html') {
+    if (ext === 'html' || ext === 'htm') {
       // 简单 HTML 解析：把 <p>、<br>、<h1>-<h6> 转为段落
       const div = document.createElement('div');
       div.innerHTML = text;
