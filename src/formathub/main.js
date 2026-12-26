@@ -2098,9 +2098,13 @@ function renderQuarkItems() {
   el.innerHTML = '<div class="rounded-2xl bg-slate-800/20 border border-slate-700/30 p-4 space-y-3">' +
     '<p class="text-xs text-slate-400 truncate">' + crumbs + '</p>' +
     (rows || '<p class="text-xs text-slate-500">这个文件夹是空的</p>') +
-    '<div id="quarkProgress" class="hidden space-y-1.5">' +
-      '<div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="quarkProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width:0%"></div></div>' +
-      '<p id="quarkProgressText" class="text-[10px] text-slate-400"></p>' +
+    '<div id="quarkProgress" class="hidden space-y-2 rounded-xl bg-slate-800/40 border border-slate-700/40 p-3">' +
+      '<div class="flex items-center gap-2">' +
+        '<p id="quarkProgressText" class="flex-1 min-w-0 text-xs text-slate-300 truncate">准备下载…</p>' +
+        '<span id="quarkProgressPct" class="text-sm font-bold text-emerald-400 shrink-0">0%</span>' +
+        '<button id="quarkCancelBtn" onclick="window.quarkCancelDownload()" class="px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-medium shrink-0">取消</button>' +
+      '</div>' +
+      '<div class="h-3 bg-slate-800 rounded-full overflow-hidden"><div id="quarkProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width:0%"></div></div>' +
     '</div>' +
   '</div>';
 }
@@ -2153,6 +2157,11 @@ window.quarkGoLevel = async function(level) {
   }
 };
 
+let quarkAbort = null;
+window.quarkCancelDownload = function() {
+  if (quarkAbort) quarkAbort.abort();
+};
+
 window.quarkDownload = async function(idx) {
   const file = quarkState.items[idx];
   if (!file || file.dir) return;
@@ -2173,22 +2182,42 @@ window.quarkDownload = async function(idx) {
       return;
     }
     if (wrap) wrap.classList.remove('hidden');
+    if (bar) bar.style.width = '0%';
+    const pctEl = document.getElementById('quarkProgressPct');
+    const cancelBtn = document.getElementById('quarkCancelBtn');
+    if (pctEl) pctEl.textContent = '0%';
+    if (cancelBtn) cancelBtn.classList.remove('hidden');
     if (text) text.textContent = '连接下载通道…';
     const dlUrl = await quarkDownloadUrl(url);
+    quarkAbort = new AbortController();
     const blob = await downloadMultiRange(dlUrl, file.size, file.name, (done, total, speed) => {
       const pct = total ? Math.round(done / total * 100) : 0;
       if (bar) bar.style.width = pct + '%';
-      if (text) text.textContent = '下载中 ' + pct + '% · ' + fmtSize(done) + ' / ' + fmtSize(total) + ' · ' + fmtSize(Math.round(speed)) + '/s';
-    });
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (text) text.textContent = '下载中 · ' + fmtSize(done) + ' / ' + fmtSize(total) + ' · ' + fmtSize(Math.round(speed)) + '/s';
+    }, quarkAbort.signal);
     dlBlob(blob, file.name);
     if (text) text.textContent = '下载完成：' + file.name;
+    const pctDone = document.getElementById('quarkProgressPct');
+    if (pctDone) pctDone.textContent = '100%';
     toast('✅', '下载完成');
   } catch (err) {
     const msg = (err && err.message) || '下载失败';
-    toast('❌', msg);
-    if (wrap) wrap.classList.remove('hidden');
-    if (text) text.textContent = '下载失败：' + msg;
+    if (msg === '已取消') {
+      toast('🛑', '已取消下载');
+      if (text) text.textContent = '已取消下载';
+      if (bar) bar.style.width = '0%';
+      const pctEl2 = document.getElementById('quarkProgressPct');
+      if (pctEl2) pctEl2.textContent = '0%';
+    } else {
+      toast('❌', msg);
+      if (wrap) wrap.classList.remove('hidden');
+      if (text) text.textContent = '下载失败：' + msg;
+    }
   } finally {
+    quarkAbort = null;
+    const cancelBtn2 = document.getElementById('quarkCancelBtn');
+    if (cancelBtn2) cancelBtn2.classList.add('hidden');
     if (btn) { btn.disabled = false; btn.textContent = '多线程下载'; }
   }
 };

@@ -100,7 +100,7 @@ export async function quarkDirectUrl(pwdId, stoken, file) {
 
 // 多连接分片下载：CDN 支持 Range 且允许跨域，8 路并行拼回完整文件。
 // 速度取决于 CDN 对单连接的限速策略，多开连接通常能跑满带宽。
-export async function downloadMultiRange(url, size, fileName, onProgress) {
+export async function downloadMultiRange(url, size, fileName, onProgress, signal) {
   const CONNECTIONS = 8;
   const CHUNK = 4 * 1024 * 1024;
   const totalChunks = Math.ceil(size / CHUNK);
@@ -117,12 +117,13 @@ export async function downloadMultiRange(url, size, fileName, onProgress) {
       let lastErr = null;
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const res = await fetch(url, { headers: { Range: `bytes=${start}-${end}` } });
+          const res = await fetch(url, { headers: { Range: `bytes=${start}-${end}` }, signal });
           if (res.status !== 206 && res.status !== 200) throw new Error('HTTP ' + res.status);
           parts[i] = await res.arrayBuffer();
           lastErr = null;
           break;
         } catch (e) {
+          if (signal && signal.aborted) throw new Error('已取消');
           lastErr = e;
           await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
         }
