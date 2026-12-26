@@ -26,11 +26,16 @@ export function useTheme() {
     root.style.setProperty('--bg-raised', bgRaised)
     root.style.setProperty('--bg-strong', bgStrong)
 
-    // 文字色
+    // 文字色：自定义时次级/三级文字（设置里的标签等）也从自定义色派生，全站一致
     const textPrimary = store.textColor || (dark ? '#E9F0E9' : '#25352A')
     root.style.setProperty('--text-primary', textPrimary)
-    root.style.setProperty('--text-secondary', dark ? '#A8B8AA' : '#5A6D5E')
-    root.style.setProperty('--text-tertiary', dark ? '#7D8F80' : '#93A496')
+    if (store.textColor) {
+      root.style.setProperty('--text-secondary', `color-mix(in srgb, ${textPrimary} 72%, transparent)`)
+      root.style.setProperty('--text-tertiary', `color-mix(in srgb, ${textPrimary} 48%, transparent)`)
+    } else {
+      root.style.setProperty('--text-secondary', dark ? '#A8B8AA' : '#5A6D5E')
+      root.style.setProperty('--text-tertiary', dark ? '#7D8F80' : '#93A496')
+    }
     root.style.setProperty('--border', dark ? '#2E3D33' : '#D8E2D6')
     root.style.setProperty('--shadow', dark ? 'rgba(0,0,0,0.4)' : 'rgba(53,107,87,0.10)')
     root.style.setProperty('--meta', dark ? '#5C6E60' : '#B9C8B4')
