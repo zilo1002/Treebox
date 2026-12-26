@@ -2118,7 +2118,10 @@ window.parseQuarkShare = async function() {
     renderQuarkItems();
     toast('✅', '解析成功，共 ' + items.length + ' 项');
   } catch (err) {
-    toast('❌', (err && err.message) || '解析失败');
+    const msg = (err && err.message) || '解析失败';
+    toast('❌', msg);
+    const el = document.getElementById('quarkResult');
+    if (el) el.innerHTML = '<div class="rounded-2xl bg-red-500/5 border border-red-500/20 p-4"><p class="text-xs text-red-400">解析失败：' + escapeHtml(msg) + '</p></div>';
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '解析链接'; }
   }

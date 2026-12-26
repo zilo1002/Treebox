@@ -1,7 +1,11 @@
 // 夸克网盘分享下载：游客身份解析公开分享，不登录、不转存。
 // 三步：取 stoken -> 列目录 -> 取 CDN 直链。API 经自有 Cloudflare
 // Worker 中转（浏览器直连被 CORS 拦），文件本身从夸克 CDN 直下。
-const PROXY = 'https://quark-share-proxy.liuziyi2333.workers.dev';
+// workers.dev 在大陆常被墙，主用 Supabase Edge Function，Worker 作备用
+const PROXIES = [
+  'https://zscufffvgxyjikhqfzar.supabase.co/functions/v1/quark-proxy',
+  'https://quark-share-proxy.liuziyi2333.workers.dev',
+];
 
 export function parseQuarkShare(text) {
   const s = String(text || '');
@@ -14,18 +18,30 @@ export function parseQuarkShare(text) {
 }
 
 async function api(path, { method = 'GET', body, params } = {}) {
-  const url = new URL(PROXY + path);
-  if (params) for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  let res;
-  try {
-    res = await fetch(url.toString(), {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-  } catch {
-    throw new Error('解析服务连不上（网络或代理被拦），稍后再试');
+  let res = null;
+  let lastErr = null;
+  for (const proxy of PROXIES) {
+    const url = new URL(proxy + path);
+    if (params) for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      res = await fetch(url.toString(), {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) break;
+      lastErr = new Error('HTTP ' + res.status);
+      res = null;
+    } catch (e) {
+      lastErr = e;
+      res = null;
+    }
   }
+  if (!res) throw new Error('解析服务连不上（网络或代理被拦），稍后再试');
   const data = await res.json().catch(() => null);
   if (!data) throw new Error('夸克接口返回异常，稍后再试');
   if (data.code !== 0) {
