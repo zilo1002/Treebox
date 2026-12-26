@@ -43,12 +43,11 @@
                 class="color-dot" :style="{ background: c }"
                 :class="{ active: store.accent === c }"
                 @click="store.accent = c"></button>
-              <input
-                v-model="store.accent"
-                type="color"
-                class="color-picker-native"
-                :title="$t('settings.accentColor')"
-              />
+            </div>
+            <div class="custom-color-row accent-custom-row">
+              <span>自定义主题色</span>
+              <span class="accent-hex">{{ store.accent }}</span>
+              <input v-model="store.accent" type="color" />
             </div>
           </div>
 
@@ -390,6 +389,8 @@ onUnmounted(() => {
 }
 .color-dot:hover { transform: scale(1.15); }
 .color-dot.active { border-color: var(--text-primary); }
+.accent-custom-row { margin-top: 10px; }
+.accent-hex { margin-left: auto; font-size: 0.8125rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-transform: uppercase; }
 .color-picker-native {
   width: 28px; height: 28px;
   border: none;
