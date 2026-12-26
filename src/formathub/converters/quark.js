@@ -137,3 +137,15 @@ export async function downloadMultiRange(url, size, fileName, onProgress) {
   await Promise.all(Array.from({ length: Math.min(CONNECTIONS, totalChunks) }, worker));
   return new Blob(parts, { type: 'application/octet-stream' });
 }
+
+// CDN 跨域放行不稳定：先探一下直连，不通就经 Supabase 中转分片下载
+export async function quarkDownloadUrl(directUrl) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(directUrl, { headers: { Range: 'bytes=0-0' }, signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res.status === 206 || res.status === 200) return directUrl;
+  } catch { /* 直连被跨域拦，走中转 */ }
+  return PROXIES[0] + '/download?url=' + encodeURIComponent(directUrl);
+}

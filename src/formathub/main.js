@@ -7,7 +7,7 @@ import { convImage } from './converters/image.js';
 import { convData } from './converters/data.js';
 import { convDoc, mergeDocs } from './converters/document.js';
 import { convArchive } from './converters/archive.js';
-import { parseQuarkShare, quarkShareToken, quarkList, quarkDirectUrl, downloadMultiRange } from './converters/quark.js';
+import { parseQuarkShare, quarkShareToken, quarkList, quarkDirectUrl, downloadMultiRange, quarkDownloadUrl } from './converters/quark.js';
 import { convEbook, mobiPreviewText } from './converters/ebook.js';
 import { splitPDF, mergePDF, watermarkPDF, encryptPDF, decryptPDF } from './converters/pdf.js';
 import { formatJSON } from './converters/format.js';
@@ -2173,7 +2173,9 @@ window.quarkDownload = async function(idx) {
       return;
     }
     if (wrap) wrap.classList.remove('hidden');
-    const blob = await downloadMultiRange(url, file.size, file.name, (done, total, speed) => {
+    if (text) text.textContent = '连接下载通道…';
+    const dlUrl = await quarkDownloadUrl(url);
+    const blob = await downloadMultiRange(dlUrl, file.size, file.name, (done, total, speed) => {
       const pct = total ? Math.round(done / total * 100) : 0;
       if (bar) bar.style.width = pct + '%';
       if (text) text.textContent = '下载中 ' + pct + '% · ' + fmtSize(done) + ' / ' + fmtSize(total) + ' · ' + fmtSize(Math.round(speed)) + '/s';
@@ -2182,9 +2184,10 @@ window.quarkDownload = async function(idx) {
     if (text) text.textContent = '下载完成：' + file.name;
     toast('✅', '下载完成');
   } catch (err) {
-    toast('❌', (err && err.message) || '下载失败');
-    if (text) text.textContent = '';
-    if (wrap) wrap.classList.add('hidden');
+    const msg = (err && err.message) || '下载失败';
+    toast('❌', msg);
+    if (wrap) wrap.classList.remove('hidden');
+    if (text) text.textContent = '下载失败：' + msg;
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '多线程下载'; }
   }
