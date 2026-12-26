@@ -192,6 +192,11 @@ async function applySession(session, { enrich = true } = {}) {
     return null
   }
 
+  // 云端保存的外观（主题色等）广播给 App 恢复，清浏览器后登录即可找回
+  const cloudAppearance = session.user.user_metadata?.appearance
+  if (cloudAppearance && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('banyanbaum:appearance', { detail: cloudAppearance }))
+  }
   // 先用 Auth 用户信息恢复登录态；profiles 表还没建好时，登录本身也不该被拖垮。
   let user = mapUser(session.user)
   saveAuthSession(session.access_token || '', user)
@@ -476,4 +481,14 @@ export async function deleteAccount(password) {
   try { await client.auth.signOut({ scope: 'local' }) } catch { /* 账号已删，统一清本机状态 */ }
   clearAuthSession()
   return { ok: true }
+}
+
+
+/** 把外观设置（主题色/背景色/文字色等）存到账号云端，清浏览器后登录自动恢复。 */
+export async function saveAppearanceToCloud(appearance) {
+  if (!isSupabaseConfigured) return false
+  const { data } = await supabase.auth.getSession()
+  if (!data.session?.user) return false
+  const { error } = await supabase.auth.updateUser({ data: { appearance } })
+  return !error
 }

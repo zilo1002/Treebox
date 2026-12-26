@@ -36,7 +36,7 @@
 </template>
 
 <script setup>
-import { ref, provide } from 'vue'
+import { ref, provide, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAppStore } from './stores/app'
 import { useTheme } from './composables/useTheme'
@@ -49,6 +49,31 @@ import SettingsModal from './components/SettingsModal.vue'
 const store = useAppStore()
 const router = useRouter()
 useTheme()
+
+// 外观云同步：改了主题色等就存账号；登录时把云端外观恢复回来（清浏览器也不丢）
+const APPEARANCE_FIELDS = ['theme', 'accent', 'bgColor', 'textColor', 'navColor', 'cardColor', 'radius', 'fontSize', 'enableGlass', 'reduceMotion', 'grid', 'navGrid']
+let applyingCloud = false
+let saveTimer = null
+watch(APPEARANCE_FIELDS.map(f => () => store[f]), () => {
+  if (applyingCloud) return
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(async () => {
+    const appearance = {}
+    APPEARANCE_FIELDS.forEach(f => { appearance[f] = store[f] })
+    try {
+      const { saveAppearanceToCloud } = await import('./lib/auth.js')
+      await saveAppearanceToCloud(appearance)
+    } catch { /* 未登录/离线时只存本地 */ }
+  }, 1200)
+})
+function onCloudAppearance(e) {
+  const a = e.detail || {}
+  applyingCloud = true
+  APPEARANCE_FIELDS.forEach(f => { if (a[f] !== undefined) store[f] = a[f] })
+  setTimeout(() => { applyingCloud = false }, 50)
+}
+onMounted(() => window.addEventListener('banyanbaum:appearance', onCloudAppearance))
+onUnmounted(() => window.removeEventListener('banyanbaum:appearance', onCloudAppearance))
 
 const showSearch = ref(false)
 provide('showSearch', showSearch)
