@@ -25,51 +25,31 @@
       </div>
     </div>
     <p v-if="sleepLeft" class="hint">{{ sleepLeft }} 后自动停止</p>
-    <p class="hint">声音由浏览器实时合成，可任意组合；锁屏/切后台可能被系统暂停。</p>
+    <p class="hint">雨声、海浪等是真实录音（Blanket 开源项目，CC0/CC BY/公版），白/粉/棕噪音为合成；可任意组合混音。</p>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, computed, onUnmounted } from 'vue'
 
-// recipe: [噪声类型, 滤波类型, 频率, Q, LFO频率, LFO深度, 特殊]
+// 真实录音（Blanket 开源项目收录的 CC0/CC BY/公版录音，经 jsDelivr 加载）
+const CDN = 'https://cdn.jsdelivr.net/gh/rafaelmardojai/blanket@master/data/resources/sounds/'
 const sounds = [
-  { id: 'white', name: '白噪音', icon: '🌫️', r: ['white'] },
-  { id: 'pink', name: '粉噪音', icon: '🌸', r: ['pink'] },
-  { id: 'brown', name: '棕噪音', icon: '🌰', r: ['brown'] },
-  { id: 'rain', name: '雨声', icon: '🌧️', r: ['pink', 'bandpass', 1800, 0.4] },
-  { id: 'rain-window', name: '窗边雨', icon: '🪟', r: ['pink', 'lowpass', 900, 0.5] },
-  { id: 'thunder-rain', name: '雷雨', icon: '⛈️', r: ['brown', 'lowpass', 400, 0.5, 0.05, 150] },
-  { id: 'ocean', name: '海浪', icon: '🌊', r: ['brown', 'lowpass', 500, 0.5, 0.08, 200, 'gainlfo'] },
-  { id: 'stream', name: '溪流', icon: '🏞️', r: ['pink', 'bandpass', 900, 0.8, 0.3, 300] },
-  { id: 'waterfall', name: '瀑布', icon: '💦', r: ['white', 'lowpass', 2500, 0.4] },
-  { id: 'wind', name: '风声', icon: '🍃', r: ['pink', 'bandpass', 400, 0.6, 0.05, 220] },
-  { id: 'forest-wind', name: '林间风', icon: '🌲', r: ['pink', 'bandpass', 700, 1.2, 0.07, 350] },
-  { id: 'campfire', name: '篝火', icon: '🔥', r: ['brown', 'lowpass', 600, 0.5, 0, 0, 'crackle'] },
-  { id: 'fan', name: '电风扇', icon: '🌀', r: ['pink', 'lowpass', 700, 0.5, 0.9, 60] },
-  { id: 'ac', name: '空调声', icon: '❄️', r: ['white', 'lowpass', 450, 0.5] },
-  { id: 'airplane', name: '飞机舱', icon: '✈️', r: ['brown', 'lowpass', 350, 0.5] },
-  { id: 'train', name: '火车', icon: '🚂', r: ['brown', 'bandpass', 300, 1, 1.6, 80] },
-  { id: 'cafe', name: '咖啡馆', icon: '☕', r: ['pink', 'bandpass', 600, 0.5, 0.15, 150] },
-  { id: 'library', name: '图书馆', icon: '📚', r: ['pink', 'lowpass', 350, 0.5] },
-  { id: 'keyboard', name: '键盘声', icon: '⌨️', r: ['white', 'highpass', 3000, 0.5, 0, 0, 'ticks'] },
-  { id: 'clock', name: '钟表滴答', icon: '🕰️', r: ['white', 'bandpass', 2000, 8, 0, 0, 'tick1'] },
-  { id: 'cat-purr', name: '猫呼噜', icon: '🐱', r: ['brown', 'lowpass', 180, 1, 25, 60] },
-  { id: 'crickets', name: '虫鸣', icon: '🦗', r: ['white', 'bandpass', 4500, 12, 13, 400] },
-  { id: 'birds', name: '清晨鸟鸣', icon: '🐦', r: ['white', 'bandpass', 3200, 10, 0.4, 900] },
-  { id: 'night', name: '夏夜', icon: '🌙', r: ['pink', 'bandpass', 3800, 6, 9, 500] },
-  { id: 'snow-walk', name: '雪地脚步', icon: '❄️', r: ['white', 'bandpass', 1200, 1, 0, 0, 'steps'] },
-  { id: 'shower', name: '淋浴', icon: '🚿', r: ['white', 'bandpass', 3000, 0.4] },
-  { id: 'fountain', name: '喷泉', icon: '⛲', r: ['pink', 'bandpass', 1400, 0.6, 0.5, 400] },
-  { id: 'lake', name: '湖畔', icon: '🦢', r: ['pink', 'lowpass', 800, 0.5, 0.1, 200, 'gainlfo'] },
-  { id: 'mountain', name: '山间', icon: '⛰️', r: ['pink', 'bandpass', 500, 0.8, 0.04, 260] },
-  { id: 'desert-wind', name: '沙漠风', icon: '🏜️', r: ['pink', 'bandpass', 300, 0.5, 0.03, 140] },
-  { id: 'subway', name: '地铁', icon: '🚇', r: ['brown', 'bandpass', 250, 1, 0.5, 60] },
-  { id: 'office', name: '办公室', icon: '💼', r: ['pink', 'lowpass', 500, 0.5, 0.2, 100] },
-  { id: 'rain-roof', name: '铁皮屋雨', icon: '🏠', r: ['white', 'bandpass', 2600, 0.7] },
-  { id: 'bamboo', name: '竹林', icon: '🎋', r: ['pink', 'bandpass', 1100, 2, 0.12, 500] },
-  { id: 'fireplace', name: '壁炉', icon: '🪵', r: ['brown', 'lowpass', 500, 0.5, 0, 0, 'crackle'] },
-  { id: 'womb', name: '子宫声', icon: '👶', r: ['brown', 'lowpass', 220, 1, 1.1, 40, 'gainlfo'] },
+  { id: 'rain', name: '雨声', icon: '🌧️', file: 'rain.ogg' },
+  { id: 'storm', name: '雷雨', icon: '⛈️', file: 'storm.ogg' },
+  { id: 'waves', name: '海浪', icon: '🌊', file: 'waves.ogg' },
+  { id: 'stream', name: '溪流', icon: '🏞️', file: 'stream.ogg' },
+  { id: 'wind', name: '风声', icon: '🍃', file: 'wind.ogg' },
+  { id: 'fireplace', name: '壁炉篝火', icon: '🔥', file: 'fireplace.ogg' },
+  { id: 'birds', name: '鸟鸣', icon: '🐦', file: 'birds.ogg' },
+  { id: 'summer-night', name: '夏夜虫鸣', icon: '🦗', file: 'summer-night.ogg' },
+  { id: 'coffee-shop', name: '咖啡馆', icon: '☕', file: 'coffee-shop.ogg' },
+  { id: 'city', name: '城市夜晚', icon: '🌃', file: 'city.ogg' },
+  { id: 'train', name: '火车', icon: '🚂', file: 'train.ogg' },
+  { id: 'boat', name: '船上', icon: '⛵', file: 'boat.ogg' },
+  { id: 'white', name: '白噪音', icon: '🌫️', synth: 'white' },
+  { id: 'pink', name: '粉噪音', icon: '🌸', synth: 'pink' },
+  { id: 'brown', name: '棕噪音', icon: '🌰', synth: 'brown' },
 ]
 
 const active = reactive({})
@@ -109,64 +89,26 @@ function noiseBuffer(type) {
 }
 
 function build(s) {
-  const [type, fType, freq, q, lfoHz, lfoDepth, special] = s.r
+  if (s.file) {
+    const audio = new Audio(CDN + s.file)
+    audio.loop = true
+    audio.volume = (vols[s.id] / 100) * (masterVol.value / 100)
+    audio.play()
+    return { audio, gain: null, nodes: [] }
+  }
+  ensureCtx()
   const nodes = []
   const gain = ctx.createGain()
   gain.gain.value = vols[s.id] / 100
   gain.connect(master)
   nodes.push(gain)
-
   const src = ctx.createBufferSource()
-  src.buffer = noiseBuffer(type)
+  src.buffer = noiseBuffer(s.synth)
   src.loop = true
-  nodes.push(src)
-
-  let head = src
-  if (fType) {
-    const f = ctx.createBiquadFilter()
-    f.type = fType; f.frequency.value = freq; f.Q.value = q || 0.5
-    src.connect(f); head = f; nodes.push(f)
-    if (lfoHz && special !== 'gainlfo') {
-      const lfo = ctx.createOscillator(); lfo.frequency.value = lfoHz
-      const lg = ctx.createGain(); lg.gain.value = lfoDepth || 100
-      lfo.connect(lg); lg.connect(f.frequency); lfo.start()
-      nodes.push(lfo, lg)
-    }
-  }
-  if (special === 'gainlfo') {
-    const g = ctx.createGain(); g.gain.value = 0.65
-    const lfo = ctx.createOscillator(); lfo.frequency.value = lfoHz || 0.08
-    const lg = ctx.createGain(); lg.gain.value = 0.35
-    lfo.connect(lg); lg.connect(g.gain); lfo.start()
-    head.connect(g); g.connect(gain)
-    nodes.push(g, lfo, lg)
-  } else {
-    head.connect(gain)
-  }
+  src.connect(gain)
   src.start()
-
-  // 特殊节奏层：噼啪 / 滴答 / 脚步，用定时短脉冲叠加
-  if (special === 'crackle' || special === 'ticks' || special === 'tick1' || special === 'steps') {
-    const interval = special === 'tick1' ? 1000 : special === 'steps' ? 650 : 90
-    const t = setInterval(() => {
-      if (special === 'crackle' && Math.random() > 0.35) return
-      if (special === 'ticks' && Math.random() > 0.5) return
-      const o = ctx.createBufferSource()
-      o.buffer = noiseBuffer('white')
-      const f = ctx.createBiquadFilter()
-      f.type = 'bandpass'
-      f.frequency.value = special === 'steps' ? 500 : 1800 + Math.random() * 1500
-      f.Q.value = 2
-      const g = ctx.createGain()
-      const now = ctx.currentTime
-      g.gain.setValueAtTime(special === 'steps' ? 0.5 : 0.18, now)
-      g.gain.exponentialRampToValueAtTime(0.001, now + (special === 'steps' ? 0.18 : 0.04))
-      o.connect(f); f.connect(g); g.connect(gain)
-      o.start(now, Math.random() * 2, 0.25)
-    }, interval)
-    nodes.push({ stop: () => clearInterval(t), disconnect: () => {} })
-  }
-  return { nodes, gain }
+  nodes.push(src)
+  return { audio: null, gain, nodes }
 }
 
 function ensureCtx() {
@@ -180,7 +122,6 @@ function ensureCtx() {
 }
 
 function toggle(id) {
-  ensureCtx()
   if (active[id]) {
     stopOne(id)
   } else {
@@ -192,6 +133,7 @@ function toggle(id) {
 }
 function stopOne(id) {
   const c = chains[id]
+  if (c && c.audio) { c.audio.pause(); c.audio.src = '' }
   if (c) for (const n of c.nodes) { try { n.stop && n.stop() } catch {} try { n.disconnect() } catch {} }
   delete chains[id]
   active[id] = false
@@ -202,10 +144,14 @@ function stopAll() {
   clearTimeout(sleepTimer); clearInterval(sleepTick)
 }
 function applyVol(id) {
-  if (chains[id]) chains[id].gain.gain.value = vols[id] / 100
+  const c = chains[id]
+  if (!c) return
+  if (c.audio) c.audio.volume = (vols[id] / 100) * (masterVol.value / 100)
+  if (c.gain) c.gain.gain.value = vols[id] / 100
 }
 function applyMaster() {
   if (master) master.gain.value = (masterVol.value / 100) * 0.9
+  Object.keys(chains).forEach(applyVol)
 }
 function setSleep(m) {
   sleepMin.value = m
