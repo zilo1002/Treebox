@@ -7,6 +7,7 @@ import { convImage } from './converters/image.js';
 import { convData } from './converters/data.js';
 import { convDoc, mergeDocs } from './converters/document.js';
 import { convArchive } from './converters/archive.js';
+import { parseQuarkShare, quarkShareToken, quarkList, quarkDirectUrl, downloadMultiRange } from './converters/quark.js';
 import { convEbook, mobiPreviewText } from './converters/ebook.js';
 import { splitPDF, mergePDF, watermarkPDF, encryptPDF, decryptPDF } from './converters/pdf.js';
 import { formatJSON } from './converters/format.js';
@@ -151,6 +152,9 @@ function render() {
   if (view === 'github') {
     currentCat = null;
     renderGitHubPage();
+  } else if (view === 'quark') {
+    currentCat = null;
+    renderQuarkPage();
   } else if (CATEGORIES[view]) {
     currentCat = view;
     mergeMode = false;
@@ -2044,6 +2048,144 @@ async function packFilesToZip(items, zipName) {
   dlBlob(blob, zipName);
 }
 
+
+/* ============================================================
+   夸克网盘下载页面：粘贴分享链接，免登录免转存解析直链，
+   多连接分片下载。不用跳夸克 App，也不用先转存占空间。
+   ============================================================ */
+let quarkState = null; // { pwdId, stoken, title, stack: [{fid, name, token}], items: [] }
+
+function renderQuarkPage() {
+  app.innerHTML = '<div class="min-h-screen bg-slate-950 view-enter">' +
+    '<header class="border-b border-slate-800 glass sticky top-0 z-50">' +
+      '<div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center gap-3">' +
+        '<div class="flex items-center gap-2.5">' +
+          '<span class="text-2xl">⬇️</span>' +
+          '<div><h1 class="text-base font-bold leading-none">夸克网盘下载</h1><p class="text-[10px] text-slate-400 mt-0.5">免登录 · 免转存 · 多连接下载</p></div>' +
+        '</div>' +
+      '</div>' +
+    '</header>' +
+    '<main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4 w-full">' +
+      '<div class="rounded-2xl bg-slate-800/20 border border-slate-700/30 p-4 sm:p-6 space-y-3">' +
+        '<label class="text-xs sm:text-sm font-medium text-slate-300">分享链接（带提取码的整段粘贴也行）</label>' +
+        '<textarea id="quarkInput" rows="3" placeholder="https://pan.quark.cn/s/xxxxxx 提取码：xxxx" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-200 focus:border-emerald-500 focus:outline-none placeholder-slate-500"></textarea>' +
+        '<button id="quarkParseBtn" onclick="window.parseQuarkShare()" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98] disabled:opacity-50 text-sm sm:text-base">解析链接</button>' +
+        '<p class="text-[10px] text-slate-500 leading-relaxed">不用登录夸克账号，不用转存占空间。解析出文件后点「多线程下载」，8 路并行从夸克 CDN 拉，速度取决于你的带宽和 CDN 节点。直链有时效，解析完尽快下。只下载你有权获取的内容。</p>' +
+      '</div>' +
+      '<div id="quarkResult"></div>' +
+    '</main>' +
+  '</div>';
+}
+
+function renderQuarkItems() {
+  const el = document.getElementById('quarkResult');
+  if (!el || !quarkState) return;
+  const crumbs = quarkState.stack.map((s, i) =>
+    '<button onclick="window.quarkGoLevel(' + i + ')" class="text-emerald-400 hover:underline">' + escapeHtml(s.name) + '</button>'
+  ).join(' <span class="text-slate-600">/</span> ');
+  const rows = quarkState.items.map((f, i) =>
+    '<div class="flex items-center gap-2 p-3 rounded-xl bg-slate-800/30 border border-slate-700/30">' +
+      '<span class="text-base shrink-0">' + (f.dir ? '📁' : '📄') + '</span>' +
+      '<div class="flex-1 min-w-0">' +
+        '<p class="text-xs text-slate-200 truncate">' + escapeHtml(f.name) + '</p>' +
+        '<p class="text-[10px] text-slate-500">' + (f.dir ? '文件夹' : fmtSize(f.size)) + '</p>' +
+      '</div>' +
+      (f.dir
+        ? '<button onclick="window.quarkOpenFolder(' + i + ')" class="px-3 py-1.5 rounded-lg bg-slate-700 text-slate-200 text-xs font-medium shrink-0">打开</button>'
+        : '<button id="quarkDl' + i + '" onclick="window.quarkDownload(' + i + ')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-medium shrink-0">多线程下载</button>') +
+    '</div>'
+  ).join('');
+  el.innerHTML = '<div class="rounded-2xl bg-slate-800/20 border border-slate-700/30 p-4 space-y-3">' +
+    '<p class="text-xs text-slate-400 truncate">' + crumbs + '</p>' +
+    (rows || '<p class="text-xs text-slate-500">这个文件夹是空的</p>') +
+    '<div id="quarkProgress" class="hidden space-y-1.5">' +
+      '<div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="quarkProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width:0%"></div></div>' +
+      '<p id="quarkProgressText" class="text-[10px] text-slate-400"></p>' +
+    '</div>' +
+  '</div>';
+}
+
+window.parseQuarkShare = async function() {
+  const input = document.getElementById('quarkInput');
+  const btn = document.getElementById('quarkParseBtn');
+  const parsed = parseQuarkShare(input ? input.value : '');
+  if (!parsed) { toast('⚠️', '没认出夸克分享链接，粘贴 pan.quark.cn/s/ 开头的那种'); return; }
+  if (btn) { btn.disabled = true; btn.textContent = '解析中…'; }
+  try {
+    const { stoken, title } = await quarkShareToken(parsed.pwdId, parsed.passcode);
+    const items = await quarkList(parsed.pwdId, stoken);
+    quarkState = { pwdId: parsed.pwdId, stoken, stack: [{ fid: '0', name: title || '分享文件', token: '' }], items };
+    renderQuarkItems();
+    toast('✅', '解析成功，共 ' + items.length + ' 项');
+  } catch (err) {
+    toast('❌', (err && err.message) || '解析失败');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '解析链接'; }
+  }
+};
+
+window.quarkOpenFolder = async function(idx) {
+  const folder = quarkState.items[idx];
+  if (!folder || !folder.dir) return;
+  try {
+    const items = await quarkList(quarkState.pwdId, quarkState.stoken, folder.fid, folder.shareFidToken);
+    quarkState.stack.push({ fid: folder.fid, name: folder.name, token: folder.shareFidToken });
+    quarkState.items = items;
+    renderQuarkItems();
+  } catch (err) {
+    toast('❌', (err && err.message) || '打开文件夹失败');
+  }
+};
+
+window.quarkGoLevel = async function(level) {
+  if (!quarkState || level >= quarkState.stack.length - 1) return;
+  const target = quarkState.stack[level];
+  try {
+    const items = await quarkList(quarkState.pwdId, quarkState.stoken, target.fid, target.token);
+    quarkState.stack = quarkState.stack.slice(0, level + 1);
+    quarkState.items = items;
+    renderQuarkItems();
+  } catch (err) {
+    toast('❌', (err && err.message) || '返回失败');
+  }
+};
+
+window.quarkDownload = async function(idx) {
+  const file = quarkState.items[idx];
+  if (!file || file.dir) return;
+  const btn = document.getElementById('quarkDl' + idx);
+  const wrap = document.getElementById('quarkProgress');
+  const bar = document.getElementById('quarkProgressBar');
+  const text = document.getElementById('quarkProgressText');
+  if (btn) { btn.disabled = true; btn.textContent = '取直链…'; }
+  try {
+    const url = await quarkDirectUrl(quarkState.pwdId, quarkState.stoken, file);
+    if (file.size > 1536 * 1024 * 1024) {
+      // 太大文件拼 Blob 会爆内存：交给浏览器原生下载（单连接）
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('⬇️', '文件较大，已交给浏览器下载');
+      return;
+    }
+    if (wrap) wrap.classList.remove('hidden');
+    const blob = await downloadMultiRange(url, file.size, file.name, (done, total, speed) => {
+      const pct = total ? Math.round(done / total * 100) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (text) text.textContent = '下载中 ' + pct + '% · ' + fmtSize(done) + ' / ' + fmtSize(total) + ' · ' + fmtSize(Math.round(speed)) + '/s';
+    });
+    dlBlob(blob, file.name);
+    if (text) text.textContent = '下载完成：' + file.name;
+    toast('✅', '下载完成');
+  } catch (err) {
+    toast('❌', (err && err.message) || '下载失败');
+    if (text) text.textContent = '';
+    if (wrap) wrap.classList.add('hidden');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '多线程下载'; }
+  }
+};
 
 /* ============================================================
    GitHub 下载页面

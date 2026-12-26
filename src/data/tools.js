@@ -56,6 +56,7 @@
       { id: 'fh-data', name: '数据与压缩包', icon: '💾', type: 'formathub', view: 'data', desc: '数据互转 + 任意文件压缩解压' },
       { id: 'fh-pdf', name: 'PDF 工具箱', icon: '📕', type: 'formathub', view: 'pdf', desc: '拆分/合并/水印/加解密' },
       { id: 'fh-github', name: 'GitHub 下载', icon: '🐙', type: 'formathub', view: 'github', desc: 'GitHub/Gitee 文件下载' },
+      { id: 'fh-quark', name: '夸克网盘下载', icon: '⬇️', type: 'formathub', view: 'quark', desc: '分享链接免登录免转存多线程下载' },
     ]
   },
   {
