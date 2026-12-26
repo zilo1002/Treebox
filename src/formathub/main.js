@@ -2175,6 +2175,16 @@ window.quarkDownload = async function(idx) {
     if (wrap) wrap.classList.remove('hidden');
     if (text) text.textContent = '连接下载通道…';
     const dlUrl = await quarkDownloadUrl(url);
+    if (!dlUrl) {
+      // CDN 不放行跨域：交给浏览器原生下载（单连接，不经中转）
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      if (text) text.textContent = '这个文件夸克不放行多线程，已交给浏览器原生下载（单连接，速度看夸克限速）';
+      toast('⬇️', '已交给浏览器下载');
+      return;
+    }
     const blob = await downloadMultiRange(dlUrl, file.size, file.name, (done, total, speed) => {
       const pct = total ? Math.round(done / total * 100) : 0;
       if (bar) bar.style.width = pct + '%';

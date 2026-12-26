@@ -138,7 +138,8 @@ export async function downloadMultiRange(url, size, fileName, onProgress) {
   return new Blob(parts, { type: 'application/octet-stream' });
 }
 
-// CDN 跨域放行不稳定：先探一下直连，不通就经 Supabase 中转分片下载
+// 直连探活：CDN 跨域放行不稳定，被拦时返回 null，页面改走浏览器原生下载
+// （不经任何中转，不吃免费额度）
 export async function quarkDownloadUrl(directUrl) {
   try {
     const ctrl = new AbortController();
@@ -146,6 +147,6 @@ export async function quarkDownloadUrl(directUrl) {
     const res = await fetch(directUrl, { headers: { Range: 'bytes=0-0' }, signal: ctrl.signal });
     clearTimeout(timer);
     if (res.status === 206 || res.status === 200) return directUrl;
-  } catch { /* 直连被跨域拦，走中转 */ }
-  return PROXIES[0] + '/download?url=' + encodeURIComponent(directUrl);
+  } catch { /* 直连被跨域拦 */ }
+  return null;
 }
