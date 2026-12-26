@@ -37,46 +37,48 @@
           <button class="shortcut" @click="go('/all')"><span class="shortcut-icon">🧰</span><span>{{ $t('settings.shortcutAll') }}</span></button>
           <button class="shortcut" @click="go('/cat/dailynews')"><span class="shortcut-icon">🗞️</span><span>{{ $t('settings.shortcutNews') }}</span></button>
         </div>
-        <section class="account-card">
-          <div class="section-head">
-            <div class="section-title">{{ $t('settings.profileTitle') }}</div>
-            <span class="complete-label">{{ $t('settings.profileComplete', { percent: profileCompletion }) }}</span>
-          </div>
-          <div class="complete-track"><div class="complete-fill" :style="{ width: profileCompletion + '%' }"></div></div>
-
-          <label class="field-label">{{ $t('settings.displayName') }}</label>
-          <input v-model.trim="profileForm.displayName" class="account-input" :placeholder="$t('settings.displayNamePlaceholder')" maxlength="30" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
-          <label class="field-label">{{ $t('settings.quickAvatar') }}</label>
-          <div class="choice-row">
-            <button v-for="emoji in avatarChoices" :key="emoji" class="emoji-choice" :class="{ active: profileForm.avatarEmoji === emoji }" @click="profileForm.avatarEmoji = emoji; profileForm.avatarUrl = ''; profileEditing = true">{{ emoji }}</button>
-          </div>
-          <label class="field-label">{{ $t('settings.avatarEmoji') }}</label>
-          <input v-model.trim="profileForm.avatarEmoji" class="account-input" :placeholder="$t('settings.avatarEmojiPlaceholder')" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
-          <div class="account-actions upload-row">
-            <button class="account-btn" :disabled="accountBusy" @click="avatarInput?.click()">{{ $t('settings.uploadAvatar') }}</button>
-            <button v-if="profileForm.avatarUrl" class="account-btn" :disabled="accountBusy" @click="removeAvatar">{{ $t('settings.removeAvatar') }}</button>
-            <input ref="avatarInput" type="file" accept="image/*" class="hidden-file" @change="onAvatarFile" />
-          </div>
-          <p class="account-hint">{{ $t('settings.avatarUploadHint') }}</p>
-          <label class="field-label">{{ $t('settings.avatarColor') }}</label>
-          <div class="choice-row">
-            <button v-for="color in colorChoices" :key="color" class="color-choice" :class="{ active: profileForm.avatarColor === color }" :style="{ background: color }" :aria-label="color" @click="profileForm.avatarColor = color; profileEditing = true"></button>
-            <input v-model="profileForm.avatarColor" type="color" class="color-input" :aria-label="$t('settings.avatarColor')" @input="profileEditing = true" />
-          </div>
-          <div class="account-actions">
-            <button class="account-btn primary-btn" :disabled="accountBusy || !profileDirty" @click="saveProfile">{{ $t('settings.saveProfile') }}</button>
-            <span class="save-state">{{ profileDirty ? $t('settings.profileUnsaved') : $t('settings.noChanges') }}</span>
-          </div>
-
-          <div class="info-list">
-            <div class="info-row"><span>{{ $t('settings.emailLabel') }}</span><strong>{{ authUser.email }}</strong></div>
-            <div class="info-row"><span>{{ $t('settings.registeredAt') }}</span><strong>{{ fmtDate(authUser.createdAt) }}</strong></div>
-          </div>
-        </section>
-
         <section class="account-card account-info">
           <div class="section-title">{{ $t('settings.accountInfo') }}</div>
           <div class="menu-list">
+            <button class="menu-row" @click="toggleSection('profile')">
+              <span class="menu-icon">👤</span>
+              <span class="menu-label">{{ $t('settings.profileTitle') }}</span>
+              <span class="menu-meta">{{ $t('settings.profileComplete', { percent: profileCompletion }) }}</span>
+              <span class="menu-chevron" :class="{ open: openSection === 'profile' }">›</span>
+            </button>
+            <div v-if="openSection === 'profile'" class="menu-panel">
+            <div class="complete-track"><div class="complete-fill" :style="{ width: profileCompletion + '%' }"></div></div>
+
+            <label class="field-label">{{ $t('settings.displayName') }}</label>
+            <input v-model.trim="profileForm.displayName" class="account-input" :placeholder="$t('settings.displayNamePlaceholder')" maxlength="30" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
+            <label class="field-label">{{ $t('settings.quickAvatar') }}</label>
+            <div class="choice-row">
+              <button v-for="emoji in avatarChoices" :key="emoji" class="emoji-choice" :class="{ active: profileForm.avatarEmoji === emoji }" @click="profileForm.avatarEmoji = emoji; profileForm.avatarUrl = ''; profileEditing = true">{{ emoji }}</button>
+            </div>
+            <label class="field-label">{{ $t('settings.avatarEmoji') }}</label>
+            <input v-model.trim="profileForm.avatarEmoji" class="account-input" :placeholder="$t('settings.avatarEmojiPlaceholder')" @focus="profileEditing = true" @input="profileEditing = true" @blur="profileEditing = profileDirty" />
+            <div class="account-actions upload-row">
+              <button class="account-btn" :disabled="accountBusy" @click="avatarInput?.click()">{{ $t('settings.uploadAvatar') }}</button>
+              <button v-if="profileForm.avatarUrl" class="account-btn" :disabled="accountBusy" @click="removeAvatar">{{ $t('settings.removeAvatar') }}</button>
+              <input ref="avatarInput" type="file" accept="image/*" class="hidden-file" @change="onAvatarFile" />
+            </div>
+            <p class="account-hint">{{ $t('settings.avatarUploadHint') }}</p>
+            <label class="field-label">{{ $t('settings.avatarColor') }}</label>
+            <div class="choice-row">
+              <button v-for="color in colorChoices" :key="color" class="color-choice" :class="{ active: profileForm.avatarColor === color }" :style="{ background: color }" :aria-label="color" @click="profileForm.avatarColor = color; profileEditing = true"></button>
+              <input v-model="profileForm.avatarColor" type="color" class="color-input" :aria-label="$t('settings.avatarColor')" @input="profileEditing = true" />
+            </div>
+            <div class="account-actions">
+              <button class="account-btn primary-btn" :disabled="accountBusy || !profileDirty" @click="saveProfile">{{ $t('settings.saveProfile') }}</button>
+              <span class="save-state">{{ profileDirty ? $t('settings.profileUnsaved') : $t('settings.noChanges') }}</span>
+            </div>
+
+            <div class="info-list">
+              <div class="info-row"><span>{{ $t('settings.emailLabel') }}</span><strong>{{ authUser.email }}</strong></div>
+              <div class="info-row"><span>{{ $t('settings.registeredAt') }}</span><strong>{{ fmtDate(authUser.createdAt) }}</strong></div>
+            </div>
+            </div>
+
             <button class="menu-row" @click="toggleSection('sync')">
               <span class="menu-icon">☁️</span>
               <span class="menu-label">{{ $t('settings.syncFavorites') }}</span>
