@@ -71,6 +71,8 @@ export const useAppStore = defineStore('app', () => {
   const textColor = ref(saved?.textColor || '')
   const navColor = ref(saved?.navColor || '')
   const cardColor = ref(saved?.cardColor || '')
+  const splashBgColor = ref(saved?.splashBgColor || '')
+  const splashEnvelopeColor = ref(saved?.splashEnvelopeColor || '')
   const locale = ref(saved?.locale || 'auto')
   const bgAnimation = ref(saved?.bgAnimation || '')
   const fontSize = ref(saved?.fontSize ?? 16)
@@ -147,6 +149,8 @@ export const useAppStore = defineStore('app', () => {
       textColor: textColor.value,
       navColor: navColor.value,
       cardColor: cardColor.value,
+      splashBgColor: splashBgColor.value,
+      splashEnvelopeColor: splashEnvelopeColor.value,
       locale: locale.value,
       bgAnimation: bgAnimation.value,
       fontSize: fontSize.value,
@@ -158,12 +162,12 @@ export const useAppStore = defineStore('app', () => {
 
   watch([
     categories, favorites, theme, accent, grid, navGrid, radius,
-    bgColor, textColor, navColor, cardColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion
+    bgColor, textColor, navColor, cardColor, splashBgColor, splashEnvelopeColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion
   ], persist, { deep: true })
 
   return {
     categories, favorites, theme, accent, grid, navGrid, radius, opened,
-    bgColor, textColor, navColor, cardColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion,
+    bgColor, textColor, navColor, cardColor, splashBgColor, splashEnvelopeColor, locale, bgAnimation, fontSize, enableGlass, reduceMotion,
     isDark, allTools, favTools,
     toggleFav, isFav, addCategory, addTool,
     findTool, findCategory, persist,

@@ -51,7 +51,7 @@ const router = useRouter()
 useTheme()
 
 // 外观云同步：改了主题色等就存账号；登录时把云端外观恢复回来（清浏览器也不丢）
-const APPEARANCE_FIELDS = ['theme', 'accent', 'bgColor', 'textColor', 'navColor', 'cardColor', 'radius', 'fontSize', 'enableGlass', 'reduceMotion', 'grid', 'navGrid']
+const APPEARANCE_FIELDS = ['theme', 'accent', 'bgColor', 'textColor', 'navColor', 'cardColor', 'splashBgColor', 'splashEnvelopeColor', 'radius', 'fontSize', 'enableGlass', 'reduceMotion', 'grid', 'navGrid']
 let applyingCloud = false
 let saveTimer = null
 watch(APPEARANCE_FIELDS.map(f => () => store[f]), () => {

@@ -1,5 +1,8 @@
 <template>
-  <div class="envelope-screen">
+  <div class="envelope-screen" :style="{
+    '--splash-bg': store.splashBgColor || undefined,
+    '--splash-envelope': store.splashEnvelopeColor || undefined,
+  }">
     <!-- 极简背景 -->
     <div class="bg-gradient"></div>
 
@@ -48,6 +51,8 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useAppStore } from '../stores/app'
+const store = useAppStore()
 const emit = defineEmits(['open'])
 const opened = ref(false)
 
@@ -113,7 +118,7 @@ function revealParticleStyle(n) {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 50%, #FAFBF7 0%, #EEF3EC 100%);
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--splash-bg, #EEF3EC) 55%, white) 0%, var(--splash-bg, #EEF3EC) 100%);
 }
 
 /* 边缘暗角 */
@@ -185,7 +190,7 @@ function revealParticleStyle(n) {
 .envelope-body {
   position: absolute;
   inset: 0;
-  background: #FAFBF7;
+  background: var(--splash-envelope, #FAFBF7);
   border-radius: 16px;
   box-shadow:
     0 15px 40px rgba(53, 107, 87, 0.12),
@@ -218,7 +223,7 @@ function revealParticleStyle(n) {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #D6E0D2 0%, #E3EBE0 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--splash-envelope, #E3EBE0) 78%, black) 0%, color-mix(in srgb, var(--splash-envelope, #E3EBE0) 90%, black) 100%);
   clip-path: polygon(0 0, 50% 100%, 100% 0);
   border-radius: 16px 16px 0 0;
 }

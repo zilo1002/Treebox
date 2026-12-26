@@ -74,6 +74,16 @@
               <input v-model="store.cardColor" type="color" />
               <button class="reset-btn" @click="store.cardColor = ''">{{ $t('settings.reset') }}</button>
             </div>
+            <div class="custom-color-row">
+              <span>开屏背景色</span>
+              <input v-model="store.splashBgColor" type="color" />
+              <button class="reset-btn" @click="store.splashBgColor = ''">{{ $t('settings.reset') }}</button>
+            </div>
+            <div class="custom-color-row">
+              <span>开屏信封色</span>
+              <input v-model="store.splashEnvelopeColor" type="color" />
+              <button class="reset-btn" @click="store.splashEnvelopeColor = ''">{{ $t('settings.reset') }}</button>
+            </div>
           </div>
 
           <!-- 护眼色推荐 -->
