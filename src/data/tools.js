@@ -31,6 +31,7 @@
       { id: 'random', name: '随机数', icon: '🎲', type: 'random', desc: '生成随机' },
       { id: 'barrage', name: '手持弹幕', icon: '📢', type: 'barrage', desc: '全屏弹幕' },
       { id: 'calc', name: '计算器', icon: '🧮', type: 'calc', desc: '简单计算' },
+      { id: 'quark', name: '夸克网盘下载', icon: '⬇️', type: 'formathub', view: 'quark', desc: '分享链接免登录免转存多线程下载' },
     ]
   },
   {
@@ -56,7 +57,6 @@
       { id: 'fh-data', name: '数据与压缩包', icon: '💾', type: 'formathub', view: 'data', desc: '数据互转 + 任意文件压缩解压' },
       { id: 'fh-pdf', name: 'PDF 工具箱', icon: '📕', type: 'formathub', view: 'pdf', desc: '拆分/合并/水印/加解密' },
       { id: 'fh-github', name: 'GitHub 下载', icon: '🐙', type: 'formathub', view: 'github', desc: 'GitHub/Gitee 文件下载' },
-      { id: 'fh-quark', name: '夸克网盘下载', icon: '⬇️', type: 'formathub', view: 'quark', desc: '分享链接免登录免转存多线程下载' },
     ]
   },
   {
