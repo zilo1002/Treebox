@@ -3,9 +3,9 @@
     <p class="tip">点选多个声音可以组合混音，每个声音单独调音量</p>
     <div class="grid">
       <div v-for="s in sounds" :key="s.id" class="sound" :class="{ active: active[s.id] }">
-        <button class="sound-main" @click="toggle(s.id)">
+        <button class="sound-main" @pointerdown="preload(s)" @click="toggle(s.id)">
           <span class="icon">{{ s.icon }}</span>
-          <span class="label">{{ s.name }}</span>
+          <span class="label">{{ loading[s.id] ? '加载中…' : s.name }}</span>
         </button>
         <input v-if="active[s.id]" type="range" min="0" max="100" v-model.number="vols[s.id]" @input="applyVol(s.id)" class="vol">
       </div>
@@ -53,6 +53,8 @@ const sounds = [
 ]
 
 const active = reactive({})
+const loading = reactive({})
+const audioCache = {}
 const vols = reactive({})
 sounds.forEach(s => { vols[s.id] = 60 })
 const masterVol = ref(80)
@@ -90,9 +92,12 @@ function noiseBuffer(type) {
 
 function build(s) {
   if (s.file) {
-    const audio = new Audio(CDN + s.file)
-    audio.loop = true
+    const audio = preload(s)
     audio.volume = (vols[s.id] / 100) * (masterVol.value / 100)
+    if (audio.readyState < 3) {
+      loading[s.id] = true
+      audio.addEventListener('canplay', () => { loading[s.id] = false }, { once: true })
+    }
     audio.play()
     return { audio, gain: null, nodes: [] }
   }
@@ -109,6 +114,19 @@ function build(s) {
   src.start()
   nodes.push(src)
   return { audio: null, gain, nodes }
+}
+
+function preload(s) {
+  if (!s.file) return null
+  if (!audioCache[s.id]) {
+    const audio = new Audio()
+    audio.preload = 'auto'
+    audio.loop = true
+    audio.src = CDN + s.file
+    audio.load()
+    audioCache[s.id] = audio
+  }
+  return audioCache[s.id]
 }
 
 function ensureCtx() {
@@ -133,7 +151,7 @@ function toggle(id) {
 }
 function stopOne(id) {
   const c = chains[id]
-  if (c && c.audio) { c.audio.pause(); c.audio.src = '' }
+  if (c && c.audio) { c.audio.pause() }
   if (c) for (const n of c.nodes) { try { n.stop && n.stop() } catch {} try { n.disconnect() } catch {} }
   delete chains[id]
   active[id] = false
@@ -168,7 +186,9 @@ function setSleep(m) {
   sleepTimer = setTimeout(stopAll, m * 60000)
 }
 
-onUnmounted(() => { stopAll(); if (ctx) ctx.close() })
+const preloadTimers = sounds.filter(s => s.file).map((s, i) =>
+  setTimeout(() => preload(s), 600 + i * 700))
+onUnmounted(() => { preloadTimers.forEach(clearTimeout); stopAll(); if (ctx) ctx.close() })
 </script>
 
 <style scoped>
