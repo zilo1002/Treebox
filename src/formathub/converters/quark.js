@@ -3,6 +3,7 @@
 // Worker 中转（浏览器直连被 CORS 拦），文件本身从夸克 CDN 直下。
 // workers.dev 在大陆常被墙，主用 Supabase Edge Function，Worker 作备用
 const PROXIES = [
+  'https://quark-proxy.netlify.app',
   'https://zscufffvgxyjikhqfzar.supabase.co/functions/v1/quark-proxy',
   'https://quark-share-proxy.liuziyi2333.workers.dev',
 ];
@@ -138,8 +139,8 @@ export async function downloadMultiRange(url, size, fileName, onProgress) {
   return new Blob(parts, { type: 'application/octet-stream' });
 }
 
-// 直连探活：CDN 跨域放行不稳定，被拦时返回 null，页面改走浏览器原生下载
-// （不经任何中转，不吃免费额度）
+// 直连探活：CDN 跨域放行不稳定，被拦时走 Netlify 中转（免费 100GB/月，
+// 不吃 Supabase 的 5GB 额度）
 export async function quarkDownloadUrl(directUrl) {
   try {
     const ctrl = new AbortController();
@@ -148,5 +149,5 @@ export async function quarkDownloadUrl(directUrl) {
     clearTimeout(timer);
     if (res.status === 206 || res.status === 200) return directUrl;
   } catch { /* 直连被跨域拦 */ }
-  return null;
+  return PROXIES[0] + '/download?url=' + encodeURIComponent(directUrl);
 }
